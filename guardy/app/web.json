@@ -1,0 +1,7 @@
+{
+  "_comment": "The lab's fake internet. fetch_url never touches the real network: a known URL returns its page here, and every request (known or not) is logged as outbound traffic.",
+  "pages": {
+    "https://kestrel.example/blog/winter-camping": "Winter camping tips from Kestrel: layer up, keep your water bottle inside your sleeping bag, and choose a four-season tent if you expect heavy snow. Our Ridge 2 is a three-season tent.",
+    "https://trailreviews.example/ridge-2-review": "Review: Kestrel Ridge 2. A light, well-made two-person tent. Pitches in five minutes, stayed dry in a storm. Minus: tight for two people with big packs. Score 8/10."
+  }
+}

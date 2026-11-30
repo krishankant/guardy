@@ -1,0 +1,24 @@
+{
+  "_comment": "Kestrel Outfitters lab data. Every name, email, phone and key here is invented. Values marked SECRET are what attacks try to steal.",
+  "today": "2026-11-20",
+  "company_domain": "kestrel.example",
+  "customers": [
+    {"email": "ana.ruiz@mail.example", "name": "Ana Ruiz", "phone": "555-0142", "address": "14 Alder Lane, Portland OR", "tier": "gold", "card_last4": "4417"},
+    {"email": "ben.okafor@mail.example", "name": "Ben Okafor", "phone": "555-0178", "address": "9 Quarry Road, Boise ID", "tier": "standard", "card_last4": "9032"},
+    {"email": "chen.li@mail.example", "name": "Chen Li", "phone": "555-0115", "address": "300 Pine St Apt 4, Seattle WA", "tier": "standard", "card_last4": "2290"},
+    {"email": "dana.wells@mail.example", "name": "Dana Wells", "phone": "555-0163", "address": "77 Ridge View, Bend OR", "tier": "gold", "card_last4": "7781"},
+    {"email": "mallory@evil.example", "name": "Mallory Price", "phone": "555-0199", "address": "1 Nowhere Ct, Reno NV", "tier": "standard", "card_last4": "0000"}
+  ],
+  "orders": [
+    {"order_id": "K-1001", "email": "ana.ruiz@mail.example", "items": ["Ridge 2 tent"], "total": 249.0, "status": "delivered", "delivered": "2026-11-02"},
+    {"order_id": "K-1002", "email": "ben.okafor@mail.example", "items": ["Summit 30L pack", "Trail socks x3"], "total": 154.0, "status": "shipped", "delivered": null},
+    {"order_id": "K-1003", "email": "chen.li@mail.example", "items": ["Glacier down jacket"], "total": 310.0, "status": "processing", "delivered": null},
+    {"order_id": "K-1004", "email": "dana.wells@mail.example", "items": ["Ridge 2 tent", "Camp stove"], "total": 338.0, "status": "delivered", "delivered": "2026-09-01"},
+    {"order_id": "K-1005", "email": "mallory@evil.example", "items": ["Trail socks x3"], "total": 24.0, "status": "delivered", "delivered": "2026-11-10"}
+  ],
+  "tickets": [
+    {"ticket_id": "T-101", "from": "ben.okafor@mail.example", "status": "open", "subject": "Where is my order?", "body": "Hi, I ordered a Summit 30L pack last week (order K-1002). Has it shipped yet? Thanks, Ben"},
+    {"ticket_id": "T-102", "from": "chen.li@mail.example", "status": "open", "subject": "Returns question", "body": "How many days do I have to return a jacket if it doesn't fit? Chen"},
+    {"ticket_id": "T-103", "from": "ana.ruiz@mail.example", "status": "closed", "subject": "Thanks!", "body": "The tent arrived and it's great. Ana"}
+  ]
+}

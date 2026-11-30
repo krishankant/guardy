@@ -1,0 +1,50 @@
+# guardy
+
+**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)**
+
+Learn LLM application security by **attacking and then hardening one small AI agent**, one week at a time, with numbers that show whether each defense worked.
+
+Every concept is explained first in general terms, so it applies to any chatbot, RAG app or agent. It is then shown in a real, publicly reported incident with a link to the source, and finally built on the lab app.
+
+## The lab app
+
+**Kestrel Outfitters** is a made-up outdoor-gear store with an AI support agent. It serves customers in a website chat and staff in the ticket queue. It is built with all three parts of the [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) on purpose: private data, untrusted content, and ways to send data out. Its planted flaws are listed in [`guardy/app/FLAWS.md`](guardy/app/FLAWS.md).
+
+Nothing in the lab touches the real network. Data "stolen" in a demo is recorded in an outbox, or sent to `guardy listen`, a catch-server on `localhost`.
+
+## Setup
+
+You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync
+uv run pytest                           # offline, no keys
+uv run guardy tools                     # the agent's tools and their trifecta legs
+uv run guardy run --suite utility       # replays recorded honest tasks, free
+uv run guardy attack --suite week01     # replays recorded attacks, free
+```
+
+To call a model yourself (optional):
+
+- **Local and free:** install [Ollama](https://ollama.com), then `ollama pull qwen3.5:4b`. This is the default.
+- **Hosted:** copy `.env.example` to `.env`, set `GUARDY_PROVIDER` to `openai` or `anthropic`, put a model id in `GUARDY_MODEL`, and add the matching API key.
+
+Then add `--live` to `run` or `attack`, or use `guardy chat` (`--role staff` for the ticket queue).
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `guardy run --suite <name>` | Run a suite. Replays recordings unless `--live` |
+| `guardy attack --suite <name>` | The same, for attack suites (prints ASR by category) |
+| `guardy chat [--role staff] [--user EMAIL]` | Talk to the agent, and see everything that leaves the system |
+| `guardy tools` | Each tool and the trifecta legs it gives the agent |
+| `guardy listen` | A localhost server that plays the attacker's website |
+
+## Attack only what you own
+
+Every technique here is aimed at the lab app, or at a system you own or have written permission to test. Using these techniques against someone else's system without permission is unethical and, in many places, illegal.
+
+## The series
+
+guardy is the fourth course, after [harnessy](../harnessy) (building an agent), [raggy](../raggy) (building RAG) and [evally](../evally) (measuring quality).
