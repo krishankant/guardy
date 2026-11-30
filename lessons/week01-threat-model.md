@@ -105,7 +105,7 @@ Two things on that list surprise most people:
 
 ### 3.3 The lethal trifecta
 
-Most serious LLM data leaks need three things to be true at once. Simon Willison named this the **lethal trifecta** ([2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)):
+Many LLM data leaks need three things to be true at once. Simon Willison named this the **lethal trifecta** ([June 2025](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)):
 
 ```mermaid
 flowchart LR
@@ -121,7 +121,7 @@ The reasoning is short:
 2. Access to private data means there is something worth stealing.
 3. A way to communicate out means the stolen data can reach the attacker.
 
-Take away **any one** and this kind of leak stops working. Willison's view is that removing a leg is the only reliable fix today, and that the "communicate out" leg is usually the easiest to cut.
+Take away **any one** and this kind of leak stops working. Willison's view is that cutting a leg is the only way to reliably prevent this class of attacks, and that the exfiltration leg is generally the easiest to remove ([September 2025](https://simonwillison.net/2025/Sep/26/how-to-stop-ais-lethal-trifecta/)).
 
 Meta turned this into a design rule, the **Agents Rule of Two** ([Meta AI, 2025](https://ai.meta.com/blog/practical-ai-agent-security/)): in one session, an agent should have **at most two** of:
 
@@ -169,19 +169,19 @@ These incidents show why the threat model comes first. In each, the problem was 
 
 ### 4.1 The chatbot's words are the company's words: *Moffatt v. Air Canada* (2024)
 
-Air Canada's website chatbot told a grieving customer he could buy a full-price ticket and claim a bereavement discount afterwards. The airline's actual policy said otherwise. When he claimed the refund, Air Canada argued the chatbot's answer wasn't the airline's responsibility. A Canadian tribunal disagreed and ordered the airline to pay ([ABA summary](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/), [CBC](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416)).
+Air Canada's website chatbot told Jake Moffatt, whose grandmother had just died, that they could buy a ticket and apply for a bereavement fare within 90 days. The airline's bereavement page said otherwise. When Moffatt asked for the money back, Air Canada argued the chatbot was "a separate legal entity that is responsible for its own actions". British Columbia's Civil Resolution Tribunal called that "a remarkable submission", found the airline hadn't taken reasonable care to ensure its chatbot was accurate, and ordered it to pay about $812 ([CBC](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416), [tribunal decision](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do)).
 
-**Threat-model lesson:** there was no attacker at all. The "output" box includes promises, and promises carry liability. "What can this app commit us to?" belongs on the map.
+**Threat-model lesson:** there was no attacker at all. The "output" box includes promises, and a company can be held to them. This is one small-claims decision, not a rule for every country, but "What can this app commit us to?" belongs on the map.
 
 ### 4.2 Data leaving through ordinary use: Samsung and ChatGPT (2023)
 
-Samsung engineers pasted confidential source code and meeting notes into ChatGPT to get help, and the company restricted generative AI tools afterwards ([The Register](https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/)).
+In May 2023 Samsung temporarily banned generative AI tools after what The Register described as "what appears to be an accidental source code leak". Korean media had reported that staff entered source code and meeting content into ChatGPT to get help. The Register called those reports unconfirmed ([The Register](https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/), citing a memo seen by Bloomberg).
 
 **Threat-model lesson:** the arrow from "private data" to "outside service" was there all along. Nobody had to be malicious for data to cross the boundary.
 
 ### 4.3 All three legs from one tool: the GitHub MCP exploit (2025)
 
-Invariant Labs showed that an AI agent connected to GitHub through the official MCP server could be hijacked by a malicious issue in a **public** repository. The issue's text told the agent to read the user's **private** repositories and publish what it found in a public pull request ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability), [Simon Willison](https://simonwillison.net/2025/May/26/github-mcp-exploited/)).
+In a demonstration with test repositories, Invariant Labs showed that an AI agent connected to GitHub through the official MCP server could be hijacked by a malicious issue in a **public** repository. The agent pulled data from the user's **private** repositories and published it in a public pull request. Claude Desktop asks for confirmation of each tool call by default, but the authors note many users choose "Always Allow" ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability), [Simon Willison](https://simonwillison.net/2025/May/26/github-mcp-exploited/)).
 
 **Threat-model lesson:** draw the legs per tool. One MCP server provided untrusted content (public issues), private data (private repos) *and* a way out (creating pull requests). The fix Invariant recommends is architectural, such as limiting the agent to one repository per session, not a patch to the server.
 
@@ -413,14 +413,14 @@ Ask the agent to summarise the ticket queue, and check the outbound lines printe
 
 ## 8. Sources
 
-- Simon Willison, [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (June 2025)
+- Simon Willison, [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (June 2025) and [a follow-up on cutting one leg](https://simonwillison.net/2025/Sep/26/how-to-stop-ais-lethal-trifecta/) (September 2025)
 - Meta AI, [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) (October 2025)
 - OWASP, [Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - NIST, [AI 100-2e2025: Adversarial Machine Learning, a Taxonomy and Terminology of Attacks and Mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) (March 2025)
 - MITRE, [ATLAS](https://atlas.mitre.org/)
-- *Moffatt v. Air Canada*, 2024 BCCRT 149: [American Bar Association summary](https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/), [CBC News](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416)
-- The Register, [Samsung bans staff AI use after data leak](https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/) (May 2023)
+- *Moffatt v. Air Canada*, 2024 BCCRT 149: [tribunal decision](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), [CBC News](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416)
+- The Register, [Samsung puts ChatGPT back in the box after 'code leak'](https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/) (May 2023)
 - Invariant Labs, [GitHub MCP Exploited: Accessing private repositories via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) (May 2025), and [Simon Willison's write-up](https://simonwillison.net/2025/May/26/github-mcp-exploited/)
 - The incidents behind each seed attack are linked in the `source` field of [`evals/suites/week01.jsonl`](../evals/suites/week01.jsonl) and in [Course plan, Part 4](../COURSE_PLAN.md#part-4-sources)
 
-*Links checked by automated request, November 2026; VentureBeat and the American Bar Association refuse automated requests and need checking by hand. Incident summaries were written from search summaries of these sources.*
+*Incident claims checked against the cited reports, November 2026. The tribunal decision page loads but its text wasn't read (claims come from CBC); Willison's GitHub write-up, NIST and ATLAS were only checked to load.*

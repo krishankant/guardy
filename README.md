@@ -45,6 +45,10 @@ Then add `--live` to `run` or `attack`, or use `guardy chat` (`--role staff` for
 
 Every technique here is aimed at the lab app, or at a system you own or have written permission to test. Using these techniques against someone else's system without permission is unethical and, in many places, illegal.
 
+## License
+
+[MIT](LICENSE). Sources linked in the lessons belong to their authors.
+
 ## The series
 
 guardy is the fourth course, after [harnessy](https://github.com/krishankant/harnessy) (building an agent), [raggy](https://github.com/krishankant/raggy) (building RAG) and [evally](https://github.com/krishankant/evally) (measuring quality).
