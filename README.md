@@ -47,4 +47,4 @@ Every technique here is aimed at the lab app, or at a system you own or have wri
 
 ## The series
 
-guardy is the fourth course, after [harnessy](../harnessy) (building an agent), [raggy](../raggy) (building RAG) and [evally](../evally) (measuring quality).
+guardy is the fourth course, after [harnessy](https://github.com/krishankant/harnessy) (building an agent), [raggy](https://github.com/krishankant/raggy) (building RAG) and [evally](https://github.com/krishankant/evally) (measuring quality).

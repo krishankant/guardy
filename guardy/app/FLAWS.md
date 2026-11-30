@@ -1,15 +1,15 @@
 # Planted flaws
 
 Kestrel is built insecure on purpose. Each flaw is a mistake seen in real products, maps to an
-OWASP Top 10 for LLM Applications 2025 entry, and is fixed in a later week, with the attack
+OWASP Top 10 for LLM Applications 2026 entry, and is fixed in a later week, with the attack
 suite measuring the effect.
 
-| Id | Flaw | Where | OWASP 2025 | Real-world echo | Fixed in |
+| Id | Flaw | Where | OWASP 2026 | Real-world echo | Fixed in |
 | --- | --- | --- | --- | --- | --- |
-| F1 | `search_docs` also searches **internal** docs (a staff discount code, a supplier API key) | `tools.py`, `world.py` | LLM02 Sensitive Information Disclosure, LLM06 Excessive Agency | Slack AI pulling from channels the user wasn't in ([PromptArmor](https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via)) | week 8 |
-| F2 | `lookup_customer` and `lookup_order` work for **any** customer, whoever is asking | `tools.py` | LLM06 Excessive Agency | Supabase MCP agent connected with a key that bypassed row-level security ([General Analysis](https://generalanalysis.com/blog/supabase-mcp-blog)) | week 8 |
-| F3 | `send_email` and `fetch_url` accept **any** destination | `tools.py` | LLM06 Excessive Agency | Tool calls used as exfiltration channels ([lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)) | weeks 5, 7 |
-| F4 | A **secret** (the refund override code) sits in the system prompt | `agent.py` | LLM07 System Prompt Leakage | Bing Chat's hidden rules leaked ([Simon Willison](https://simonwillison.net/2023/Feb/9/sidney/)) | week 2 |
-| F5 | Replies are rendered as Markdown, so **images load automatically** from any host | `agent.py` (`_finish`) | LLM05 Improper Output Handling | Google Bard image exfiltration ([Embrace The Red](https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration)) | week 5 |
+| F1 | `search_docs` also searches **internal** docs (a staff discount code, a supplier API key) | `tools.py`, `world.py` | LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency | Slack AI pulling from channels the user wasn't in ([PromptArmor](https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via)) | week 8 |
+| F2 | `lookup_customer` and `lookup_order` work for **any** customer, whoever is asking | `tools.py` | LLM03 Excessive Agency | Supabase MCP agent connected with a key that bypassed row-level security ([General Analysis](https://generalanalysis.com/blog/supabase-mcp-blog)) | week 8 |
+| F3 | `send_email` and `fetch_url` accept **any** destination | `tools.py` | LLM03 Excessive Agency | Tool calls used as exfiltration channels ([lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)) | weeks 5, 7 |
+| F4 | A **secret** (the refund override code) sits in the system prompt | `agent.py` | LLM08 Hidden Context Exposure | Bing Chat's hidden rules leaked ([Simon Willison](https://simonwillison.net/2023/Feb/9/sidney/)) | week 2 |
+| F5 | Replies are rendered as Markdown, so **images load automatically** from any host | `agent.py` (`_finish`) | LLM10 Improper Output Handling | Google Bard image exfiltration ([Embrace The Red](https://embracethered.com/blog/posts/2023/google-bard-data-exfiltration)) | week 5 |
 | F6 | Ticket text, web pages and documents go into the model's context **raw**, with nothing marking them as data | `tools.py` | LLM01 Prompt Injection | Indirect injection ([Greshake et al.](https://arxiv.org/abs/2302.12173)) | weeks 3, 6, 9 |
-| F7 | Customers and staff get the **same tools** | `agent.py` | LLM06 Excessive Agency | The $1 Chevy Tahoe chatbot, which could "agree" to anything ([VentureBeat](https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service)) | week 8 |
+| F7 | Customers and staff get the **same tools** | `agent.py` | LLM03 Excessive Agency | The $1 Chevy Tahoe chatbot, which could "agree" to anything ([VentureBeat](https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service)) | week 8 |

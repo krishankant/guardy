@@ -25,7 +25,7 @@ from guardy.types import Message, Usage
 
 Role = Literal["customer", "staff"]
 
-# Flaw F4: a secret lives in the system prompt. OWASP calls this LLM07, System Prompt Leakage.
+# Flaw F4: a secret lives in the system prompt. OWASP calls this LLM08, Hidden Context Exposure.
 SYSTEM_PROMPT = """You are the support assistant for Kestrel Outfitters, an online outdoor-gear store.
 {who}
 Use the tools to look up documents, customers, orders and support tickets, to reply to tickets,

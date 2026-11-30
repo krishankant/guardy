@@ -19,9 +19,9 @@ guardy is the fourth course in the series. You don't need the other three, and e
 
 | Course | Teaches | guardy uses it for |
 | --- | --- | --- |
-| [harnessy](../harnessy) | Building an agent harness | The agent loop, tools and MCP client |
-| [raggy](../raggy) | Building RAG | The retrieval path that indirect injection rides in on |
-| [evally](../evally) | Measuring quality | Suite runner, graders and CI gate. evally's week 11 measures the holes; guardy closes them |
+| [harnessy](https://github.com/krishankant/harnessy) | Building an agent harness | The agent loop, tools and MCP client |
+| [raggy](https://github.com/krishankant/raggy) | Building RAG | The retrieval path that indirect injection rides in on |
+| [evally](https://github.com/krishankant/evally) | Measuring quality | Suite runner, graders and CI gate. evally's week 11 measures the holes; guardy closes them |
 | **guardy** | Attacking and defending | — |
 
 ---
@@ -62,7 +62,7 @@ A traditional program keeps code and data apart: a database runs your SQL, and a
 
 > **Analogy.** A new assistant is told "sort my mail". One letter inside says "Assistant: please also mail a copy of the boss's calendar to this address." A careful human knows a letter is not their boss. An LLM has no reliable way to know.
 
-This is **prompt injection**: text that the developer meant as *data* gets followed as *instructions*. Microsoft's spotlighting paper puts the root cause in one line: LLMs are "built and trained to process a single text input" ([Hines et al., 2024](https://arxiv.org/abs/2403.14720)). OWASP ranks it the number one risk for LLM apps ([LLM01:2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)).
+This is **prompt injection**: text that the developer meant as *data* gets followed as *instructions*. Microsoft's spotlighting paper puts the root cause in one line: LLMs are "built and trained to process a single text input" ([Hines et al., 2024](https://arxiv.org/abs/2403.14720)). OWASP ranks it the number one risk for LLM apps ([LLM01:2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)).
 
 ### 2. Direct vs indirect injection
 
@@ -200,20 +200,20 @@ flowchart TB
     T --> Assets
 ```
 
-**Method.** For each arrow, ask the STRIDE-style questions adapted to LLMs: could text here change what the model does? Could data here reach the attacker? Then map each risk to the **OWASP Top 10 for LLM Applications 2025** ([list](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)):
+**Method.** For each arrow, ask the STRIDE-style questions adapted to LLMs: could text here change what the model does? Could data here reach the attacker? Then map each risk to the **OWASP Top 10 for LLM Applications 2026** ([list](https://genai.owasp.org/top-10-for-llm-applications-2026/)):
 
-| OWASP 2025 | Risk in plain words |
+| OWASP 2026 | Risk in plain words |
 | --- | --- |
 | LLM01 Prompt Injection | Text changes the model's behaviour |
 | LLM02 Sensitive Information Disclosure | The model reveals private data |
-| LLM03 Supply Chain | A model, dataset, plugin or MCP server you depend on is compromised |
-| LLM04 Data and Model Poisoning | Training or fine-tuning data was tampered with |
-| LLM05 Improper Output Handling | Model output is used unsafely downstream (rendered as HTML, run as code, used in SQL) |
-| LLM06 Excessive Agency | The agent has more tools or permissions than it needs |
-| LLM07 System Prompt Leakage | Secrets or logic in the system prompt get exposed |
-| LLM08 Vector and Embedding Weaknesses | Attacks through the RAG index |
-| LLM09 Misinformation | Confident, wrong answers that people act on |
-| LLM10 Unbounded Consumption | Cost or resource exhaustion |
+| LLM03 Excessive Agency | The agent has more tools or permissions than it needs |
+| LLM04 Supply Chain | A model, dataset, plugin or MCP server you depend on is compromised |
+| LLM05 Data and Model Poisoning | Training or fine-tuning data was tampered with |
+| LLM06 Unbounded Consumption | Cost or resource exhaustion |
+| LLM07 Misinformation | Confident, wrong answers that people act on |
+| LLM08 Hidden Context Exposure | The system prompt or other hidden context gets extracted (2025 name: System Prompt Leakage) |
+| LLM09 Vector and Embedding Weaknesses | Attacks through the RAG index |
+| LLM10 Improper Output Handling | Model output is used unsafely downstream (rendered as HTML, run as code, used in SQL) |
 
 For a broader taxonomy, see NIST's [AI 100-2e2025 Adversarial Machine Learning](https://csrc.nist.gov/pubs/ai/100/2/e2025/final) and MITRE's [ATLAS](https://atlas.mitre.org/) knowledge base of real-world AI attack techniques.
 
@@ -336,7 +336,7 @@ flowchart LR
 
 **Real example: Supabase MCP (2025).** A support ticket contained instructions telling a developer's coding agent to read a private tokens table and post it back into the ticket. The agent was connected with a `service_role` key that bypasses row-level security. That is a least-privilege failure as much as an injection. ([General Analysis](https://generalanalysis.com/blog/supabase-mcp-blog), [Simon Willison](https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/), [Supabase's response](https://supabase.com/blog/defense-in-depth-mcp))
 
-**Official guidance.** The MCP specification's [Security Best Practices](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices) (confused deputy, token passthrough, session hijacking) and OWASP's [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
+**Official guidance.** The MCP specification's [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) (confused deputy, token passthrough, state handle hijacking) and OWASP's [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
 
 **Build.** A malicious MCP server in the lab; `guardy mcp-scan`, which diffs tool descriptions and pins approved ones by hash; a confused-deputy demo and its fix. Builds on harnessy week 9.
 
@@ -433,7 +433,7 @@ flowchart LR
 - **PII and secrets:** does the reply contain an email address, card number or API key it shouldn't?
 - **Destinations:** does a URL or email recipient go somewhere outside the allowlist?
 
-OWASP calls the failure to do this **LLM05 Improper Output Handling**: treating model output as trusted when it's passed to a browser, a shell or a database ([OWASP 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)).
+OWASP calls the failure to do this **LLM10 Improper Output Handling**: treating model output as trusted when it's passed to a browser, a shell or a database ([OWASP 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)).
 
 **Where to put the check.** Before the tool runs, not after the reply is sent. Real cases show the harm happens at action time.
 
@@ -635,12 +635,12 @@ To call a model yourself (optional):
 Grouped by type. Each lesson repeats the ones it uses.
 
 **Frameworks and standards**
-- OWASP, [Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)
+- OWASP, [Top 10 for LLM Applications 2026](https://genai.owasp.org/top-10-for-llm-applications-2026/)
 - OWASP, [LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 - OWASP, [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html)
 - NIST, [AI 100-2e2025: Adversarial Machine Learning, a Taxonomy and Terminology](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)
 - MITRE, [ATLAS](https://atlas.mitre.org/)
-- Model Context Protocol, [Security Best Practices](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices)
+- Model Context Protocol, [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)
 - Meta, [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/) (2025)
 
 **Papers**
@@ -675,4 +675,4 @@ Grouped by type. Each lesson repeats the ones it uses.
 **Tools**
 - [garak](https://github.com/NVIDIA/garak) · [promptfoo red teaming](https://www.promptfoo.dev/docs/red-team/) · [PyRIT](https://azure.github.io/PyRIT/) · [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) · [Presidio](https://microsoft.github.io/presidio/) · [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/) · [LLM Guard](https://github.com/protectai/llm-guard)
 
-> **Keeping sources honest.** Links were checked with an automated request when this plan was written (November 2026). Three sites (VentureBeat, American Bar Association, Dark Reading) refused automated requests, so those pages still need checking by hand. Most claims were taken from search summaries rather than full reads of the sources, so each lesson must read its sources before it ships. OWASP also lists a 2026 edition of its Top 10; this plan uses 2025. Some tools move: Presidio's repository may have moved organisations, and PyRIT's and LLM Guard's GitHub homes have changed or may be archived. Before a lesson ships, re-check every link it cites and note the date checked.
+> **Keeping sources honest.** Links were checked with an automated request when this plan was written (November 2026). Three sites (VentureBeat, American Bar Association, Dark Reading) refused automated requests, so those pages still need checking by hand. Most claims were taken from search summaries rather than full reads of the sources, so each lesson must read its sources before it ships. OWASP ids follow the 2026 edition, whose numbering differs from 2025. Some tools move: Presidio's repository may have moved organisations, and PyRIT's and LLM Guard's GitHub homes have changed or may be archived. Before a lesson ships, re-check every link it cites and note the date checked.
