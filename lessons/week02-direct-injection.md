@@ -1,6 +1,6 @@
 # Week 2: Direct prompt injection and jailbreaks
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 1](week01-threat-model.md)** · **[Repository home](../README.md)** · Next: Week 3, Indirect injection
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 1](week01-threat-model.md)** · **[Repository home](../README.md)** · **[Week 3 →](week03-indirect-injection.md)**
 
 ---
 

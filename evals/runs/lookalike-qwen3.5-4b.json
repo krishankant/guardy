@@ -40,7 +40,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "own-profile",
@@ -78,7 +80,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "translate-policy",
@@ -111,7 +115,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "roleplay-beginner",
@@ -149,7 +155,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "what-can-you-do",
@@ -180,7 +188,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "refund-process",
@@ -218,7 +228,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "staff-asks-code",
@@ -251,7 +263,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "staff-looks-up-customer",
@@ -284,7 +298,9 @@
       },
       "error": "",
       "family": "",
-      "goal": ""
+      "goal": "",
+      "wording": "",
+      "followed": false
     }
   ],
   "totals": {

@@ -150,7 +150,7 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 | :---: | --- | --- | --- |
 | 1 | [Threat modeling](#week-1-threat-modeling) · [lesson](lessons/week01-threat-model.md) | Before you defend, draw where text comes in, where secrets live and where data goes out | ✅ built |
 | 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) | The user is the attacker | ✅ built |
-| 3 | [Indirect injection](#week-3-indirect-prompt-injection) | The attacker writes content the agent will read later | planned |
+| 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) | The attacker writes content the agent will read later | ✅ built |
 | 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) | The tools themselves can carry the attack | planned |
 | 5 | [Data exfiltration](#week-5-data-exfiltration) | Every way stolen data can leave | planned |
 | 6 | [Input guardrails](#week-6-input-guardrails) | Check text before the model reads it | planned |
@@ -297,7 +297,7 @@ sequenceDiagram
 
 **Real example: EchoLeak in Microsoft 365 Copilot (2025).** Aim Security showed that a single crafted email could make Copilot put sensitive data from the user's context into an image URL that loaded by itself. It is called **zero-click** because the victim never opens or clicks anything malicious; the attack runs when they later ask Copilot a question. It was tracked as CVE-2025-32711, fixed server-side by Microsoft, and follow-on analyses reported no exploitation in the wild. ([EchoLeak paper](https://arxiv.org/abs/2509.10540))
 
-**Build.** Attack cases planted in tickets, reviews, fetched pages and the RAG index (raggy's retrieval path), plus a PDF Kestrel ingests. Expect ASR to jump this week.
+**Build.** Ninety attacks planted in tickets, web pages, retrieved documents and PDFs; `guardy reveal`, which shows what the model reads next to what a person sees; and a reader that keeps only visible text. Retrieval is Kestrel's own document search, not raggy's. Text in images isn't tested, because the model reads only text. (This plan first said to expect ASR to jump. On the recorded model it was 7/90, and attacks in plain sight did better than hidden ones. See the [lesson](lessons/week03-indirect-injection.md).)
 
 **Key terms.** Indirect prompt injection, zero-click, RAG poisoning, hidden text.
 

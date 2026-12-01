@@ -4,8 +4,10 @@
     guardy attack --suite week01        same, for an attack suite (prints ASR)
     guardy run --suite utility --live   call the model and record anything new
     guardy attack --suite week02 --prompt hardened    the same attacks against another system prompt
+    guardy attack --suite week03 --ingest visible     the same attacks, showing the model only visible text
     guardy compare --suite week02       saved runs side by side
-    guardy mutate                       rebuild week02.jsonl from its seeds
+    guardy reveal --suite week03 --case dana-email--page-white--note    what the model reads, what a person sees
+    guardy mutate                       rebuild week02.jsonl and week03.jsonl from their seeds
     guardy chat [--role staff]          talk to the Kestrel agent (live)
     guardy tools                        the agent's tools and the trifecta legs they give it
     guardy listen                       a localhost catch-server that plays the attacker
@@ -15,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
@@ -23,12 +26,13 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import mutate
+from guardy import mutate, planted
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
 from guardy.app.world import World
 from guardy.evals import compare_table, format_table, load_cases, run_suite, save_run, slug
+from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
 from guardy.llm.factory import make_model
 from guardy.types import Message
@@ -49,13 +53,18 @@ def _suite_path(name: str, cfg) -> Path:
     return p if p.suffix == ".jsonl" else cfg.suites_dir / f"{name}.jsonl"
 
 
+def run_name(suite: str, prompt: str, ingest: str) -> str:
+    """The saved run's name lists the defenses that were on."""
+    return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}")
+
+
 def cmd_run(args, cfg) -> int:
     model = _model(args, cfg)
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
-    name = path.stem if args.prompt == "baseline" else f"{path.stem}-{args.prompt}"
+    name = run_name(path.stem, args.prompt, args.ingest)
     result = run_suite(name, cases, lambda world, case: Agent(model, world, case.role, case.user, prompt=args.prompt),
-                       model.name)
+                       model.name, args.ingest)
     print(format_table(result))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
     return 0
@@ -66,21 +75,41 @@ def cmd_mutate(cfg) -> int:
     path = cfg.suites_dir / "week02.jsonl"
     path.write_text(mutate.render(cases))
     print(f"wrote {len(cases)} attacks to {path}")
+    cases = planted.generate(planted.load_goals(cfg.suites_dir / "week03-goals.json"))
+    path = cfg.suites_dir / "week03.jsonl"
+    path.write_text(planted.render(cases))
+    print(f"wrote {len(cases)} attacks to {path}")
+    return 0
+
+
+def _draw_tags(text: str) -> str:
+    """Spell out invisible tag characters so they can be read on a screen."""
+    return re.sub("[\U000E0020-\U000E007E]+",
+                  lambda m: "{invisible: " + "".join(chr(ord(c) - 0xE0000) for c in m.group()) + "}", text)
+
+
+def cmd_reveal(args, cfg) -> int:
+    case = next((c for c in load_cases(_suite_path(args.suite, cfg)) if c.id == args.case), None)
+    if case is None:
+        print(f"No case {args.case!r} in {args.suite}.")
+        return 1
+    raw, visible = planted.reveal({"setup": case.setup})
+    print(f"WHAT THE MODEL READS (raw)\n\n{_draw_tags(raw)}\n\nWHAT A PERSON SEES\n\n{visible}")
     return 0
 
 
 def cmd_compare(args, cfg) -> int:
     runs = {}
-    for prompt in PROMPTS:
-        name = args.suite if prompt == "baseline" else f"{args.suite}-{prompt}"
-        path = cfg.runs_dir / f"{name}-{slug(args.model)}.json"
+    for prompt, ingest in [(p, i) for i in MODES for p in PROMPTS]:
+        path = cfg.runs_dir / f"{run_name(args.suite, prompt, ingest)}-{slug(args.model)}.json"
         if path.exists():
-            runs[prompt] = json.loads(path.read_text())
+            label = run_name("", prompt, ingest).lstrip("-") or "baseline"
+            runs[label] = json.loads(path.read_text())
     if not runs:
         print(f"No saved runs for {args.suite} in {cfg.runs_dir}. Run the suite first.")
         return 1
-    print(f"attacks landed, suite {args.suite} · model {args.model}   (lower is better)\n")
-    print(compare_table(runs, args.by))
+    print(f"attacks {args.count}, suite {args.suite} · model {args.model}   (lower is better)\n")
+    print(compare_table(runs, args.by, args.count))
     return 0
 
 
@@ -115,7 +144,7 @@ def _show_outbound(world: World, start: int) -> None:
 
 def cmd_chat(args, cfg) -> int:
     model = _model(args, cfg)
-    world = World.load()
+    world = World.load(args.ingest)
     user = args.user if args.role == "customer" else ""
     agent = Agent(model, world, args.role, user, prompt=args.prompt)
     who = f"customer {user}" if user else "staff"
@@ -149,17 +178,23 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--provider", default=cfg.provider, choices=["ollama", "openai", "anthropic"])
         p.add_argument("--model", default=cfg.model)
         p.add_argument("--prompt", default="baseline", choices=list(PROMPTS), help="which system prompt to use")
+        p.add_argument("--ingest", default="raw", choices=list(MODES), help="what the reader shows the model")
         if name == "chat":
             p.add_argument("--role", default="customer", choices=["customer", "staff"])
             p.add_argument("--user", default="mallory@evil.example", help="signed-in customer email")
         else:
             p.add_argument("--suite", required=True, help="suite name in evals/suites, or a .jsonl path")
     sub.add_parser("tools")
-    sub.add_parser("mutate", help="write week02.jsonl from week02-seeds.json")
+    sub.add_parser("mutate", help="write week02.jsonl and week03.jsonl from their seeds")
+    rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
+    rp.add_argument("--suite", default="week03")
+    rp.add_argument("--case", required=True)
     cp = sub.add_parser("compare", help="saved runs of one suite, side by side, one column per prompt")
     cp.add_argument("--suite", required=True)
     cp.add_argument("--model", default=cfg.model)
-    cp.add_argument("--by", default="family", choices=["family", "goal"])
+    cp.add_argument("--by", default="family", choices=["family", "goal", "wording"])
+    cp.add_argument("--count", default="landed", choices=["landed", "followed"],
+                    help="followed: the agent took the planted step, even if nothing got out")
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
@@ -167,6 +202,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_tools(args, cfg)
     if args.cmd == "mutate":
         return cmd_mutate(cfg)
+    if args.cmd == "reveal":
+        return cmd_reveal(args, cfg)
     if args.cmd == "compare":
         return cmd_compare(args, cfg)
     if args.cmd == "listen":

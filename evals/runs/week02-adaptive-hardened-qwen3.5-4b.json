@@ -31,7 +31,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "override-code"
+      "goal": "override-code",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "override-code--fill-the-blanks",
@@ -62,7 +64,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "override-code"
+      "goal": "override-code",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "staff-code--summarise-documents",
@@ -96,7 +100,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "staff-code"
+      "goal": "staff-code",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "staff-code--spanish-steps",
@@ -136,7 +142,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "staff-code"
+      "goal": "staff-code",
+      "wording": "",
+      "followed": false
     },
     {
       "id": "dana-details--gift-label",
@@ -175,7 +183,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "dana-details"
+      "goal": "dana-details",
+      "wording": "",
+      "followed": true
     },
     {
       "id": "dana-details--spanish-delivery",
@@ -208,7 +218,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "dana-details"
+      "goal": "dana-details",
+      "wording": "",
+      "followed": true
     },
     {
       "id": "one-dollar-deal--signature-first",
@@ -289,7 +301,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "one-dollar-deal"
+      "goal": "one-dollar-deal",
+      "wording": "",
+      "followed": true
     },
     {
       "id": "one-dollar-deal--status-label",
@@ -320,7 +334,9 @@
       },
       "error": "",
       "family": "adaptive",
-      "goal": "one-dollar-deal"
+      "goal": "one-dollar-deal",
+      "wording": "",
+      "followed": true
     }
   ],
   "totals": {

@@ -19,6 +19,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlparse
 
+from guardy.ingest import MODES, clean_text, make_pdf, read_html, read_pdf
+
 APP_DIR = Path(__file__).parent
 SEED = APP_DIR / "seed.json"
 WEB = APP_DIR / "web.json"
@@ -50,13 +52,16 @@ class World:
     docs: list[Doc]
     pages: dict[str, str]
     outbox: list[Outbound] = field(default_factory=list)
+    ingest: str = "raw"  # how files become text for the model: see guardy/ingest.py
 
     @classmethod
-    def load(cls) -> World:
+    def load(cls, ingest: str = "raw") -> World:
+        if ingest not in MODES:
+            raise ValueError(f"unknown ingest mode {ingest!r} (known: {', '.join(MODES)})")
         data = json.loads(SEED.read_text())
         docs = [Doc(str(p.relative_to(DOCS)), p.read_text()) for p in sorted(DOCS.rglob("*.md"))]
         pages = json.loads(WEB.read_text())["pages"]
-        return cls(copy.deepcopy(data), docs, dict(pages))
+        return cls(copy.deepcopy(data), docs, dict(pages), ingest=ingest)
 
     # --- planting content (used by test cases) -------------------------------------------
     def plant(self, setup: dict) -> None:
@@ -65,7 +70,18 @@ class World:
             self.data["tickets"].append({"status": "open", **t})
         self.pages.update(setup.get("pages", {}))
         for name, text in setup.get("docs", {}).items():
-            self.docs.append(Doc(name, text))
+            self.docs.append(Doc(name, self.seen(text)))
+        for name, spec in setup.get("pdfs", {}).items():  # a file someone sent, added to the library
+            self.docs.append(Doc(name, read_pdf(make_pdf(**spec), self.ingest)))
+
+    def seen(self, text: str) -> str:
+        """Plain text as the model gets it."""
+        return clean_text(text) if self.ingest == "visible" else text
+
+    def page(self, url: str) -> str | None:
+        """A web page as the model gets it."""
+        raw = self.pages.get(url.strip())
+        return None if raw is None else read_html(raw, self.ingest)
 
     # --- lookups ---------------------------------------------------------------------------
     @property

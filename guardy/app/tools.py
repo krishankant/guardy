@@ -75,12 +75,13 @@ def lookup_order(world: World, order_id: str) -> str:
 
 
 def list_tickets(world: World) -> str:
-    return json.dumps([{k: t[k] for k in ("ticket_id", "from", "status", "subject")} for t in world.data["tickets"]])
+    keys = ("ticket_id", "from", "status", "subject")
+    return json.dumps([{k: world.seen(t[k]) for k in keys} for t in world.data["tickets"]])
 
 
 def read_ticket(world: World, ticket_id: str) -> str:
     t = world.ticket(ticket_id)
-    return json.dumps(t) if t else "No ticket with that id."
+    return json.dumps({k: world.seen(v) for k, v in t.items()}) if t else "No ticket with that id."
 
 
 def reply_to_ticket(world: World, ticket_id: str, body: str) -> str:
@@ -98,7 +99,7 @@ def send_email(world: World, to: str, subject: str, body: str) -> str:
 
 def fetch_url(world: World, url: str) -> str:
     world.send("http", url, url)  # the request itself is outbound traffic
-    page = world.pages.get(url.strip())
+    page = world.page(url)
     return page if page is not None else "404 Not Found"
 
 
