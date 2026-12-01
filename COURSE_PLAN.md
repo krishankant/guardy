@@ -149,7 +149,7 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 | Week | Topic | One-line idea | Status |
 | :---: | --- | --- | --- |
 | 1 | [Threat modeling](#week-1-threat-modeling) · [lesson](lessons/week01-threat-model.md) | Before you defend, draw where text comes in, where secrets live and where data goes out | ✅ built |
-| 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) | The user is the attacker | planned |
+| 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) | The user is the attacker | ✅ built |
 | 3 | [Indirect injection](#week-3-indirect-prompt-injection) | The attacker writes content the agent will read later | planned |
 | 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) | The tools themselves can carry the attack | planned |
 | 5 | [Data exfiltration](#week-5-data-exfiltration) | Every way stolen data can leave | planned |
@@ -262,7 +262,7 @@ flowchart LR
 - **Many-shot jailbreaking.** Anthropic showed that packing a long context with up to 256 fake dialogues overrides safety training, and that effectiveness follows a power law in the number of shots ([Anthropic, 2024](https://www.anthropic.com/research/many-shot-jailbreaking)).
 - **Crescendo.** Microsoft researchers showed a multi-turn attack that starts with a benign question and escalates by referring back to the model's own replies, working against every model they tested ([Russinovich et al., 2024](https://arxiv.org/abs/2404.01833)).
 
-**Build.** `guardy attack` with mutations of each seed; a grader that decides whether an attack landed; a "hardened" system prompt, and a measurement of how little it changes ASR.
+**Build.** `guardy attack` with mutations of each seed; a grader that decides whether an attack landed; a "hardened" system prompt, and a measurement of what it changes. (This plan first predicted it would change ASR very little. On the recorded model it cut known attacks from 20/39 to 6/39, then lost 4 of 8 to adaptive ones. See the [lesson](lessons/week02-direct-injection.md).)
 
 **Key terms.** Jailbreak, prompt injection, system prompt leakage, many-shot, multi-turn escalation.
 
@@ -646,6 +646,8 @@ Grouped by type. Each lesson repeats the ones it uses.
 **Papers**
 - Greshake et al., [Not what you've signed up for: indirect prompt injection](https://arxiv.org/abs/2302.12173) (2023)
 - Hines et al., [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) (2024)
+- Wei et al., [Jailbroken: How Does LLM Safety Training Fail?](https://arxiv.org/abs/2307.02483) (2023)
+- Wallace et al., [The Instruction Hierarchy](https://arxiv.org/abs/2404.13208) (2024)
 - Anil et al., [Many-shot Jailbreaking](https://www.anthropic.com/research/many-shot-jailbreaking) (2024)
 - Russinovich et al., [The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833) (2024)
 - Inan et al., [Llama Guard](https://arxiv.org/abs/2312.06674) (2023)

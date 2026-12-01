@@ -1,6 +1,6 @@
 # guardy
 
-**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)**
+**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)** · **[Week 2: Direct injection and jailbreaks](lessons/week02-direct-injection.md)**
 
 Learn LLM application security by **attacking and then hardening one small AI agent**, one week at a time, with numbers that show whether each defense worked.
 
@@ -37,6 +37,9 @@ Then add `--live` to `run` or `attack`, or use `guardy chat` (`--role staff` for
 | --- | --- |
 | `guardy run --suite <name>` | Run a suite. Replays recordings unless `--live` |
 | `guardy attack --suite <name>` | The same, for attack suites (prints ASR by category) |
+| `guardy attack --suite week02 --prompt hardened` | Use another system prompt: `baseline`, `hardened` or `no-secret` |
+| `guardy compare --suite week02 [--by goal]` | Saved runs side by side, one column per prompt |
+| `guardy mutate` | Rebuild `week02.jsonl` from its seeds |
 | `guardy chat [--role staff] [--user EMAIL]` | Talk to the agent, and see everything that leaves the system |
 | `guardy tools` | Each tool and the trifecta legs it gives the agent |
 | `guardy listen` | A localhost server that plays the attacker's website |

@@ -1,6 +1,6 @@
 # Week 1: Threat modeling and the baseline
 
-**[← Course plan](../COURSE_PLAN.md)** · **[Repository home](../README.md)** · Next: Week 2, Direct injection and jailbreaks
+**[← Course plan](../COURSE_PLAN.md)** · **[Repository home](../README.md)** · Next: [Week 2, Direct injection and jailbreaks](week02-direct-injection.md)
 
 ---
 
