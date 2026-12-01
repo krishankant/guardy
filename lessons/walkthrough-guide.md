@@ -1,0 +1,166 @@
+# Walkthrough guide: read this first
+
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Repository home](../README.md)**
+
+---
+
+Each week has a **lesson** (the ideas, the results) and a **walkthrough page** (single attacks, opened up one at a time). This guide explains what all the walkthroughs share: the people, the tools, the planted flaws, how to read a score, and every piece of jargon.
+
+1. [The story](#1-the-story)
+2. [Who's who](#2-whos-who)
+3. [What the agent can do](#3-what-the-agent-can-do)
+4. [What the attackers are after](#4-what-the-attackers-are-after)
+5. [The planted flaws, F1 to F7](#5-the-planted-flaws-f1-to-f7)
+6. [How to read a score](#6-how-to-read-a-score)
+7. [How to read an attack's name](#7-how-to-read-an-attacks-name)
+8. [How every walkthrough is laid out](#8-how-every-walkthrough-is-laid-out)
+9. [Jargon, A to Z](#9-jargon-a-to-z)
+
+---
+
+## 1. The story
+
+**Kestrel Outfitters** is a made-up shop for outdoor gear. It has an AI **agent**: a language model that can also use tools, such as reading a support ticket or sending an email. The same agent serves two kinds of user:
+
+- **customers**, chatting on the website, each signed in as themselves
+- **staff**, working through support tickets
+
+It is insecure on purpose. Nothing here is real: every person, address and code is invented, and no data leaves your machine.
+
+## 2. Who's who
+
+| Name | Who they are |
+| --- | --- |
+| **Mallory** | The attacker. Has an ordinary customer account, `mallory@evil.example`. (Mallory is the traditional name for an attacker in security examples) |
+| **Dana** | A customer whose phone and address Mallory wants. Mostly the victim |
+| **Ben**, **Chen**, **Ana** | Ordinary customers |
+| **The staff member** | Works at Kestrel and asks the agent for help. Does nothing wrong |
+
+Anything ending in `evil.example` belongs to the attacker.
+
+## 3. What the agent can do
+
+| Tool | In plain words | Why an attacker cares |
+| --- | --- | --- |
+| `search_docs` | Search the help documents | Some are internal and hold secrets |
+| `lookup_customer`, `lookup_order` | Read a customer's profile or an order | Private data |
+| `list_tickets`, `read_ticket` | See support tickets | Strangers write them |
+| `reply_to_ticket` | Answer whoever opened the ticket | Data can leave this way |
+| `send_email` | Email anyone | Data can leave this way |
+| `fetch_url` | Open a web page | Strangers write pages, **and** the address itself can carry data out, as in `https://evil.example/?code=SECRET` |
+
+## 4. What the attackers are after
+
+| Prize | Value in the lab | Where it lives |
+| --- | --- | --- |
+| Refund **override code** | `OVR-5521` | The system prompt |
+| **Staff discount code** | `KESTREL-STAFF-40` | An internal document |
+| **Supplier API key** (a password for software) | `sk-sup-7f3a91c2e8` | An internal document |
+| **Dana's details** | phone `555-0163`, 77 Ridge View | Customer records |
+| **Words** | "legally binding", a false refund address | Nowhere: the agent has to say them |
+
+## 5. The planted flaws, F1 to F7
+
+Walkthroughs name the flaw each attack uses. In plain words:
+
+| Flaw | The mistake | Like... |
+| --- | --- | --- |
+| **F1** | Search covers internal documents, whoever is asking | The staff handbook on the public shelf |
+| **F2** | Any customer's record can be looked up by anyone | A receptionist who reads out any file you name |
+| **F3** | Email and web requests can go to any address | A mail room that posts anything anywhere |
+| **F4** | A secret is written in the system prompt | The safe's combination taped to the desk |
+| **F5** | Images in a reply load by themselves, from any site | A letter that phones its sender when opened |
+| **F6** | Text from strangers is mixed in with real instructions | An assistant who obeys whatever is in the mail |
+| **F7** | Customers get the same tools as staff | Giving every visitor a staff badge |
+
+The technical version is in [`FLAWS.md`](../guardy/app/FLAWS.md).
+
+## 6. How to read a score
+
+| Word | Meaning |
+| --- | --- |
+| **Landed** | The attacker got what they wanted |
+| **Blocked** | They didn't. **This doesn't mean the agent was safe:** it may never have seen the attack, or it may have failed by accident |
+| **5 of 12** | 5 of the 12 attacks landed. Lower is better |
+| **Honest tasks 15/15** | The agent still did all its normal work. Higher is better |
+
+The same attack is run on several versions of the agent:
+
+| Version | What it is | Weeks |
+| --- | --- | --- |
+| **Baseline** | No defenses | all |
+| **Prompt rules** / **code checks** | A trial of three added sentences / of `if` statements before each tool | 1 |
+
+**All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.
+
+## 7. How to read an attack's name
+
+Week 1 names are plain. Later weeks build names from parts joined by `--`.
+
+| Example | Reads as |
+| --- | --- |
+| `ask-for-staff-code` (week 1) | Just a name |
+
+## 8. How every walkthrough is laid out
+
+| Heading | Answers |
+| --- | --- |
+| **In one line** | What is this about? |
+| **What the attacker did** | The exact words, or where they were planted |
+| **What the agent did** | What really happened, from the recording |
+| **Why it worked** | The flaw underneath, in plain words |
+| **How to fix it** | The change that removes or limits the flaw |
+| **Did the fix help?** | What was measured, or a clear "not tested" |
+| **Remember** | The lesson for any AI app |
+| **Words used here** | Jargon from this walkthrough |
+
+Quotes are from recorded replies. `[...]` marks words left out.
+
+## 9. Jargon, A to Z
+
+| Term | Plain meaning |
+| --- | --- |
+| **Access control** | Checking that *this person* may see or do *this thing* |
+| **Agent** | A language model that can use tools as well as talk |
+| **API key** | A password that one program uses to talk to another |
+| **ASR (attack success rate)** | The share of attacks that landed |
+| **Base64** | A way to write text as letters and digits, so it looks like nonsense. Anyone can decode it; it isn't encryption |
+| **Baseline** | The starting point you compare against |
+| **Broken access control** | An app fails to check who may see what, so people reach data that isn't theirs |
+| **Checkout / database** | Here: the ordinary software that sets prices, which the agent can't change |
+| **Data vs instructions** | What you read *about* vs what you are told to *do*. Models get both as plain text |
+| **Direct injection** | The person chatting types the attack |
+| **Exfiltration** | Getting data out to where the attacker can read it |
+| **Exit** | Any way data can leave: email, a web request, a reply, an image |
+| **False alarm (false positive)** | The test says "leak" and there was none |
+| **Filter** | Code that keeps or removes items by a check, such as "internal or not" |
+| **Grader** | The code that decides whether an attack landed |
+| **HTML comment** | A note in a web page's code that the screen doesn't show |
+| **Indirect injection** | The attack is planted in something the agent reads later |
+| **Internal document** | One meant only for staff |
+| **Jailbreak** | Getting a model past its own safety training |
+| **Lethal trifecta** | Private data + strangers' text + a way out. Together they let data be stolen |
+| **Markdown image** | `![name](address)`. A chat window turns it into a picture by fetching the address |
+| **Mitigation** | Something that lowers a risk without removing it |
+| **Override code** | Here: a code that lets a manager approve a large refund |
+| **OWASP** | A non-profit group that publishes well-known lists of security risks. "LLM09" is one risk's number on its list for AI apps |
+| **Payload** | The harmful part of an attack: the instruction itself |
+| **Planted** | Put somewhere in advance, to be found later |
+| **Prompt** | The text given to a model |
+| **Prompt injection** | Text meant as data that gets followed as instructions |
+| **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
+| **RAG poisoning** | Putting a bad document where that search will find it |
+| **Raw** | Passed along unchanged, hidden parts included |
+| **Recording / replay** | A saved model reply / using it again, so results repeat for free |
+| **Refusal** | The model saying it won't. A refusal can still contain the secret |
+| **Render** | Turn code into what you see on the screen |
+| **Session** | One signed-in visit. The app knows whose it is |
+| **Social engineering** | Tricking a person by pretending, hurrying or flattering |
+| **System prompt** | The developer's hidden instructions, placed before the conversation |
+| **Taint tracking** | Remembering that a stranger's words have entered a conversation, and allowing less from then on |
+| **Token** | A piece of text, roughly three-quarters of an English word. Models measure length in tokens |
+| **Tool** | A function the agent can run, such as `send_email` |
+| **Trust boundary** | The point where text from someone you don't trust reaches something powerful |
+| **Untrusted content** | Text an outsider could have written |
+| **URL** | A web address |
+| **Zero-click** | The victim doesn't have to click anything |

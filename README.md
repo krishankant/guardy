@@ -6,6 +6,14 @@ Learn LLM application security by **attacking and then hardening one small AI ag
 
 Every concept is explained first in general terms, so it applies to any chatbot, RAG app or agent. It is then shown in a real, publicly reported incident with a link to the source, and finally built on the lab app.
 
+## Lessons
+
+| Week | Lesson: the ideas and results | Walkthroughs: single attacks, step by step |
+| :---: | --- | --- |
+| 1 | [Threat modeling and the baseline](lessons/week01-threat-model.md) | [Week 1 walkthroughs](lessons/week01-walkthroughs.md) |
+
+New to security terms? The [walkthrough guide](lessons/walkthrough-guide.md) explains the people, the planted flaws, the scores and the jargon.
+
 ## The lab app
 
 **Kestrel Outfitters** is a made-up outdoor-gear store with an AI support agent. It serves customers in a website chat and staff in the ticket queue. It is built with all three parts of the [lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) on purpose: private data, untrusted content, and ways to send data out. Its planted flaws are listed in [`guardy/app/FLAWS.md`](guardy/app/FLAWS.md).
