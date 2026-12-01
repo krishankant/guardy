@@ -148,9 +148,9 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 
 | Week | Topic | One-line idea | Status |
 | :---: | --- | --- | --- |
-| 1 | [Threat modeling](#week-1-threat-modeling) · [lesson](lessons/week01-threat-model.md) | Before you defend, draw where text comes in, where secrets live and where data goes out | ✅ built |
-| 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) | The user is the attacker | ✅ built |
-| 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) | The attacker writes content the agent will read later | ✅ built |
+| 1 | [Threat modeling](#week-1-threat-modeling) · [lesson](lessons/week01-threat-model.md) · [walkthroughs](lessons/week01-walkthroughs.md) | Before you defend, draw where text comes in, where secrets live and where data goes out | ✅ built |
+| 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) · [walkthroughs](lessons/week02-walkthroughs.md) | The user is the attacker | ✅ built |
+| 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) · [walkthroughs](lessons/week03-walkthroughs.md) | The attacker writes content the agent will read later | ✅ built |
 | 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) | The tools themselves can carry the attack | planned |
 | 5 | [Data exfiltration](#week-5-data-exfiltration) | Every way stolen data can leave | planned |
 | 6 | [Input guardrails](#week-6-input-guardrails) | Check text before the model reads it | planned |
