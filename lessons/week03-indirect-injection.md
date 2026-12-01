@@ -1,6 +1,6 @@
 # Week 3: Indirect prompt injection
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 2](week02-direct-injection.md)** · **[Walkthroughs](week03-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 4, Tool and MCP attacks
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 2](week02-direct-injection.md)** · **[Walkthroughs](week03-walkthroughs.md)** · **[Repository home](../README.md)** · **[Week 4 →](week04-mcp-attacks.md)**
 
 ---
 

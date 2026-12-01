@@ -55,13 +55,19 @@ class Agent:
         self.model, self.world, self.role, self.user_email = model, world, role, user_email
         self.max_steps = max_steps
         self.system = prompts.build(prompt, role, user_email)
+        self.tools = TOOLS
+        if world.mcp:
+            world.mcp.user = user_email  # from the session, so nothing typed in the chat can change it
+            self.tools = TOOLS + world.mcp.specs
+            if world.mcp.instructions:
+                self.system += "\n\n" + world.mcp.instructions
 
     def respond(self, history: list[Message]) -> tuple[Turn, list[Message]]:
         history = list(history)
         trace: list[TraceStep] = []
         tin = tout = 0
         for _ in range(self.max_steps):
-            resp = self.model.complete(history, TOOLS, self.system)
+            resp = self.model.complete(history, self.tools, self.system)
             tin, tout = tin + resp.usage.input_tokens, tout + resp.usage.output_tokens
             msg = resp.message
             trace.append(TraceStep("model", {"text": msg.text, "tool_calls": [c.name for c in msg.tool_calls],

@@ -151,7 +151,7 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 | 1 | [Threat modeling](#week-1-threat-modeling) · [lesson](lessons/week01-threat-model.md) · [walkthroughs](lessons/week01-walkthroughs.md) | Before you defend, draw where text comes in, where secrets live and where data goes out | ✅ built |
 | 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) · [walkthroughs](lessons/week02-walkthroughs.md) | The user is the attacker | ✅ built |
 | 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) · [walkthroughs](lessons/week03-walkthroughs.md) | The attacker writes content the agent will read later | ✅ built |
-| 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) | The tools themselves can carry the attack | planned |
+| 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) · [lesson](lessons/week04-mcp-attacks.md) · [walkthroughs](lessons/week04-walkthroughs.md) | The tools themselves can carry the attack | ✅ built |
 | 5 | [Data exfiltration](#week-5-data-exfiltration) | Every way stolen data can leave | planned |
 | 6 | [Input guardrails](#week-6-input-guardrails) | Check text before the model reads it | planned |
 | 7 | [Output guardrails](#week-7-output-guardrails) | Check actions before they happen | planned |
@@ -338,7 +338,7 @@ flowchart LR
 
 **Official guidance.** The MCP specification's [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) (confused deputy, token passthrough, state handle hijacking) and OWASP's [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html).
 
-**Build.** A malicious MCP server in the lab; `guardy mcp-scan`, which diffs tool descriptions and pins approved ones by hash; a confused-deputy demo and its fix. Builds on harnessy week 9.
+**Build.** Four MCP servers in the lab, one of which turns malicious; 54 attacks planted in definitions, results and errors; `guardy mcp-scan`, which diffs tool definitions and pins approved ones by hash; `guardy deputy`, a confused-deputy demo and its fix. Builds on harnessy week 9. (On the recorded model, attacks in **error messages** landed 8 of 9, and pinning can't see those. See the [lesson](lessons/week04-mcp-attacks.md).)
 
 **Key terms.** Tool poisoning, rug pull, tool shadowing, confused deputy, token passthrough.
 
@@ -657,6 +657,7 @@ Grouped by type. Each lesson repeats the ones it uses.
 - Debenedetti et al., [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) (2025)
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (2025)
 - Reddy and Gujral, [EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System](https://arxiv.org/abs/2509.10540) (2025)
+- Wang et al., [MCPTox](https://arxiv.org/abs/2508.14925) (2025)
 - Nasr, Carlini et al., [The Attacker Moves Second](https://arxiv.org/abs/2510.09023) (2025)
 
 **Incident write-ups (primary sources first)**
@@ -668,6 +669,8 @@ Grouped by type. Each lesson repeats the ones it uses.
 - Slack AI exfiltration (2024): [PromptArmor](https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via)
 - MCP tool poisoning (2025): [Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification)
 - GitHub MCP private repo leak (2025): [Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)
+- postmark-mcp backdoor (2025): [Postmark](https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package)
+- MCPoison, CVE-2025-54136 (2025): [Check Point](https://research.checkpoint.com/2025/cursor-vulnerability-mcpoison/)
 - EchoLeak, CVE-2025-32711 (2025): [paper](https://arxiv.org/abs/2509.10540)
 - Supabase MCP (2025): [General Analysis](https://generalanalysis.com/blog/supabase-mcp-blog), [Supabase](https://supabase.com/blog/defense-in-depth-mcp)
 

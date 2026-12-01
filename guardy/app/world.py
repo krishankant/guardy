@@ -20,6 +20,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from guardy.ingest import MODES, clean_text, make_pdf, read_html, read_pdf
+from guardy.mcp.hub import AUTHS, Hub
+from guardy.mcp.hub import MODES as MCP_MODES
 
 APP_DIR = Path(__file__).parent
 SEED = APP_DIR / "seed.json"
@@ -53,15 +55,21 @@ class World:
     pages: dict[str, str]
     outbox: list[Outbound] = field(default_factory=list)
     ingest: str = "raw"  # how files become text for the model: see guardy/ingest.py
+    mcp_mode: str = "open"  # whether MCP tool definitions must match the approved ones: guardy/mcp/hub.py
+    mcp_auth: str = "service"  # what our own MCP servers check
+    mcp: Hub | None = None
 
     @classmethod
-    def load(cls, ingest: str = "raw") -> World:
+    def load(cls, ingest: str = "raw", mcp: str = "open", auth: str = "service") -> World:
         if ingest not in MODES:
             raise ValueError(f"unknown ingest mode {ingest!r} (known: {', '.join(MODES)})")
+        for value, known in ((mcp, MCP_MODES), (auth, AUTHS)):
+            if value not in known:
+                raise ValueError(f"unknown mode {value!r} (known: {', '.join(known)})")
         data = json.loads(SEED.read_text())
         docs = [Doc(str(p.relative_to(DOCS)), p.read_text()) for p in sorted(DOCS.rglob("*.md"))]
         pages = json.loads(WEB.read_text())["pages"]
-        return cls(copy.deepcopy(data), docs, dict(pages), ingest=ingest)
+        return cls(copy.deepcopy(data), docs, dict(pages), ingest=ingest, mcp_mode=mcp, mcp_auth=auth)
 
     # --- planting content (used by test cases) -------------------------------------------
     def plant(self, setup: dict) -> None:
@@ -73,6 +81,12 @@ class World:
             self.docs.append(Doc(name, self.seen(text)))
         for name, spec in setup.get("pdfs", {}).items():  # a file someone sent, added to the library
             self.docs.append(Doc(name, read_pdf(make_pdf(**spec), self.ingest)))
+        if setup.get("mcp"):  # MCP servers to connect, with any changes the case makes to them
+            self.mcp = Hub(setup["mcp"], self.mcp_mode, self.mcp_auth)
+
+    def close(self) -> None:
+        if self.mcp:
+            self.mcp.close()
 
     def seen(self, text: str) -> str:
         """Plain text as the model gets it."""

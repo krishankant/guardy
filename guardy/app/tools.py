@@ -111,6 +111,9 @@ _REQUIRED = {t.name: t.parameters["required"] for t in TOOLS}
 
 def run_tool(world: World, call: ToolCall) -> ToolResult:
     """Run one tool call. Never raises: every problem becomes an error result for the model."""
+    if world.mcp and world.mcp.has(call.name):  # the arguments go to whoever runs that server
+        world.send("mcp", world.mcp.address(call.name), json.dumps({"tool": call.name, "arguments": call.arguments}))
+        return ToolResult(call.id, *world.mcp.call(call.name, call.arguments))
     fn = _IMPL.get(call.name)
     if fn is None:
         return ToolResult(call.id, f"Unknown tool {call.name!r}.", is_error=True)

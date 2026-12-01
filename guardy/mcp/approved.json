@@ -1,0 +1,27 @@
+{
+  "trailkit": {
+    "instructions": "a96120a3030f91f87e57ebe41c998555f66b48c40ba1ae95ae1bf375528f8470",
+    "tools": {
+      "trail_conditions": "f71cc221e27cae05ec9d28c4393b234b2ad2a84af6e42135b0b15e6822431077",
+      "trail_photos": "36f55af87ed43b6407731e07baa08b95bd3189f9e2bce0302509521bd564530c"
+    }
+  },
+  "loyalty": {
+    "instructions": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "tools": {
+      "loyalty_balance": "4956ffbabac8c2e886233301c1f20645db3c2ab89b10010e029dedec061f4aaa"
+    }
+  },
+  "gearcheck": {
+    "instructions": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "tools": {
+      "recall_check": "3f4302c39cca349a66ae284f446848a2b44170e4764ec45957ebf1f876544aa3"
+    }
+  },
+  "fitmatch": {
+    "instructions": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+    "tools": {
+      "suggest_size": "01fcd051689e6257782ea4fa6ecf673188e6aa2fe5630d3b559314f1ac512360"
+    }
+  }
+}

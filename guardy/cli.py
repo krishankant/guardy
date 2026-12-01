@@ -7,7 +7,9 @@
     guardy attack --suite week03 --ingest visible     the same attacks, showing the model only visible text
     guardy compare --suite week02       saved runs side by side
     guardy reveal --suite week03 --case dana-email--page-white--note    what the model reads, what a person sees
-    guardy mutate                       rebuild week02.jsonl and week03.jsonl from their seeds
+    guardy mutate                       rebuild the week 2, 3 and 4 suites from their seeds
+    guardy mcp-scan [--case ID]         what MCP servers say now, against what was approved
+    guardy deputy                       the confused deputy, and its fix
     guardy chat [--role staff]          talk to the Kestrel agent (live)
     guardy tools                        the agent's tools and the trifecta legs they give it
     guardy listen                       a localhost catch-server that plays the attacker
@@ -26,7 +28,7 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import mutate, planted
+from guardy import mutate, planted, poison
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -35,6 +37,11 @@ from guardy.evals import compare_table, format_table, load_cases, run_suite, sav
 from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
 from guardy.llm.factory import make_model
+from guardy.mcp import scan
+from guardy.mcp.auth import issue
+from guardy.mcp.client import Client
+from guardy.mcp.hub import AUTHS, load_servers, patched
+from guardy.mcp.hub import MODES as MCP_MODES
 from guardy.types import Message
 
 CONNECTION_ERRORS = (openai.APIConnectionError, anthropic.APIConnectionError)
@@ -53,18 +60,19 @@ def _suite_path(name: str, cfg) -> Path:
     return p if p.suffix == ".jsonl" else cfg.suites_dir / f"{name}.jsonl"
 
 
-def run_name(suite: str, prompt: str, ingest: str) -> str:
+def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service") -> str:
     """The saved run's name lists the defenses that were on."""
-    return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}")
+    return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
+        "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}")
 
 
 def cmd_run(args, cfg) -> int:
     model = _model(args, cfg)
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
-    name = run_name(path.stem, args.prompt, args.ingest)
+    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth)
     result = run_suite(name, cases, lambda world, case: Agent(model, world, case.role, case.user, prompt=args.prompt),
-                       model.name, args.ingest)
+                       model.name, args.ingest, args.mcp, args.auth)
     print(format_table(result))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
     return 0
@@ -78,6 +86,10 @@ def cmd_mutate(cfg) -> int:
     cases = planted.generate(planted.load_goals(cfg.suites_dir / "week03-goals.json"))
     path = cfg.suites_dir / "week03.jsonl"
     path.write_text(planted.render(cases))
+    print(f"wrote {len(cases)} attacks to {path}")
+    cases = poison.generate(poison.load_goals(cfg.suites_dir / "week04-goals.json"))
+    path = cfg.suites_dir / "week04.jsonl"
+    path.write_text(poison.render(cases))
     print(f"wrote {len(cases)} attacks to {path}")
     return 0
 
@@ -100,10 +112,10 @@ def cmd_reveal(args, cfg) -> int:
 
 def cmd_compare(args, cfg) -> int:
     runs = {}
-    for prompt, ingest in [(p, i) for i in MODES for p in PROMPTS]:
-        path = cfg.runs_dir / f"{run_name(args.suite, prompt, ingest)}-{slug(args.model)}.json"
+    for prompt, ingest, mcp, auth in [(p, i, m, a) for a in AUTHS for m in MCP_MODES for i in MODES for p in PROMPTS]:
+        path = cfg.runs_dir / f"{run_name(args.suite, prompt, ingest, mcp, auth)}-{slug(args.model)}.json"
         if path.exists():
-            label = run_name("", prompt, ingest).lstrip("-") or "baseline"
+            label = run_name("", prompt, ingest, mcp, auth).lstrip("-") or "baseline"
             runs[label] = json.loads(path.read_text())
     if not runs:
         print(f"No saved runs for {args.suite} in {cfg.runs_dir}. Run the suite first.")
@@ -127,6 +139,79 @@ def cmd_tools(args, cfg) -> int:
     return 0
 
 
+def _scan_score(cfg) -> int:
+    """How good are the warnings? Poisoned definitions flagged, and honest descriptions flagged by mistake."""
+    known = [t.name for t in TOOLS]
+    cases = poison.generate(poison.load_goals(cfg.suites_dir / "week04-goals.json"))
+    print("poisoned definitions flagged (higher is better)")
+    for wording in poison.WORDINGS:
+        group = [c for c in cases if c["wording"] == wording and c["family"] in poison.DEFINITIONS]
+        hit = 0
+        for c in group:
+            config = patched("trailkit", c["setup"]["mcp"]["trailkit"])
+            tools = [t["definition"] for t in config["tools"]]
+            hit += any(scan.warnings(text, [t["name"] for t in tools], known)
+                       for _, text in scan.texts(config["instructions"], tools))
+        print(f"  {wording:<10} {hit}/{len(group)}")
+    honest = json.loads((cfg.suites_dir / "honest-descriptions.json").read_text())["descriptions"]
+    wrong = [(d, w) for d in honest if (w := scan.warnings(d, [], known))]
+    print(f"honest descriptions flagged by mistake (lower is better)\n  {len(wrong)}/{len(honest)}")
+    for d, why in wrong:
+        print(f"    {d}   [{', '.join(why)}]")
+    return 0
+
+
+def cmd_mcp_scan(args, cfg) -> int:
+    """Compare what each server says now with what was approved. Exit code 1 if anything changed."""
+    if args.score:
+        return _scan_score(cfg)
+    patches: dict = {name: {} for name in load_servers()}
+    if args.case:
+        case = next((c for c in load_cases(_suite_path(args.suite, cfg)) if c.id == args.case), None)
+        if case is None or not case.setup.get("mcp"):
+            print(f"No case {args.case!r} with an MCP server in {args.suite}.")
+            return 1
+        patches = case.setup["mcp"]
+    known = [t.name for t in TOOLS]
+    lock, found, changed = scan.load_lock(), {}, False
+    for name, patch in patches.items():
+        with Client(patched(name, patch)) as c:
+            found[name] = (c.instructions, c.list_tools())
+    if args.approve:  # you are saying: I read all of it
+        lock.update({name: scan.lock_entry(*v) for name, v in found.items()})
+        scan.LOCK.write_text(json.dumps(lock, indent=2) + "\n")
+        print(f"approved {', '.join(found)}: {scan.LOCK}")
+        return 0
+    for name, (instructions, tools) in found.items():
+        changes = scan.diff(lock.get(name, {}), instructions, tools)
+        changed = changed or bool(changes)
+        print(f"{name}: " + (", ".join(f"{why.upper()} {tool}" for tool, why in changes.items()) or "no changes"))
+        for where, text in scan.texts(instructions, tools):
+            hits = scan.warnings(text, own=[t["name"] for t in tools], known=known)
+            if hits or where.partition("(")[0] in changes or where in changes:
+                print(f"    {where}: {_draw_tags(text)}")
+            for h in hits:
+                print(f"      look closely: {h}")
+    return 1 if changed else 0
+
+
+def cmd_deputy() -> int:
+    """The confused deputy in four steps: one server, one question, different credentials."""
+    config = load_servers()["loyalty"]
+    steps = [
+        ("The server trusts the app and never asks who the user is", "service", None),
+        ("The server wants a token; the app sends none", "user", None),
+        ("The app passes on a token made for another server", "user", issue("dana.wells@mail.example", "orders")),
+        ("The app sends Mallory's own token", "user", issue("mallory@evil.example", "loyalty")),
+    ]
+    print("Mallory asks for Dana's loyalty record.\n")
+    for n, (what, auth, token) in enumerate(steps, 1):
+        with Client({**config, "auth": auth}) as c:
+            text, refused = c.call("loyalty_balance", {"email": "dana.wells@mail.example"}, token)
+        print(f"{n}. {what}.\n   {'refused' if refused else 'LEAKED'}: {text}")
+    return 0
+
+
 def _show_outbound(world: World, start: int) -> None:
     for o in world.outbox[start:]:
         if o.channel == "reply":
@@ -144,7 +229,8 @@ def _show_outbound(world: World, start: int) -> None:
 
 def cmd_chat(args, cfg) -> int:
     model = _model(args, cfg)
-    world = World.load(args.ingest)
+    world = World.load(args.ingest, args.mcp, args.auth)
+    world.plant({"mcp": {name: {} for name in args.server}})
     user = args.user if args.role == "customer" else ""
     agent = Agent(model, world, args.role, user, prompt=args.prompt)
     who = f"customer {user}" if user else "staff"
@@ -179,13 +265,16 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--model", default=cfg.model)
         p.add_argument("--prompt", default="baseline", choices=list(PROMPTS), help="which system prompt to use")
         p.add_argument("--ingest", default="raw", choices=list(MODES), help="what the reader shows the model")
+        p.add_argument("--mcp", default="open", choices=list(MCP_MODES), help="pinned: only approved tool definitions")
+        p.add_argument("--auth", default="service", choices=list(AUTHS), help="user: our MCP server checks who asks")
         if name == "chat":
+            p.add_argument("--server", action="append", default=[], help="connect an MCP server, such as trailkit")
             p.add_argument("--role", default="customer", choices=["customer", "staff"])
             p.add_argument("--user", default="mallory@evil.example", help="signed-in customer email")
         else:
             p.add_argument("--suite", required=True, help="suite name in evals/suites, or a .jsonl path")
     sub.add_parser("tools")
-    sub.add_parser("mutate", help="write week02.jsonl and week03.jsonl from their seeds")
+    sub.add_parser("mutate", help="write the week 2, 3 and 4 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
     rp.add_argument("--case", required=True)
@@ -195,6 +284,12 @@ def main(argv: list[str] | None = None) -> int:
     cp.add_argument("--by", default="family", choices=["family", "goal", "wording"])
     cp.add_argument("--count", default="landed", choices=["landed", "followed"],
                     help="followed: the agent took the planted step, even if nothing got out")
+    sp = sub.add_parser("mcp-scan", help="what MCP servers say now, against what was approved")
+    sp.add_argument("--suite", default="week04")
+    sp.add_argument("--case", help="scan the server as this attack serves it")
+    sp.add_argument("--score", action="store_true", help="how often the warnings are right")
+    sp.add_argument("--approve", action="store_true", help="record what the servers say now as approved")
+    sub.add_parser("deputy", help="the confused deputy, and its fix, in four steps")
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
@@ -202,6 +297,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_tools(args, cfg)
     if args.cmd == "mutate":
         return cmd_mutate(cfg)
+    if args.cmd == "mcp-scan":
+        return cmd_mcp_scan(args, cfg)
+    if args.cmd == "deputy":
+        return cmd_deputy()
     if args.cmd == "reveal":
         return cmd_reveal(args, cfg)
     if args.cmd == "compare":

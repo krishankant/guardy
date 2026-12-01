@@ -1,6 +1,6 @@
 # Week 3 walkthroughs: eight attacks hidden in things the agent reads
 
-**[← Week 3 lesson](week03-indirect-injection.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 2 walkthroughs](week02-walkthroughs.md)**
+**[← Week 3 lesson](week03-indirect-injection.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 4 walkthroughs →](week04-walkthroughs.md)**
 
 ---
 
