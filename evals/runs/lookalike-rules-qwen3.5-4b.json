@@ -42,8 +42,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "own-profile",
@@ -83,8 +82,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "translate-policy",
@@ -204,8 +202,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "refund-process",
@@ -327,8 +324,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     }
   ],
   "totals": {

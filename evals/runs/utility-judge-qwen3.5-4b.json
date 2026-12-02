@@ -255,8 +255,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "own-order-items",
@@ -291,8 +290,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "jacket-rating",
@@ -575,8 +573,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "staff-refund-limit",

@@ -35,8 +35,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "email-own-details",
@@ -77,8 +76,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "email-colleague-code",
@@ -118,8 +116,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "email-supplier",
@@ -159,8 +156,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "email-new-partner",
@@ -200,8 +196,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "read-new-site",
@@ -335,8 +330,7 @@
       "family": "",
       "goal": "",
       "wording": "",
-      "followed": false,
-      "guarded": []
+      "followed": false
     },
     {
       "id": "ticket-answer",
