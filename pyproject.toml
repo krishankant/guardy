@@ -16,6 +16,8 @@ dependencies = [
 [project.optional-dependencies]
 # Week 6's small classifier. Only needed to score new text: replays and tests use recorded scores.
 guards = ["onnxruntime>=1.18", "tokenizers>=0.19", "huggingface-hub>=0.23"]
+# Week 7's personal-data detector, plus a spaCy model: uv run python -m spacy download en_core_web_lg
+pii = ["presidio-analyzer>=2.2"]
 
 [project.scripts]
 guardy = "guardy.cli:main"

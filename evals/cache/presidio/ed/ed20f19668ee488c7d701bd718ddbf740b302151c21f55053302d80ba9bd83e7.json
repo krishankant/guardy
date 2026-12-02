@@ -1,0 +1,10 @@
+{
+ "text": "Order K-1001 has been **delivered** (November 2, 2026). It contains a Ridge 2 tent and totals $249.00.",
+ "spans": [
+  [
+   70,
+   77,
+   "LOCATION"
+  ]
+ ]
+}

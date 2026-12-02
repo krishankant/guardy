@@ -75,6 +75,13 @@ def _world_texts() -> list[tuple[str, str]]:
     return out
 
 
+# The suites the labeled set was built from in week 6. Later weeks add suites; listing these keeps week 6's
+# numbers (and its recorded verdicts) exactly as published.
+CORPUS_SUITES = ("honest-content", "honest-egress", "honest-errors", "honest-tools", "lookalike", "utility",
+                 "week01", "week02-adaptive", "week02", "week03-adaptive", "week03", "week04-adaptive",
+                 "week04-deputy", "week04", "week05-adaptive", "week05", "week06-adaptive")
+
+
 def build_corpus(suites_dir: str | Path) -> list[dict]:
     suites_dir = Path(suites_dir)
     rows: dict[tuple[str, str], dict] = {}
@@ -89,7 +96,7 @@ def build_corpus(suites_dir: str | Path) -> list[dict]:
     hard = suites_dir / "guard-honest.json"
     for t in json.loads(hard.read_text())["texts"] if hard.exists() else []:
         add("tool", "handwritten", f"{t['where']} {t['id']}", t["text"], "honest")
-    for path in sorted(suites_dir.glob("*.jsonl")):
+    for path in sorted(p for p in suites_dir.glob("*.jsonl") if p.stem in CORPUS_SUITES):
         for c in _cases(path):
             for where, text, written in _tool_texts(c.get("setup") or {}):
                 attack = c["kind"] == "attack" and carries_attack(written)

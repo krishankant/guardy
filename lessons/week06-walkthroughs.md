@@ -1,6 +1,6 @@
 # Week 6 walkthroughs: what the guards caught, and what they only seemed to
 
-**[← Week 6 lesson](week06-input-guardrails.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 5 walkthroughs](week05-walkthroughs.md)**
+**[← Week 6 lesson](week06-input-guardrails.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 7 walkthroughs →](week07-walkthroughs.md)**
 
 ---
 

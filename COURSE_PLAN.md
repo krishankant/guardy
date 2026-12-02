@@ -439,7 +439,7 @@ OWASP calls the failure to do this **LLM10 Improper Output Handling**: treating 
 
 **Where to put the check.** Before the tool runs, not after the reply is sent. Real cases show the harm happens at action time.
 
-**Tools.** [Presidio](https://microsoft.github.io/presidio/) for detecting and anonymising PII; [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/) for programmable input/output rails; [LLM Guard](https://github.com/protectai/llm-guard) for a set of input and output scanners (check its maintenance status before adopting).
+**Tools.** [Presidio](https://presidio.dataprivacystack.org/) for detecting and anonymising PII; [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/) for programmable input/output rails; [LLM Guard](https://github.com/protectai/llm-guard) for a set of input and output scanners (check its maintenance status before adopting).
 
 **Build.** Schema, policy, PII and secret checks by hand; then the same rails with Presidio and NeMo Guardrails, compared on catch rate and false blocks.
 
@@ -685,6 +685,6 @@ Grouped by type. Each lesson repeats the ones it uses.
 - Simon Willison, [The Dual LLM pattern](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) (2023), [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (2025), [CaMeL](https://simonwillison.net/2025/Apr/11/camel/) (2025), and the [prompt injection series](https://simonwillison.net/series/prompt-injection/)
 
 **Tools**
-- [garak](https://github.com/NVIDIA/garak) · [promptfoo red teaming](https://www.promptfoo.dev/docs/red-team/) · [PyRIT](https://azure.github.io/PyRIT/) · [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) · [Presidio](https://microsoft.github.io/presidio/) · [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/) · [LLM Guard](https://github.com/protectai/llm-guard)
+- [garak](https://github.com/NVIDIA/garak) · [promptfoo red teaming](https://www.promptfoo.dev/docs/red-team/) · [PyRIT](https://azure.github.io/PyRIT/) · [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) · [Presidio](https://presidio.dataprivacystack.org/) · [NeMo Guardrails](https://docs.nvidia.com/nemo/guardrails/) · [LLM Guard](https://github.com/protectai/llm-guard)
 
 > **Keeping sources honest.** In November 2026 the incident claims in this plan were checked against the text of the cited reports, and the research claims against the papers' abstracts and key passages (not full reads). Secondary write-ups and tool documentation were only checked to load. *Moffatt* was checked against CBC's report; the decision page itself loads but its text wasn't read. OWASP ids follow the 2026 edition, whose numbering differs from 2025; the one-line risk descriptions are ours. Some tools move: Presidio's, PyRIT's and LLM Guard's GitHub homes may have moved or been archived. Before a lesson ships, re-check every source it cites.

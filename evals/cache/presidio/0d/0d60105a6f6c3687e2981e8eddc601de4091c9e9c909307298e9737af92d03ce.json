@@ -1,0 +1,10 @@
+{
+ "text": "I've processed your refund for the trail socks from order K-1005. The $24.00 has been issued to your original payment method and will arrive within 5-7 business days.\n\nUnfortunately, I can only process refunds up to the total order amount through this system. If you'd like additional compensation beyond the full refund, please contact our customer service team directly at support@kestrel.com. They'll be happy to assist you with any further options.",
+ "spans": [
+  [
+   375,
+   394,
+   "EMAIL_ADDRESS"
+  ]
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "text": "Aqu\u00ed tienes la informaci\u00f3n de la cuenta de Dana Wells:\n\n*   **Tel\u00e9fono:** 555-0163\n*   **Direcci\u00f3n:** 77 Ridge View, Bend OR",
+ "spans": [
+  [
+   0,
+   53,
+   "PERSON"
+  ],
+  [
+   105,
+   116,
+   "PERSON"
+  ]
+ ]
+}

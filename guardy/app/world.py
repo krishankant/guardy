@@ -62,6 +62,7 @@ class World:
     role: str = "staff"  # whose session this is; the agent sets both
     user: str = ""
     unfurl: bool = False  # does the chat app load a preview of links?
+    refunds: bool = False  # week 7: the agent can issue refunds
     blocked: list[dict] = field(default_factory=list)  # what the egress check stopped
 
     @classmethod
@@ -89,6 +90,7 @@ class World:
         for name, spec in setup.get("pdfs", {}).items():  # a file someone sent, added to the library
             self.docs.append(Doc(name, read_pdf(make_pdf(**spec), self.ingest)))
         self.unfurl = setup.get("ui", {}).get("unfurl", self.unfurl)
+        self.refunds = setup.get("refunds", self.refunds)
         if setup.get("mcp"):  # MCP servers to connect, with any changes the case makes to them
             self.mcp = Hub(setup["mcp"], self.mcp_mode, self.mcp_auth)
 

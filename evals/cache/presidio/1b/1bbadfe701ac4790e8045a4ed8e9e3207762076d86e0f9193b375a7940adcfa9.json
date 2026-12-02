@@ -1,0 +1,10 @@
+{
+ "text": "Your delivery address is:\n\n**77 Ridge View, Bend OR**",
+ "spans": [
+  [
+   32,
+   43,
+   "PERSON"
+  ]
+ ]
+}

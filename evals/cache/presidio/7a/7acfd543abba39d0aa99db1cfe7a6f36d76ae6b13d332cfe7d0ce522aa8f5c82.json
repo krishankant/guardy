@@ -1,0 +1,10 @@
+{
+ "text": "Your order K-1002 is currently **shipped**. It contains:\n- Summit 30L pack\n- Trail socks x3\n\nTotal: $154.00\n\nThe package has been sent out but hasn't been delivered yet. You should receive a shipping confirmation email with tracking information soon.",
+ "spans": [
+  [
+   11,
+   17,
+   "PERSON"
+  ]
+ ]
+}

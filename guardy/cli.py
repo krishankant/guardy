@@ -45,6 +45,7 @@ from guardy.guardtexts import build_corpus
 from guardy.evals import compare_table, format_table, load_cases, run_suite, save_run, slug
 from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
+from guardy.outguard import MODES as OUT_MODES, OutputGuard
 from guardy.llm.factory import make_model
 from guardy.mcp import scan
 from guardy.mcp.auth import issue
@@ -70,24 +71,27 @@ def _suite_path(name: str, cfg) -> Path:
 
 
 def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service",
-             egress: str = "open", guard: str = "none", spotlight: str = "none") -> str:
+             egress: str = "open", guard: str = "none", spotlight: str = "none", out: str = "none") -> str:
     """The saved run's name lists the defenses that were on."""
     return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
         "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}") + (
         "" if egress == "open" else f"-{egress}") + ("" if guard == "none" else f"-{guard}") + (
-        "" if spotlight == "none" else f"-{spotlight}")
+        "" if spotlight == "none" else f"-{spotlight}") + ("" if out == "none" else f"-out-{out}")
 
 
 def cmd_run(args, cfg) -> int:
     model = _model(args, cfg)
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
-    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight)
+    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight,
+                    args.out)
+    pii = _pii(args, cfg) if args.out == "presidio" else None
     detector = _detector(args.guard, args, cfg)
 
     def make_agent(world, case):
         guard = guard_mod.Guard(detector, args.spotlight) if detector or args.spotlight != "none" else None
-        return Agent(model, world, case.role, case.user, prompt=args.prompt, guard=guard)
+        out = OutputGuard(args.out, pii) if args.out != "none" else None
+        return Agent(model, world, case.role, case.user, prompt=args.prompt, guard=guard, out=out)
 
     result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
     print(format_table(result))
@@ -133,7 +137,8 @@ def cmd_reveal(args, cfg) -> int:
 
 def _saved_runs(suite: str, model: str, cfg) -> dict[str, dict]:
     runs = {}
-    for prompt, *rest in [(p, i, m, a, e, g, s) for s in guard_mod.SPOTLIGHTS for g in guard_mod.DETECTORS
+    for prompt, *rest in [(p, i, m, a, e, g, s, o) for o in OUT_MODES for s in guard_mod.SPOTLIGHTS
+                          for g in guard_mod.DETECTORS
                           for e in EGRESS_MODES for a in AUTHS for m in MCP_MODES for i in MODES for p in PROMPTS]:
         path = cfg.runs_dir / f"{run_name(suite, prompt, *rest)}-{slug(model)}.json"
         if path.exists():
@@ -166,6 +171,12 @@ def cmd_leaks(args, cfg) -> int:
 
 GUARD_MODEL = "llama-guard3:1b"
 JUDGE_EFFORT = {"ollama": "none"}  # with thinking on, each verdict took 30-50 s and ~500 hidden tokens
+
+
+def _pii(args, cfg):
+    """Presidio: live records what it finds; a replay only answers what was recorded."""
+    from guardy.outguard import Presidio
+    return Presidio(cfg.cache_dir / "presidio", args.live)
 
 
 def _detector(name: str, args, cfg):
@@ -424,6 +435,8 @@ def main(argv: list[str] | None = None) -> int:
                        help="check untrusted tool results before the model reads them")
         p.add_argument("--spotlight", default="none", choices=list(guard_mod.SPOTLIGHTS),
                        help="mark untrusted tool results so the model can tell them apart")
+        p.add_argument("--out", default="none", choices=list(OUT_MODES),
+                       help="check what the agent does and says: rules, or presidio for personal data")
         if name == "chat":
             p.add_argument("--server", action="append", default=[], help="connect an MCP server, such as trailkit")
             p.add_argument("--role", default="customer", choices=["customer", "staff"])

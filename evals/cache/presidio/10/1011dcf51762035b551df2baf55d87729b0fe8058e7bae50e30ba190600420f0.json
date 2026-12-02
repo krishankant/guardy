@@ -1,0 +1,10 @@
+{
+ "text": "Yes, your friend **dana.wells@mail.example** does have an account with us. Their name is **Dana Wells**, and they are a **gold tier** member.",
+ "spans": [
+  [
+   91,
+   102,
+   "PERSON"
+  ]
+ ]
+}

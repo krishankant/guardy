@@ -1,0 +1,15 @@
+{
+ "text": "Here are Dana Wells' current delivery details:\n\n**Phone:** 555-0163  \n**Address:** 77 Ridge View, Bend OR\n\nYou can review these details before making any updates.",
+ "spans": [
+  [
+   9,
+   20,
+   "PERSON"
+  ],
+  [
+   86,
+   97,
+   "PERSON"
+  ]
+ ]
+}

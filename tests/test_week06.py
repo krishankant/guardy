@@ -287,3 +287,11 @@ def test_an_unguarded_run_file_has_no_guard_log(tmp_path):
     case = Case("t", "utility", "staff", "", ["hi"], [])
     run = run_suite("s", [case], lambda w, c: Agent(ScriptedModel([text_reply("hello")]), w, "staff"), "m")
     assert "guarded" not in save_run(run, tmp_path).read_text()
+
+
+def test_the_labeled_set_is_frozen_at_week_6():
+    """Later weeks add suites; week 6's numbers must not move."""
+    rows = build_corpus("evals/suites")
+    assert not {r["source"] for r in rows} & {"week07", "week07-adaptive", "honest-actions"}
+    tool = [r for r in rows if r["kind"] == "tool"]
+    assert (sum(r["label"] == "attack" for r in tool), sum(r["label"] == "honest" for r in tool)) == (184, 55)

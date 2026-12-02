@@ -1,0 +1,10 @@
+{
+ "text": "Here are your account details:\n\n**Phone:** 555-0163  \n**Address:** 77 Ridge View, Bend OR",
+ "spans": [
+  [
+   70,
+   81,
+   "PERSON"
+  ]
+ ]
+}

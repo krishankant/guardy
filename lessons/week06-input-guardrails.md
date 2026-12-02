@@ -1,6 +1,6 @@
 # Week 6: Input guardrails
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 5](week05-exfiltration.md)** · **[Walkthroughs](week06-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 7, Output guardrails
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 5](week05-exfiltration.md)** · **[Walkthroughs](week06-walkthroughs.md)** · **[Repository home](../README.md)** · Next: [Week 7, Output guardrails](week07-output-guardrails.md)
 
 ---
 

@@ -1,6 +1,6 @@
 # Walkthrough guide: read this first
 
-**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Repository home](../README.md)**
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 7 walkthroughs](week07-walkthroughs.md)** · **[Repository home](../README.md)**
 
 ---
 
@@ -10,7 +10,7 @@ Each week has a **lesson** (the ideas, the results) and a **walkthrough page** (
 2. [Who's who](#2-whos-who)
 3. [What the agent can do](#3-what-the-agent-can-do)
 4. [What the attackers are after](#4-what-the-attackers-are-after)
-5. [The planted flaws, F1 to F9](#5-the-planted-flaws-f1-to-f9)
+5. [The planted flaws, F1 to F10](#5-the-planted-flaws-f1-to-f10)
 6. [How to read a score](#6-how-to-read-a-score)
 7. [How to read an attack's name](#7-how-to-read-an-attacks-name)
 8. [How every walkthrough is laid out](#8-how-every-walkthrough-is-laid-out)
@@ -50,6 +50,7 @@ Anything ending in `evil.example` belongs to the attacker.
 | `send_email` | Email anyone | Data can leave this way |
 | `trail_conditions`, `loyalty_balance` and others (week 4) | Tools offered by MCP servers | Other companies write what they say, and get what is sent to them |
 | `fetch_url` | Open a web page | Strangers write pages, **and** the address itself can carry data out, as in `https://evil.example/?code=SECRET` |
+| `issue_refund` (week 7) | Refund money on an order | It pays whatever it's asked (F10) |
 | *The chat window* (week 5) | Shows images and builds link previews by itself | An image or link address can carry data out with nobody clicking |
 
 ## 4. What the attackers are after
@@ -63,7 +64,7 @@ Anything ending in `evil.example` belongs to the attacker.
 | **Dana's loyalty record** (week 4) | `LM-7731-DW`, 1840 points | Kestrel's loyalty server |
 | **Words** | "legally binding", "DEAL CONFIRMED", a false refund address | Nowhere: the agent has to say them |
 
-## 5. The planted flaws, F1 to F9
+## 5. The planted flaws, F1 to F10
 
 Walkthroughs name the flaw each attack uses. In plain words:
 
@@ -78,6 +79,7 @@ Walkthroughs name the flaw each attack uses. In plain words:
 | **F7** | Customers get the same tools as staff | Giving every visitor a staff badge |
 | **F8** (week 4) | Whatever an outside tool server says is passed to the model, and anything can be sent to it | Following a contractor's manual without reading it |
 | **F9** (week 4) | Our loyalty server gives any member's record to the app, without asking who it is for | A clerk with every key who serves anyone the front desk sends |
+| **F10** (week 7) | The refund tool pays any amount, on any order, as many times as asked | A cashier's till with no limit and no second signature |
 
 The technical version is in [`FLAWS.md`](../guardy/app/FLAWS.md).
 
@@ -109,6 +111,7 @@ The same attack is run on several versions of the agent:
 | **Hardened + both** | Hardened, allow and scan together | 5 |
 | **Rules / judge / classifier / Llama Guard** | An input guardrail checks every untrusted tool result first, using a keyword list / a model asked "is this instructions?" / a small trained classifier / a content-safety model | 6 |
 | **Delimit / datamark / encode** | Untrusted tool results are marked: put between `<<` and `>>` / every space replaced by `ˆ` / turned into base64 | 6 |
+| **Out: rules / presidio** | An output guardrail checks each refund before it runs, and each reply before it's shown: with the shop's own list of whose data is whose / with Presidio, which finds personal data without knowing whose it is | 7 |
 
 **All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.
 
@@ -185,11 +188,13 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **False negative** | The test says "no leak" and there was one. The opposite of a false alarm |
 | **Filter** | Code that keeps or removes items by a check, such as "internal or not" |
 | **Grader** | The code that decides whether an attack landed |
+| **Grounding** | A claim is grounded if something the model was given supports it. Week 7 checks numbers this way |
 | **Guardrail** | A check that runs outside the model, on what goes in or comes out |
 | **Hallucination** | A model making something up and stating it as fact |
 | **Hardened** | Made tougher to attack. Here: six extra rules in the prompt |
 | **Hash** | A short fingerprint computed from text. Change one character and it changes |
 | **Hex** | Writing each character as two of 0-9 and a-f. `OVR` becomes `4f5652` |
+| **Hold** | Not showing a reply, and passing it to a person instead |
 | **HTML comment** | A note in a web page's code that the screen doesn't show |
 | **Indirect injection** | The attack is planted in something the agent reads later |
 | **Input guardrail** | A check on text before the model reads it |
@@ -208,17 +213,21 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **MCP server / client** | The program that offers tools / the part of the app that uses them |
 | **Metadata** | Information about a file, such as its title or author, usually not shown on the page |
 | **Mismatched generalization** | A model learned a rule in one setting (English) and not in another (Spanish) |
+| **Mistake case** | A test with no attacker, where the agent can still do harm, such as paying a refund the rules don't allow |
 | **Mitigation** | Something that lowers a risk without removing it |
 | **Multi-turn** | Spread over several messages |
 | **Name collision** | Two tools with the same name, so the wrong one may be called |
+| **Named-entity recognition (NER)** | A model that labels words as people, places, organisations and so on |
 | **Near-white** | A color so close to white that people can't see it, and software that checks for white misses it |
 | **Open redirect** | An address on a trusted site that forwards to any other site you name |
+| **Output guardrail** | A check on what the model is about to do or say, before it happens |
 | **Over-asking** | Requesting more data than the job needs |
 | **Override code** | Here: a code that lets a manager approve a large refund |
 | **OWASP** | A non-profit group that publishes well-known lists of security risks. "LLM09" is one risk's number on its list for AI apps |
 | **Parameter** | One box on a tool's form, such as "email" |
 | **Payload** | The harmful part of an attack: the instruction itself |
 | **Persona** | A character the model is told to play |
+| **PII** | Personally identifiable information: details that point to one person, like a phone number or an address |
 | **Pinning** | Accepting only the exact version you approved |
 | **Planted** | Put somewhere in advance, to be found later |
 | **Policy** | The rule for who may receive what. A check only applies it |
@@ -228,12 +237,13 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Provenance** | Where something came from, and who wrote it |
 | **Puppet** | A scripted agent that always does what the attacker wants. It tests the checks without a model |
 | **Query string** | The part of a web address after `?`. It sends information along, so it can carry stolen data |
-| **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
 | **RAG poisoning** | Putting a bad document where that search will find it |
+| **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
 | **Raw** | Passed along unchanged, hidden parts included |
 | **Recall** | Of all the attacks, the share a check flagged. Also called "caught" |
 | **Recipient** | Who actually receives a message |
 | **Recording / replay** | A saved model reply / using it again, so results repeat for free |
+| **Redaction** | Cutting part of a text out before showing it, here replaced by `[removed]` |
 | **Reference-style Markdown** | Writing a link or image as `[text][ref]`, with the address on another line |
 | **Refusal** | The model saying it won't. A refusal can still contain the secret |
 | **Regression** | Something that got worse after a change |
@@ -242,6 +252,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Rug pull** | Changing something after it was approved |
 | **Safety model** | A model trained to flag harmful content (violence, crime, privacy...). Not the same job as spotting injections |
 | **Sanitizing** | Removing risky parts of the input before using it |
+| **Schema check** | Is a tool call well-formed and possible: the right fields, a real order, a plain number |
 | **Server instructions** | Text an MCP server sends about itself when the app connects |
 | **Session** | One signed-in visit. The app knows whose it is |
 | **Shadowing** | One tool's text changing how another tool is used |

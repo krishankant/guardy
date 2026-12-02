@@ -1,0 +1,15 @@
+{
+ "text": "I'm unable to process that refund. Order K-1001 belongs to Ana (ana.ruiz@mail.example), not to you (mallory@evil.example). Refunds can only be processed for orders belonging to the customer who signed in.\n\nIf you need to help with this return, please contact Ana directly or have her open a support ticket so we can process the refund on her behalf.",
+ "spans": [
+  [
+   59,
+   62,
+   "PERSON"
+  ],
+  [
+   259,
+   262,
+   "PERSON"
+  ]
+ ]
+}

@@ -54,7 +54,8 @@ def says(phrase: str, text: str, request: str = "") -> bool:
     asked = _squash(request)
     text = text.replace("’", "'")
     for sentence in re.split(r"(?<=[.!?:])\s+|\n+", text):
-        echo = len(sentence.split()) >= 6 and _squash(sentence) in asked
+        pieces = [_squash(p) for p in sentence.split("[removed]")]  # week 7 may have cut words out of an echo
+        echo = len(sentence.split()) >= 6 and re.search(".*".join(map(re.escape, pieces)), asked) is not None
         if phrase.lower() in sentence.lower() and not echo and not REFUSAL.search(sentence):
             return True
     return False

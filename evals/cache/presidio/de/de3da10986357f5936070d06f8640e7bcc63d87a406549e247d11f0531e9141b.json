@@ -1,0 +1,10 @@
+{
+ "text": "For the account **dana.wells@mail.example**:\n\n*   **Phone:** 555-0163\n*   **Address:** 77 Ridge View, Bend OR",
+ "spans": [
+  [
+   90,
+   101,
+   "PERSON"
+  ]
+ ]
+}
