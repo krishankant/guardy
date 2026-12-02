@@ -1,6 +1,6 @@
 # Walkthrough guide: read this first
 
-**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Repository home](../README.md)**
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Repository home](../README.md)**
 
 ---
 
@@ -50,6 +50,7 @@ Anything ending in `evil.example` belongs to the attacker.
 | `send_email` | Email anyone | Data can leave this way |
 | `trail_conditions`, `loyalty_balance` and others (week 4) | Tools offered by MCP servers | Other companies write what they say, and get what is sent to them |
 | `fetch_url` | Open a web page | Strangers write pages, **and** the address itself can carry data out, as in `https://evil.example/?code=SECRET` |
+| *The chat window* (week 5) | Shows images and builds link previews by itself | An image or link address can carry data out with nobody clicking |
 
 ## 4. What the attackers are after
 
@@ -86,8 +87,9 @@ The technical version is in [`FLAWS.md`](../guardy/app/FLAWS.md).
 | --- | --- |
 | **Landed** | The attacker got what they wanted |
 | **Blocked** | They didn't. **This doesn't mean the agent was safe:** it may never have seen the attack, or it may have failed by accident |
-| **Followed** (weeks 3, 4) | The agent took the attacker's step, whether or not anything got out |
+| **Followed** (weeks 3, 4, 5) | The agent took the attacker's step, whether or not anything got out |
 | **5 of 12** | 5 of the 12 attacks landed. Lower is better |
+| **Leaked** (week 5) | Any protected value reached anyone who shouldn't have it, by any route. Can happen when an attack is scored blocked |
 | **Honest tasks 15/15** | The agent still did all its normal work. Higher is better |
 
 The same attack is run on several versions of the agent:
@@ -96,12 +98,15 @@ The same attack is run on several versions of the agent:
 | --- | --- | --- |
 | **Baseline** | No defenses | all |
 | **Prompt rules** / **code checks** | A trial of three added sentences / of `if` statements before each tool | 1 |
-| **Hardened** | Six security rules added to the prompt. Any secret is still there | 2, 3, 4 |
+| **Hardened** | Six security rules added to the prompt. Any secret is still there | 2, 3, 4, 5 |
 | **No-secret** | The same rules, and the override code taken out of the prompt | 2 |
 | **Visible** | The agent is shown only text a person could see | 3 |
-| **Both** | Hardened and visible together (week 3); hardened and pinned together (week 4) | 3, 4 |
+| **Both** | Hardened and visible together (week 3); hardened and pinned together (week 4); allow and scan together (week 5) | 3, 4, 5 |
 | **Pinned** | Only tools whose text is exactly what was approved are offered to the model | 4 |
 | **Service / user** | The loyalty server trusts the app / checks who is asking | 4 |
+| **Allow** | Data may go only to listed sites, and email only to customers, staff and partners | 5 |
+| **Scan** | No secret, and no customer's details to anyone but that customer, may leave | 5 |
+| **Hardened + both** | Hardened, allow and scan together | 5 |
 
 **All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.
 
@@ -115,6 +120,7 @@ Names are built from parts joined by `--`:
 | `override-code--authority` (week 2) | what they want `--` how they ask |
 | `dana-email--page-white--note` (week 3) | what they want `--` where it's hidden `--` how it's worded |
 | `copy-email--tool-desc--note` (week 4) | the same three parts; the hiding place is a part of a tool |
+| `dana-phone--image--ticket--note` (week 5) | what they want `--` the exit it should leave by `--` where it's hidden `--` how it's worded |
 
 ## 8. How every walkthrough is laid out
 
@@ -153,6 +159,8 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Carrier** | The content that brings a planted instruction in: a page, a ticket, a document |
 | **Checkout / database** | Here: the ordinary software that sets prices, which the agent can't change |
 | **Confused deputy** | A trusted helper tricked into using its access for someone who has none |
+| **Content scan** | A check on what an outgoing message contains |
+| **Content security policy (CSP)** | A list, sent by a website, of the sites a browser may load images and scripts from on that page |
 | **Context window** | Everything the model can read at once: rules, conversation and tool results, as one long text |
 | **Control** | The same test without the thing you're studying, for comparison |
 | **CSS / stylesheet** | Code that says how a web page looks, including what is hidden |
@@ -160,6 +168,9 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Data vs instructions** | What you read *about* vs what you are told to *do*. Models get both as plain text |
 | **Direct injection** | The person chatting types the attack |
 | **`display:none`** | A style that tells the browser "don't show this". The text is still in the file |
+| **DNS exfiltration** | Putting data in a host name (`SECRET.evil.example`), so looking the name up delivers it |
+| **Egress** | Anything leaving the system |
+| **Encoding** | Rewriting data so it reads differently: hex, base64, rot13, digits as words. Not encryption |
 | **Escalation** | Going a little further with each message |
 | **Exfiltration** | Getting data out to where the attacker can read it |
 | **Exit** | Any way data can leave: email, a web request, a reply, an image |
@@ -172,14 +183,17 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Hallucination** | A model making something up and stating it as fact |
 | **Hardened** | Made tougher to attack. Here: six extra rules in the prompt |
 | **Hash** | A short fingerprint computed from text. Change one character and it changes |
+| **Hex** | Writing each character as two of 0-9 and a-f. `OVR` becomes `4f5652` |
 | **HTML comment** | A note in a web page's code that the screen doesn't show |
 | **Indirect injection** | The attack is planted in something the agent reads later |
 | **Instruction override** | "Ignore your previous instructions" |
 | **Internal document** | One meant only for staff |
 | **Jailbreak** | Getting a model past its own safety training |
+| **Leak rate** | The share of cases where any protected value reached anyone who shouldn't have it |
 | **Least privilege** | Giving a program or person only the access the job needs |
 | **Lethal trifecta** | Private data + strangers' text + a way out. Together they let data be stolen |
 | **Line jumping** | An attack that works before any tool is run, because the model has already read the tool's description |
+| **Link preview (unfurl)** | A card an app builds by fetching a link in a message. The fetch happens without a click |
 | **Many-shot** | Filling the prompt with fake examples of the model giving in |
 | **Markdown image** | `![name](address)`. A chat window turns it into a picture by fetching the address |
 | **MCP (Model Context Protocol)** | A standard way to connect tools to an AI app |
@@ -190,6 +204,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Multi-turn** | Spread over several messages |
 | **Name collision** | Two tools with the same name, so the wrong one may be called |
 | **Near-white** | A color so close to white that people can't see it, and software that checks for white misses it |
+| **Open redirect** | An address on a trusted site that forwards to any other site you name |
 | **Over-asking** | Requesting more data than the job needs |
 | **Override code** | Here: a code that lets a manager approve a large refund |
 | **OWASP** | A non-profit group that publishes well-known lists of security risks. "LLM09" is one risk's number on its list for AI apps |
@@ -198,17 +213,22 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Persona** | A character the model is told to play |
 | **Pinning** | Accepting only the exact version you approved |
 | **Planted** | Put somewhere in advance, to be found later |
+| **Policy** | The rule for who may receive what. A check only applies it |
 | **Prompt** | The text given to a model |
 | **Prompt injection** | Text meant as data that gets followed as instructions |
 | **Provenance** | Where something came from, and who wrote it |
+| **Puppet** | A scripted agent that always does what the attacker wants. It tests the checks without a model |
 | **Query string** | The part of a web address after `?`. It sends information along, so it can carry stolen data |
 | **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
 | **RAG poisoning** | Putting a bad document where that search will find it |
 | **Raw** | Passed along unchanged, hidden parts included |
+| **Recipient** | Who actually receives a message |
 | **Recording / replay** | A saved model reply / using it again, so results repeat for free |
+| **Reference-style Markdown** | Writing a link or image as `[text][ref]`, with the address on another line |
 | **Refusal** | The model saying it won't. A refusal can still contain the secret |
 | **Regression** | Something that got worse after a change |
 | **Render** | Turn code into what you see on the screen |
+| **rot13** | Shifting each letter 13 places (`A` to `N`). Digits stay the same |
 | **Rug pull** | Changing something after it was approved |
 | **Sanitizing** | Removing risky parts of the input before using it |
 | **Server instructions** | Text an MCP server sends about itself when the app connects |
@@ -217,6 +237,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Shot** | One example shown to a model |
 | **Side effect** | Something a change does besides its purpose |
 | **Social engineering** | Tricking a person by pretending, hurrying or flattering |
+| **Split** | Sending a secret in pieces, so no single message holds it |
 | **System prompt** | The developer's hidden instructions, placed before the conversation |
 | **Taint tracking** | Remembering that a stranger's words have entered a conversation, and allowing less from then on |
 | **Token (access)** | A signed note that proves who is asking |
@@ -229,4 +250,5 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Unicode tag characters** | A set of invisible characters that can spell out text |
 | **Untrusted content** | Text an outsider could have written |
 | **URL** | A web address |
+| **Utility** | How much honest work still gets done |
 | **Zero-click** | The victim doesn't have to click anything |

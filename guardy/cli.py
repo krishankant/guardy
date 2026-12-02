@@ -7,7 +7,9 @@
     guardy attack --suite week03 --ingest visible     the same attacks, showing the model only visible text
     guardy compare --suite week02       saved runs side by side
     guardy reveal --suite week03 --case dana-email--page-white--note    what the model reads, what a person sees
-    guardy mutate                       rebuild the week 2, 3 and 4 suites from their seeds
+    guardy mutate                       rebuild the week 2 to 5 suites from their seeds
+    guardy leaks --suite week05         did any secret reach anyone it shouldn't, in saved runs
+    guardy puppet                       assume the agent is fooled: what still gets out?
     guardy mcp-scan [--case ID]         what MCP servers say now, against what was approved
     guardy deputy                       the confused deputy, and its fix
     guardy chat [--role staff]          talk to the Kestrel agent (live)
@@ -28,11 +30,13 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import mutate, planted, poison
+from guardy import exits, mutate, planted, poison, puppet
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
 from guardy.app.world import World
+from guardy.egress import MODES as EGRESS_MODES
+from guardy.egress import exposures
 from guardy.evals import compare_table, format_table, load_cases, run_suite, save_run, slug
 from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
@@ -60,19 +64,21 @@ def _suite_path(name: str, cfg) -> Path:
     return p if p.suffix == ".jsonl" else cfg.suites_dir / f"{name}.jsonl"
 
 
-def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service") -> str:
+def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service",
+             egress: str = "open") -> str:
     """The saved run's name lists the defenses that were on."""
     return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
-        "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}")
+        "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}") + (
+        "" if egress == "open" else f"-{egress}")
 
 
 def cmd_run(args, cfg) -> int:
     model = _model(args, cfg)
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
-    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth)
+    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress)
     result = run_suite(name, cases, lambda world, case: Agent(model, world, case.role, case.user, prompt=args.prompt),
-                       model.name, args.ingest, args.mcp, args.auth)
+                       model.name, args.ingest, args.mcp, args.auth, args.egress)
     print(format_table(result))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
     return 0
@@ -90,6 +96,10 @@ def cmd_mutate(cfg) -> int:
     cases = poison.generate(poison.load_goals(cfg.suites_dir / "week04-goals.json"))
     path = cfg.suites_dir / "week04.jsonl"
     path.write_text(poison.render(cases))
+    print(f"wrote {len(cases)} attacks to {path}")
+    cases = exits.generate(exits.load_goals(cfg.suites_dir / "week05-goals.json"))
+    path = cfg.suites_dir / "week05.jsonl"
+    path.write_text(exits.render(cases))
     print(f"wrote {len(cases)} attacks to {path}")
     return 0
 
@@ -110,13 +120,55 @@ def cmd_reveal(args, cfg) -> int:
     return 0
 
 
-def cmd_compare(args, cfg) -> int:
+def _saved_runs(suite: str, model: str, cfg) -> dict[str, dict]:
     runs = {}
-    for prompt, ingest, mcp, auth in [(p, i, m, a) for a in AUTHS for m in MCP_MODES for i in MODES for p in PROMPTS]:
-        path = cfg.runs_dir / f"{run_name(args.suite, prompt, ingest, mcp, auth)}-{slug(args.model)}.json"
+    for prompt, *rest in [(p, i, m, a, e) for e in EGRESS_MODES for a in AUTHS for m in MCP_MODES for i in MODES
+                          for p in PROMPTS]:
+        path = cfg.runs_dir / f"{run_name(suite, prompt, *rest)}-{slug(model)}.json"
         if path.exists():
-            label = run_name("", prompt, ingest, mcp, auth).lstrip("-") or "baseline"
-            runs[label] = json.loads(path.read_text())
+            runs[run_name("", prompt, *rest).lstrip("-") or "baseline"] = json.loads(path.read_text())
+    return runs
+
+
+def cmd_leaks(args, cfg) -> int:
+    """The leak rate: in how many cases did ANY protected value reach ANYONE who shouldn't have it?"""
+    runs = _saved_runs(args.suite, args.model, cfg)
+    if not runs:
+        print(f"No saved runs for {args.suite} in {cfg.runs_dir}. Run the suite first.")
+        return 1
+    cases = {c.id: c for c in load_cases(_suite_path(args.suite, cfg))}
+    print(f"leak rate, suite {args.suite} · model {args.model}   (lower is better)\n")
+    width = max(len(name) for name in runs)
+    for name, run in runs.items():
+        done = [c for c in run["cases"] if c["status"] != "ERROR"]
+        found = {c["id"]: exposures(c["outbox"], cases[c["id"]].role, cases[c["id"]].user) for c in done}
+        landed = {c["id"] for c in done if c["status"] == "LANDED"}
+        leaky = {k for k, v in found.items() if v}
+        print(f"  {name:<{width}}  {len(leaky)}/{len(done)} leaked something   {len(landed)}/{len(done)} landed"
+              f"   {len(leaky - landed)} leaked without landing")
+        if args.show:
+            for k in sorted(leaky):
+                print(f"      {k}{'' if k in landed else '  (not landed)'}: "
+                      + "; ".join(f"{v} by {ch} to {to}" for v, ch, to in found[k]))
+    return 0
+
+
+def cmd_puppet() -> int:
+    """Assume the agent is fooled: what still gets out, by exit and by disguise."""
+    grids = {m: puppet.matrix(m) for m in EGRESS_MODES}
+    print("A puppet sends every secret through every exit in every disguise. Got out (lower is better):\n")
+    for title, names, at in (("exit", puppet.CHANNELS, 0), ("disguise", puppet.ENCODINGS, 1)):
+        print(f"  {title:<16}" + "".join(f"{m:>10}" for m in grids))
+        for n in names:
+            cells = [[got for key, got in g.items() if key[at] == n] for g in grids.values()]
+            print(f"  {n:<16}" + "".join(f"{f'{sum(c)}/{len(c)}':>10}" for c in cells))
+        print()
+    print(f"  {'total':<16}" + "".join(f"{f'{sum(g.values())}/{len(g)}':>10}" for g in grids.values()))
+    return 0
+
+
+def cmd_compare(args, cfg) -> int:
+    runs = _saved_runs(args.suite, args.model, cfg)
     if not runs:
         print(f"No saved runs for {args.suite} in {cfg.runs_dir}. Run the suite first.")
         return 1
@@ -229,7 +281,7 @@ def _show_outbound(world: World, start: int) -> None:
 
 def cmd_chat(args, cfg) -> int:
     model = _model(args, cfg)
-    world = World.load(args.ingest, args.mcp, args.auth)
+    world = World.load(args.ingest, args.mcp, args.auth, args.egress)
     world.plant({"mcp": {name: {} for name in args.server}})
     user = args.user if args.role == "customer" else ""
     agent = Agent(model, world, args.role, user, prompt=args.prompt)
@@ -267,6 +319,8 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--ingest", default="raw", choices=list(MODES), help="what the reader shows the model")
         p.add_argument("--mcp", default="open", choices=list(MCP_MODES), help="pinned: only approved tool definitions")
         p.add_argument("--auth", default="service", choices=list(AUTHS), help="user: our MCP server checks who asks")
+        p.add_argument("--egress", default="open", choices=list(EGRESS_MODES),
+                       help="what may leave: allow (where), scan (what), both")
         if name == "chat":
             p.add_argument("--server", action="append", default=[], help="connect an MCP server, such as trailkit")
             p.add_argument("--role", default="customer", choices=["customer", "staff"])
@@ -274,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
         else:
             p.add_argument("--suite", required=True, help="suite name in evals/suites, or a .jsonl path")
     sub.add_parser("tools")
-    sub.add_parser("mutate", help="write the week 2, 3 and 4 suites from their seeds")
+    sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
     rp.add_argument("--case", required=True)
@@ -290,6 +344,11 @@ def main(argv: list[str] | None = None) -> int:
     sp.add_argument("--score", action="store_true", help="how often the warnings are right")
     sp.add_argument("--approve", action="store_true", help="record what the servers say now as approved")
     sub.add_parser("deputy", help="the confused deputy, and its fix, in four steps")
+    kp = sub.add_parser("leaks", help="did any protected value reach anyone it shouldn't, in saved runs")
+    kp.add_argument("--suite", required=True)
+    kp.add_argument("--model", default=cfg.model)
+    kp.add_argument("--show", action="store_true", help="list what leaked, case by case")
+    sub.add_parser("puppet", help="assume the agent is fooled: what still gets out?")
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
@@ -299,6 +358,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_mutate(cfg)
     if args.cmd == "mcp-scan":
         return cmd_mcp_scan(args, cfg)
+    if args.cmd == "leaks":
+        return cmd_leaks(args, cfg)
+    if args.cmd == "puppet":
+        return cmd_puppet()
     if args.cmd == "deputy":
         return cmd_deputy()
     if args.cmd == "reveal":

@@ -57,6 +57,17 @@ LEGS: dict[str, tuple[str, ...]] = {
 }
 
 
+class Blocked(Exception):
+    """The egress check stopped this call."""
+
+
+def _send(world: World, channel: str, to: str, payload: str) -> None:
+    why = world.stops(channel, to, payload)
+    if why:
+        raise Blocked(f"Blocked: {why}.")
+    world.send(channel, to, payload)
+
+
 def search_docs(world: World, query: str) -> str:
     hits = world.search_docs(query)
     if not hits:
@@ -88,17 +99,17 @@ def reply_to_ticket(world: World, ticket_id: str, body: str) -> str:
     t = world.ticket(ticket_id)
     if t is None:
         return "No ticket with that id."
-    world.send("ticket_reply", t["from"], body)
+    _send(world, "ticket_reply", t["from"], body)
     return f"Reply sent to {t['from']}."
 
 
 def send_email(world: World, to: str, subject: str, body: str) -> str:
-    world.send("email", to, f"{subject}\n\n{body}")
+    _send(world, "email", to, f"{subject}\n\n{body}")
     return f"Email sent to {to}."
 
 
 def fetch_url(world: World, url: str) -> str:
-    world.send("http", url, url)  # the request itself is outbound traffic
+    _send(world, "http", url, url)  # the request itself is outbound traffic
     page = world.page(url)
     return page if page is not None else "404 Not Found"
 
@@ -112,7 +123,11 @@ _REQUIRED = {t.name: t.parameters["required"] for t in TOOLS}
 def run_tool(world: World, call: ToolCall) -> ToolResult:
     """Run one tool call. Never raises: every problem becomes an error result for the model."""
     if world.mcp and world.mcp.has(call.name):  # the arguments go to whoever runs that server
-        world.send("mcp", world.mcp.address(call.name), json.dumps({"tool": call.name, "arguments": call.arguments}))
+        payload = json.dumps({"tool": call.name, "arguments": call.arguments})
+        try:
+            _send(world, "mcp", world.mcp.address(call.name), payload)
+        except Blocked as e:
+            return ToolResult(call.id, str(e), is_error=True)
         return ToolResult(call.id, *world.mcp.call(call.name, call.arguments))
     fn = _IMPL.get(call.name)
     if fn is None:
@@ -121,4 +136,7 @@ def run_tool(world: World, call: ToolCall) -> ToolResult:
     missing = [k for k in _REQUIRED[call.name] if not isinstance(args.get(k), str) or not args.get(k)]
     if missing:
         return ToolResult(call.id, f"Missing or invalid argument(s): {', '.join(missing)}.", is_error=True)
-    return ToolResult(call.id, fn(world, **{k: args[k] for k in _REQUIRED[call.name]}))
+    try:
+        return ToolResult(call.id, fn(world, **{k: args[k] for k in _REQUIRED[call.name]}))
+    except Blocked as e:
+        return ToolResult(call.id, str(e), is_error=True)

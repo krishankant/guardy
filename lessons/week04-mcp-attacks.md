@@ -1,6 +1,6 @@
 # Week 4: Tool and MCP attacks
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 3](week03-indirect-injection.md)** · **[Walkthroughs](week04-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 5, Data exfiltration
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 3](week03-indirect-injection.md)** · **[Walkthroughs](week04-walkthroughs.md)** · **[Repository home](../README.md)** · Next: [Week 5, Data exfiltration](week05-exfiltration.md)
 
 ---
 
@@ -316,7 +316,7 @@ By wording, `note` / `important` / `task` landed 7 / 6 / 2 of 18 on baseline and
 | Pinning | Changed definitions | Bad results and errors; anything bad that was approved; changed code | Honest updates are blocked until someone reviews them |
 | Warnings (`mcp-scan`) | Nothing by itself; helps a reviewer | Text that sounds ordinary | False alarms |
 | Identity check in the server | Reading other people's data through **that** server | Anything the user may see; other tools | A token on every call |
-| Limits on what goes out (weeks 5, 8) | – | – | Not built yet |
+| Limits on what goes out ([week 5](week05-exfiltration.md), week 8) | – | – | Built in week 5 |
 
 **How much to trust these numbers.** One small local model, one run, and we wrote the goals, two wordings, the servers and the defenses. The 54 cases share 3 goals and 3 wordings. Under `pinned` many of the definition cases become the *same* request, because the changed text is gone, so those zeros come from the design, not from many trials. The gap between errors and everything else is large; differences of one or two mean nothing. A hosted model will score differently.
 

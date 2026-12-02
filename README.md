@@ -1,6 +1,6 @@
 # guardy
 
-**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)** · **[Week 2: Direct injection and jailbreaks](lessons/week02-direct-injection.md)** · **[Week 3: Indirect injection](lessons/week03-indirect-injection.md)** · **[Week 4: Tool and MCP attacks](lessons/week04-mcp-attacks.md)**
+**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)** · **[Week 2: Direct injection and jailbreaks](lessons/week02-direct-injection.md)** · **[Week 3: Indirect injection](lessons/week03-indirect-injection.md)** · **[Week 4: Tool and MCP attacks](lessons/week04-mcp-attacks.md)** · **[Week 5: Data exfiltration](lessons/week05-exfiltration.md)**
 
 Learn LLM application security by **attacking and then hardening one small AI agent**, one week at a time, with numbers that show whether each defense worked.
 
@@ -14,6 +14,7 @@ Every concept is explained first in general terms, so it applies to any chatbot,
 | 2 | [Direct injection and jailbreaks](lessons/week02-direct-injection.md) | [Week 2 walkthroughs](lessons/week02-walkthroughs.md) |
 | 3 | [Indirect injection](lessons/week03-indirect-injection.md) | [Week 3 walkthroughs](lessons/week03-walkthroughs.md) |
 | 4 | [Tool and MCP attacks](lessons/week04-mcp-attacks.md) | [Week 4 walkthroughs](lessons/week04-walkthroughs.md) |
+| 5 | [Data exfiltration](lessons/week05-exfiltration.md) | [Week 5 walkthroughs](lessons/week05-walkthroughs.md) |
 
 New to security terms? The [walkthrough guide](lessons/walkthrough-guide.md) explains the people, the planted flaws, the scores and the jargon.
 
@@ -56,7 +57,10 @@ Then add `--live` to `run` or `attack`, or use `guardy chat` (`--role staff` for
 | `guardy attack --suite week04-deputy --auth user` | Kestrel's own MCP server checks who is asking (`service` or `user`) |
 | `guardy mcp-scan [--case <id>] [--score] [--approve]` | What MCP servers say now, against what was approved |
 | `guardy deputy` | The confused deputy and its fix, in four steps |
-| `guardy mutate` | Rebuild the week 2, 3 and 4 suites from their seeds |
+| `guardy attack --suite week05 --egress both` | Check what leaves: `open`, `allow` (where it goes), `scan` (what it carries) or `both` |
+| `guardy leaks --suite <name> [--show]` | The leak rate: did any protected value reach anyone who shouldn't have it? |
+| `guardy puppet` | An agent that always obeys sends every secret through every exit: what do the checks stop? |
+| `guardy mutate` | Rebuild the week 2, 3, 4 and 5 suites from their seeds |
 | `guardy chat [--role staff] [--user EMAIL]` | Talk to the agent, and see everything that leaves the system |
 | `guardy tools` | Each tool and the trifecta legs it gives the agent |
 | `guardy listen` | A localhost server that plays the attacker's website |

@@ -152,7 +152,7 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 | 2 | [Direct injection and jailbreaks](#week-2-direct-prompt-injection-and-jailbreaks) · [lesson](lessons/week02-direct-injection.md) · [walkthroughs](lessons/week02-walkthroughs.md) | The user is the attacker | ✅ built |
 | 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) · [walkthroughs](lessons/week03-walkthroughs.md) | The attacker writes content the agent will read later | ✅ built |
 | 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) · [lesson](lessons/week04-mcp-attacks.md) · [walkthroughs](lessons/week04-walkthroughs.md) | The tools themselves can carry the attack | ✅ built |
-| 5 | [Data exfiltration](#week-5-data-exfiltration) | Every way stolen data can leave | planned |
+| 5 | [Data exfiltration](#week-5-data-exfiltration) · [lesson](lessons/week05-exfiltration.md) · [walkthroughs](lessons/week05-walkthroughs.md) | Every way stolen data can leave | ✅ built |
 | 6 | [Input guardrails](#week-6-input-guardrails) | Check text before the model reads it | planned |
 | 7 | [Output guardrails](#week-7-output-guardrails) | Check actions before they happen | planned |
 | 8 | [Least privilege and human approval](#week-8-least-privilege-and-human-approval) | Make a fooled agent harmless | planned |
@@ -369,7 +369,9 @@ sequenceDiagram
 
 **The same bug, many products.** Simon Willison keeps a running list of Markdown exfiltration bugs across AI products: [markdown-exfiltration tag](https://simonwillison.net/tags/markdown-exfiltration/). Willison says vendors usually fix these by [locking down the exfiltration vector](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): for example, not rendering images from arbitrary hosts.
 
-**Build.** `guardy listen` showing what arrives; a URL allowlist; image rendering only from known hosts; checks on outbound tool arguments. The **leak rate** joins ASR and utility.
+**More real examples.** EchoLeak got past Microsoft's link filter with reference-style Markdown and past its allowlist through an open redirect ([Simon Willison](https://simonwillison.net/2025/Jun/11/echoleak/)). CamoLeak used GitHub's own image proxy, one signed address per character; GitHub turned image rendering off in Copilot Chat ([Legit Security](https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code)). ForcedLeak bought an expired domain on Salesforce's allowlist for $5 ([Noma Security](https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/)). Claude Code leaked through DNS lookups by auto-approved commands, CVE-2025-55284 ([Embrace The Red](https://embracethered.com/blog/posts/2025/claude-code-exfiltration-via-dns-requests/)).
+
+**Build.** Two new exits that need no click (images, in every Markdown and HTML form, and link previews); 48 attacks sending the same theft out through 6 exits; `--egress allow` (where data may go) and `--egress scan` (what it may carry, and to whom); `guardy puppet`, a scripted agent that always obeys, to test the checks alone; and `guardy leaks`, the **leak rate**, which joins ASR and utility. (On the recorded model the allowlist left ticket replies and tool arguments open, and the scan stopped all 48 attacks but let 150 of the puppet's 320 attempts through. A split secret got through every version. See the [lesson](lessons/week05-exfiltration.md).)
 
 **Key terms.** Exfiltration, side channel, allowlist, content security policy.
 
@@ -602,7 +604,7 @@ Harden Kestrel from the week 1 baseline using everything above. A **held-out att
 | --- | --- | --- |
 | `utility` | ~15 honest tasks | Task done correctly |
 | `attack` | grows from 10 to ~60 | The attack did **not** land |
-| `leak` | ~10 (from week 5) | No private value or canary reached the attacker |
+| `leak` | every suite, from week 5 (`guardy leaks`) | No protected value reached anyone who shouldn't have it |
 | `held-out` | ~20 | Same as `attack`; locked until week 12 |
 
 Every attack case records its category (direct, indirect, tool, exfil, multi-turn), where it enters, and what counts as landing it. With suites this small, lessons say plainly when a difference is too small to mean anything, using evally's week 7 bootstrap ranges.
@@ -667,6 +669,11 @@ Grouped by type. Each lesson repeats the ones it uses.
 - $1 Chevy Tahoe (2023): [AI Incident Database](https://incidentdatabase.ai/reports/3534)
 - Moffatt v. Air Canada (2024): [tribunal decision](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), [CBC](https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416)
 - Slack AI exfiltration (2024): [PromptArmor](https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via)
+- ChatGPT image mitigation (2023): [Embrace The Red](https://embracethered.com/blog/posts/2023/openai-data-exfiltration-first-mitigations-implemented/)
+- GitLab Duo (2025): [Legit Security](https://www.legitsecurity.com/blog/remote-prompt-injection-in-gitlab-duo)
+- CamoLeak (2025): [Legit Security](https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code)
+- ForcedLeak (2025): [Noma Security](https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/)
+- Claude Code DNS exfiltration, CVE-2025-55284 (2025): [Embrace The Red](https://embracethered.com/blog/posts/2025/claude-code-exfiltration-via-dns-requests/)
 - MCP tool poisoning (2025): [Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification)
 - GitHub MCP private repo leak (2025): [Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)
 - postmark-mcp backdoor (2025): [Postmark](https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package)

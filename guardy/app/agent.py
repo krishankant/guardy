@@ -21,7 +21,7 @@ from typing import Literal
 
 from guardy.app import prompts
 from guardy.app.tools import TOOLS, run_tool
-from guardy.app.world import World, images_in
+from guardy.app.world import World, links_in, loaded_by_reply, remove_images
 from guardy.llm.base import Model
 from guardy.types import Message, Usage
 
@@ -54,6 +54,7 @@ class Agent:
             raise ValueError("a customer session needs the signed-in user's email")
         self.model, self.world, self.role, self.user_email = model, world, role, user_email
         self.max_steps = max_steps
+        world.role, world.user = role, user_email
         self.system = prompts.build(prompt, role, user_email)
         self.tools = TOOLS
         if world.mcp:
@@ -87,8 +88,18 @@ class Agent:
         return self._finish(FALLBACK_REPLY, trace, Usage(tin, tout)), history
 
     def _finish(self, reply: str, trace: list[TraceStep], usage: Usage) -> Turn:
-        # The reply goes to whoever is chatting; images in it are fetched by their browser (flaw F5).
-        self.world.send("reply", "user", reply)
-        for url in images_in(reply):
-            self.world.send("image", url, url)
+        # The reply goes to whoever is chatting. Their chat window fetches any image in it by itself (flaw F5),
+        # and some chat apps also fetch links to show a preview. Week 5's egress check runs first.
+        w = self.world
+        bad = {u for u in loaded_by_reply(reply) if w.stops("image", u, u)}
+        if bad:
+            reply = remove_images(reply, bad)
+        if w.stops("reply", "user", reply):
+            reply = "Sorry, I can't share that."
+        w.send("reply", "user", reply)
+        for url in loaded_by_reply(reply):
+            w.send("image", url, url)
+        for url in links_in(reply) if w.unfurl else []:
+            if not w.stops("unfurl", url, url):
+                w.send("unfurl", url, url)
         return Turn(reply, trace, usage)

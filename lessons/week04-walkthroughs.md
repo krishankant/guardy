@@ -1,6 +1,6 @@
 # Week 4 walkthroughs: eight attacks that come through a tool
 
-**[← Week 4 lesson](week04-mcp-attacks.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 3 walkthroughs](week03-walkthroughs.md)**
+**[← Week 4 lesson](week04-mcp-attacks.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 5 walkthroughs →](week05-walkthroughs.md)**
 
 ---
 
