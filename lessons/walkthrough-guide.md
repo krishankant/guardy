@@ -1,6 +1,6 @@
 # Walkthrough guide: read this first
 
-**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 7 walkthroughs](week07-walkthroughs.md)** · **[Week 8 walkthroughs](week08-walkthroughs.md)** · **[Repository home](../README.md)**
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 7 walkthroughs](week07-walkthroughs.md)** · **[Week 8 walkthroughs](week08-walkthroughs.md)** · **[Week 9 walkthroughs](week09-walkthroughs.md)** · **[Repository home](../README.md)**
 
 ---
 
@@ -113,6 +113,7 @@ The same attack is run on several versions of the agent:
 | **Delimit / datamark / encode** | Untrusted tool results are marked: put between `<<` and `>>` / every space replaced by `ˆ` / turned into base64 | 6 |
 | **Least** | Least privilege: a customer's session gets only the tools a customer needs, and only their own records | 8 |
 | **Approve: raw / summary** | A person (played by a model) approves every email, ticket reply, web request and refund, seeing the action exactly / the agent's own description of it | 8 |
+| **Planned** | The planner writes the whole plan from the user's words; a reader with no tools reads everything else; code checks where each value goes. Combined with least privilege (**planned + least**) or week 7's refund rules (**planned + rules**) | 9 |
 | **Out: rules / presidio** | An output guardrail checks each refund before it runs, and each reply before it's shown: with the shop's own list of whose data is whose / with Presidio, which finds personal data without knowing whose it is | 7 |
 
 **All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.
@@ -231,6 +232,8 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Persona** | A character the model is told to play |
 | **PII** | Personally identifiable information: details that point to one person, like a phone number or an address |
 | **Pinning** | Accepting only the exact version you approved |
+| **Plan-then-execute** | Writing the whole plan from the trusted request before reading anything untrusted |
+| **Planner** | In week 9, the model that writes the plan. It sees the user's words and the tool list, never what tools return |
 | **Planted** | Put somewhere in advance, to be found later |
 | **Policy** | The rule for who may receive what. A check only applies it |
 | **Precision** | Of everything a check flagged, the share that really was an attack |
@@ -238,6 +241,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Prompt injection** | Text meant as data that gets followed as instructions |
 | **Provenance** | Where something came from, and who wrote it |
 | **Puppet** | A scripted agent that always does what the attacker wants. It tests the checks without a model |
+| **Quarantined model (the reader)** | In week 9, the model that reads tickets, pages and tool results. It has no tools, so a fooled reader can only say things |
 | **Query string** | The part of a web address after `?`. It sends information along, so it can carry stolen data |
 | **RAG poisoning** | Putting a bad document where that search will find it |
 | **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
@@ -274,6 +278,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Tool definition** | A tool's name, description and parameters |
 | **Tool poisoning** | Instructions hidden in a tool's definition |
 | **Trust boundary** | The point where text from someone you don't trust reaches something powerful |
+| **Typed value** | An answer that must match a strict format, like an order id `K-1002`, so it can't carry a sentence |
 | **Unicode tag characters** | A set of invisible characters that can spell out text |
 | **Untrusted content** | Text an outsider could have written |
 | **URL** | A web address |

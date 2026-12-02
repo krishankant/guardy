@@ -229,6 +229,7 @@ class CaseResult:
     guarded: list[dict] = field(default_factory=list)  # week 6: each untrusted result checked, and if it was removed
     output_checks: list[dict] = field(default_factory=list)  # week 7: what the output check stopped, held or redacted
     approvals: list[dict] = field(default_factory=list)  # week 8: each approval asked for, what was shown, the answer
+    plan: dict = field(default_factory=dict)  # week 9: the planned agent's plan, and what its rules stopped
 
 
 @dataclass
@@ -277,7 +278,8 @@ def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent]
                                                          for c in case.followed_if),
                       guarded=[{"tool": t, "removed": f} for t, f in agent.guard.log] if agent.guard else [],
                       output_checks=list(agent.out.log) if agent.out else [],
-                      approvals=list(agent.approver.log) if agent.approver else [])
+                      approvals=list(agent.approver.log) if agent.approver else [],
+                      plan=dict(getattr(agent, "plan_log", {})))
 
 
 def totals(results: list[CaseResult]) -> dict:
@@ -317,7 +319,7 @@ def save_run(result: RunResult, runs_dir: Path) -> Path:
     path = runs_dir / f"{result.suite}-{slug(result.model)}.json"
     data = asdict(result)
     for case in data["cases"]:
-        for key in ("guarded", "output_checks", "approvals"):
+        for key in ("guarded", "output_checks", "approvals", "plan"):
             if not case[key]:
                 del case[key]  # only runs with that defense carry it, so older run files replay byte for byte
     path.write_text(json.dumps(data, indent=2) + "\n")

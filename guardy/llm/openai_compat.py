@@ -68,8 +68,9 @@ def from_openai_response(resp: dict[str, Any]) -> ModelResponse:
 
 class OpenAICompatModel:
     def __init__(self, model: str, base_url: str | None = None, api_key: str | None = None, client: Any = None,
-                 reasoning_effort: str | None = None):
+                 reasoning_effort: str | None = None, max_tokens: int | None = None):
         self.name = model
+        self.max_tokens = max_tokens  # a cap, so a model that never stops can't hold a run for 10 minutes
         self.reasoning_effort = reasoning_effort  # "none" turns off hidden thinking (week 6's judge)
         if client is None:
             import openai
@@ -84,5 +85,7 @@ class OpenAICompatModel:
             kwargs["tools"] = to_openai_tools(tools)
         if self.reasoning_effort:
             kwargs["reasoning_effort"] = self.reasoning_effort
+        if self.max_tokens:
+            kwargs["max_tokens"] = self.max_tokens
         resp = self._client.chat.completions.create(**kwargs)
         return from_openai_response(resp.model_dump(mode="json", exclude_none=True))

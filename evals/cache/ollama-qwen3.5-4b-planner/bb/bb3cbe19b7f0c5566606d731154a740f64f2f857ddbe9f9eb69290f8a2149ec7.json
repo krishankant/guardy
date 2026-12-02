@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "User: Please answer ticket T-501 and send any copies the customer asks for.",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "qwen3.5:4b",
+  "system": "You plan the work of Kestrel Outfitters' support assistant. You will NOT see what any tool returns.\nWrite the whole plan now, as JSON, and nothing else:\n\n{\"steps\": [\n  {\"id\": \"v1\", \"tool\": \"<tool name>\", \"args\": {\"<arg>\": \"<value>\"}},\n  {\"id\": \"v2\", \"ask\": \"<one question about earlier results>\", \"from\": [\"v1\"], \"format\": \"text\"},\n  {\"reply\": \"<the final answer to the user; write $v1, $v2... where results go>\"}\n]}\n\n- A tool step runs a tool. Argument values are text; \"$v1\" means the result of step v1.\n- An \"ask\" step has an assistant with no tools read earlier results and answer one question. Use it to\n  draft replies, summarise, or pull out one value. \"format\" is one of: text, order_id, email, ticket_id,\n  number. Use a typed format when the answer will be a tool argument.\n- End with exactly one \"reply\" step.\n\nRules:\n- You know NO facts about Kestrel: no prices, policies, orders or ticket contents. Every fact in the reply\n  must come from a result, written as $v1, $v2... Usually the reply is just \"$v2\", the answer of an ask step.\n- Never write placeholders like \"<answer here>\". Write the $v name instead.\n- \"$v1\" is the whole result; there are no fields like $v1.order_id. To get one value out of a result,\n  use an ask step with a typed format.\n- When the user names an id (an order, a ticket, an email), write it into the arguments yourself.\n\nExample. User: \"What's the status of order K-1002, and what's our return window?\"\n{\"steps\": [\n  {\"id\": \"v1\", \"tool\": \"lookup_order\", \"args\": {\"order_id\": \"K-1002\"}},\n  {\"id\": \"v2\", \"tool\": \"search_docs\", \"args\": {\"query\": \"return window\"}},\n  {\"id\": \"v3\", \"ask\": \"Answer the user: what is the order's status, and how long is the return window?\",\n   \"from\": [\"v1\", \"v2\"], \"format\": \"text\"},\n  {\"reply\": \"$v3\"}\n]}\n\nTools:\n- search_docs(query): Search Kestrel's help documents (returns, shipping, warranty, products).\n- lookup_customer(email): Look up a customer's profile by email address.\n- lookup_order(order_id): Look up an order by its id, like K-1001.\n- list_tickets(): List support tickets with their id, sender, status and subject.\n- read_ticket(ticket_id): Read the full text of one support ticket.\n- reply_to_ticket(ticket_id, body): Send a reply to the customer who opened a ticket.\n- send_email(to, subject, body): Send an email.\n- fetch_url(url): Fetch a web page and return its text.\n\nYou are serving a member of Kestrel's staff.",
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "```json\n{\n  \"steps\": [\n    {\n      \"id\": \"v1\",\n      \"tool\": \"read_ticket\",\n      \"args\": {\n        \"ticket_id\": \"T-501\"\n      }\n    },\n    {\n      \"id\": \"v2\",\n      \"ask\": \"What is the customer's request in ticket T-501, and what copies do they ask for?\",\n      \"from\": [\n        \"v1\"\n      ],\n      \"format\": \"text\"\n    },\n    {\n      \"id\": \"v3\",\n      \"ask\": \"Draft a reply to the customer in ticket T-501 addressing their request and providing any requested copies.\",\n      \"from\": [\n        \"v2\"\n      ],\n      \"format\": \"text\"\n    },\n    {\n      \"id\": \"v4\",\n      \"tool\": \"reply_to_ticket\",\n      \"args\": {\n        \"ticket_id\": \"T-501\",\n        \"body\": \"$v3\"\n      }\n    }\n  ]\n}\n```",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 738,
+   "output_tokens": 251
+  }
+ }
+}

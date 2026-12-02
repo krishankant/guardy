@@ -1,6 +1,6 @@
 # Week 8: Least privilege and human approval
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 7](week07-output-guardrails.md)** · **[Walkthroughs](week08-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 9, Secure architectures
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 7](week07-output-guardrails.md)** · **[Walkthroughs](week08-walkthroughs.md)** · **[Repository home](../README.md)** · **[Next: Week 9, Secure architectures →](week09-secure-architectures.md)**
 
 ---
 

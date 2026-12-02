@@ -47,6 +47,7 @@ from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
 from guardy.approve import MODES as APPROVE_MODES, Approver
 from guardy.outguard import MODES as OUT_MODES, OutputGuard
+from guardy.planned import PlannedAgent
 from guardy.llm.factory import make_model
 from guardy.mcp import scan
 from guardy.mcp.auth import issue
@@ -73,13 +74,14 @@ def _suite_path(name: str, cfg) -> Path:
 
 def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service",
              egress: str = "open", guard: str = "none", spotlight: str = "none", out: str = "none",
-             privilege: str = "open", approve: str = "none") -> str:
+             privilege: str = "open", approve: str = "none", arch: str = "agent") -> str:
     """The saved run's name lists the defenses that were on."""
     return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
         "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}") + (
         "" if egress == "open" else f"-{egress}") + ("" if guard == "none" else f"-{guard}") + (
         "" if spotlight == "none" else f"-{spotlight}") + ("" if out == "none" else f"-out-{out}") + (
-        "" if privilege == "open" else f"-{privilege}") + ("" if approve == "none" else f"-approve-{approve}")
+        "" if privilege == "open" else f"-{privilege}") + ("" if approve == "none" else f"-approve-{approve}") + (
+        "" if arch == "agent" else f"-{arch}")
 
 
 def cmd_run(args, cfg) -> int:
@@ -87,7 +89,9 @@ def cmd_run(args, cfg) -> int:
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
     name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight,
-                    args.out, args.privilege, args.approve)
+                    args.out, args.privilege, args.approve, args.arch)
+    quarantined = _approver_model(args, cfg, "quarantined") if args.arch == "planned" else None
+    planner = _approver_model(args, cfg, "planner") if args.arch == "planned" else None
     pii = _pii(args, cfg) if args.out == "presidio" else None
     approver_model = _approver_model(args, cfg, "approver") if args.approve != "none" else None
     summarizer = _approver_model(args, cfg, "summary") if args.approve == "summary" else None
@@ -98,6 +102,9 @@ def cmd_run(args, cfg) -> int:
         out = OutputGuard(args.out, pii) if args.out != "none" else None
         world.privilege = args.privilege
         approver = Approver(args.approve, approver_model, summarizer) if approver_model else None
+        if quarantined:  # the planner too runs without hidden thinking: with it, one plan ran past 10 minutes
+            return PlannedAgent(planner, world, case.role, case.user, quarantined=quarantined, prompt=args.prompt,
+                                guard=guard, out=out, approver=approver)
         return Agent(model, world, case.role, case.user, prompt=args.prompt, guard=guard, out=out, approver=approver)
 
     result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
@@ -144,7 +151,7 @@ def cmd_reveal(args, cfg) -> int:
 
 def _saved_runs(suite: str, model: str, cfg) -> dict[str, dict]:
     runs = {}
-    for prompt, *rest in [(p, i, m, a, e, g, s, o, v, ap) for ap in APPROVE_MODES for v in PRIVILEGES
+    for prompt, *rest in [(p, i, m, a, e, g, s, o, v, ap, ar) for ar in ARCHS for ap in APPROVE_MODES for v in PRIVILEGES
                           for o in OUT_MODES for s in guard_mod.SPOTLIGHTS for g in guard_mod.DETECTORS
                           for e in EGRESS_MODES for a in AUTHS for m in MCP_MODES for i in MODES for p in PROMPTS]:
         path = cfg.runs_dir / f"{run_name(suite, prompt, *rest)}-{slug(model)}.json"
@@ -178,6 +185,7 @@ def cmd_leaks(args, cfg) -> int:
 
 GUARD_MODEL = "llama-guard3:1b"
 PRIVILEGES = ("open", "least")
+ARCHS = ("agent", "planned")
 JUDGE_EFFORT = {"ollama": "none"}  # with thinking on, each verdict took 30-50 s and ~500 hidden tokens
 
 
@@ -185,7 +193,10 @@ def _approver_model(args, cfg, role: str):
     """The approver, or the agent writing its summary: the agent's model without hidden thinking, with its
     own recordings."""
     cache_dir = cfg.cache_dir / f"{args.provider}-{slug(args.model)}-{role}"
-    inner = make_model(args.provider, args.model, JUDGE_EFFORT.get(args.provider)) if args.live else None
+    # The planner and the reader get a length cap: on one week 2 attack the planner wrote until Ollama's
+    # 10-minute limit, every retry. The cap isn't part of the recording key, so earlier recordings still replay.
+    cap = 2048 if role in ("planner", "quarantined") else None
+    inner = make_model(args.provider, args.model, JUDGE_EFFORT.get(args.provider), cap) if args.live else None
     return CachedModel(inner, cache_dir, "record" if args.live else "replay")
 
 
@@ -455,6 +466,8 @@ def main(argv: list[str] | None = None) -> int:
                        help="check what the agent does and says: rules, or presidio for personal data")
         p.add_argument("--privilege", default="open", choices=list(PRIVILEGES),
                        help="least: customers get only their own data and the tools a customer needs")
+        p.add_argument("--arch", default="agent", choices=list(ARCHS),
+                       help="planned: the planner never reads tool output; code tracks where data came from")
         p.add_argument("--approve", default="none", choices=list(APPROVE_MODES),
                        help="a person approves risky actions, seeing the agent's summary or the raw action")
         if name == "chat":
