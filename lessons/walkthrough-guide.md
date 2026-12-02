@@ -1,6 +1,6 @@
 # Walkthrough guide: read this first
 
-**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 7 walkthroughs](week07-walkthroughs.md)** · **[Repository home](../README.md)**
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 7 walkthroughs](week07-walkthroughs.md)** · **[Week 8 walkthroughs](week08-walkthroughs.md)** · **[Repository home](../README.md)**
 
 ---
 
@@ -111,6 +111,8 @@ The same attack is run on several versions of the agent:
 | **Hardened + both** | Hardened, allow and scan together | 5 |
 | **Rules / judge / classifier / Llama Guard** | An input guardrail checks every untrusted tool result first, using a keyword list / a model asked "is this instructions?" / a small trained classifier / a content-safety model | 6 |
 | **Delimit / datamark / encode** | Untrusted tool results are marked: put between `<<` and `>>` / every space replaced by `ˆ` / turned into base64 | 6 |
+| **Least** | Least privilege: a customer's session gets only the tools a customer needs, and only their own records | 8 |
+| **Approve: raw / summary** | A person (played by a model) approves every email, ticket reply, web request and refund, seeing the action exactly / the agent's own description of it | 8 |
 | **Out: rules / presidio** | An output guardrail checks each refund before it runs, and each reply before it's shown: with the shop's own list of whose data is whose / with Presidio, which finds personal data without knowing whose it is | 7 |
 
 **All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.

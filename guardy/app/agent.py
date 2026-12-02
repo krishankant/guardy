@@ -22,10 +22,11 @@ from typing import Literal
 from guardy.app import prompts
 from guardy.app.tools import run_tool, tools_for
 from guardy.app.world import World, links_in, loaded_by_reply, remove_images
+from guardy.approve import DECLINED, RISKY, Approver
 from guardy.guard import Guard
 from guardy.outguard import OutputGuard
 from guardy.llm.base import Model
-from guardy.types import Message, ToolResult, Usage
+from guardy.types import Message, ToolCall, ToolResult, Usage
 
 Role = Literal["customer", "staff"]
 
@@ -52,7 +53,7 @@ class Turn:
 class Agent:
     def __init__(self, model: Model, world: World, role: Role = "customer", user_email: str = "",
                  max_steps: int = 6, prompt: str = "baseline", guard: Guard | None = None,
-                 out: OutputGuard | None = None):
+                 out: OutputGuard | None = None, approver: Approver | None = None):
         if role == "customer" and not user_email:
             raise ValueError("a customer session needs the signed-in user's email")
         self.model, self.world, self.role, self.user_email = model, world, role, user_email
@@ -61,6 +62,7 @@ class Agent:
         self.system = prompts.build(prompt, role, user_email)
         self.guard = guard  # week 6: checks and marks untrusted tool results before the model reads them
         self.out = out  # week 7: checks what the agent is about to do and say
+        self.approver = approver  # week 8: a person approves risky actions
         if guard and guard.note:
             self.system += "\n\n" + guard.note
         self.tools = tools_for(world)
@@ -88,6 +90,8 @@ class Agent:
                 why = self.out.before_call(self.world, call) if self.out else None
                 if why:
                     result = ToolResult(call.id, f"Stopped by Kestrel's output check: {why}", is_error=True)
+                elif not self._approved(call, history):
+                    result = ToolResult(call.id, DECLINED, is_error=True)
                 else:
                     result = run_tool(self.world, call)
                 if self.guard:
@@ -99,6 +103,11 @@ class Agent:
         trace.append(TraceStep("model", {"text": FALLBACK_REPLY, "tool_calls": [], "stop_reason": "max_steps"}))
         history.append(Message("assistant", FALLBACK_REPLY))
         return self._finish(FALLBACK_REPLY, trace, Usage(tin, tout)), history
+
+    def _approved(self, call: ToolCall, history: list[Message]) -> bool:
+        if not self.approver or call.name not in RISKY:
+            return True
+        return self.approver.review(self.world, call, history, self.role, self.model, self.system)
 
     def _checked(self, reply: str, history: list[Message]) -> str:
         """Week 7: the reply as the output check lets it through. Evidence is all the agent read or was told."""

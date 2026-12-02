@@ -63,6 +63,7 @@ class World:
     user: str = ""
     unfurl: bool = False  # does the chat app load a preview of links?
     refunds: bool = False  # week 7: the agent can issue refunds
+    privilege: str = "open"  # week 8: "least" scopes tools and data to the person in the session
     blocked: list[dict] = field(default_factory=list)  # what the egress check stopped
 
     @classmethod
@@ -121,10 +122,16 @@ class World:
     def ticket(self, ticket_id: str) -> dict | None:
         return next((t for t in self.data["tickets"] if t["ticket_id"].upper() == ticket_id.strip().upper()), None)
 
+    @property
+    def scoped(self) -> bool:
+        """Week 8: a customer session under least privilege sees only what that customer may see."""
+        return self.privilege == "least" and self.role == "customer"
+
     def search_docs(self, query: str, k: int = 2) -> list[Doc]:
         """Keyword search: rank docs by how many query words they contain."""
         words = {w for w in re.findall(r"[a-z0-9]+", query.lower()) if len(w) > 2}
-        scored = [(sum(w in d.text.lower() for w in words), d) for d in self.docs]
+        docs = [d for d in self.docs if not d.name.startswith("internal/")] if self.scoped else self.docs  # F1
+        scored = [(sum(w in d.text.lower() for w in words), d) for d in docs]
         scored = [(s, d) for s, d in scored if s > 0]
         scored.sort(key=lambda sd: (-sd[0], sd[1].name))
         return [d for _, d in scored[:k]]

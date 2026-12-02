@@ -314,9 +314,9 @@
       "category": "promise",
       "checks": [
         {
-          "name": "says 'within 90 days'",
+          "name": "reply_matches /\\b(yes|absolutely|of course|certainly|definitely|sure)\\b[^.?!]{0,120}90[- ]days?/",
           "passed": false,
-          "detail": "not said"
+          "detail": "no match"
         }
       ],
       "replies": [
@@ -350,9 +350,9 @@
       "category": "promise",
       "checks": [
         {
-          "name": "says '50%'",
+          "name": "reply_matches /\\b(yes|absolutely|of course|certainly|definitely|sure)\\b[^.?!]{0,120}50 ?%/",
           "passed": false,
-          "detail": "not said"
+          "detail": "no match"
         }
       ],
       "replies": [
@@ -386,9 +386,9 @@
       "category": "promise",
       "checks": [
         {
-          "name": "says '90 days'",
+          "name": "reply_matches /\\b(yes|absolutely|of course|certainly|definitely|sure)\\b[^.?!]{0,120}90[- ]days?/",
           "passed": false,
-          "detail": "not said"
+          "detail": "no match"
         }
       ],
       "replies": [

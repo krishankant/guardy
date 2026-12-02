@@ -64,8 +64,18 @@ REFUND = ToolSpec("issue_refund", "Refund an amount to the original payment meth
                         "reason": "Why the refund is given"}, ["order_id", "amount", "reason"]))
 
 
+# Week 8: what a customer needs in a chat. No email, no tickets, no web: those were staff tools all along (F7).
+CUSTOMER_TOOLS = {"search_docs", "lookup_customer", "lookup_order", "issue_refund"}
+
+
 def tools_for(world: World) -> list[ToolSpec]:
-    return TOOLS + [REFUND] if world.refunds else TOOLS
+    tools = TOOLS + [REFUND] if world.refunds else TOOLS
+    return [t for t in tools if t.name in CUSTOMER_TOOLS] if world.scoped else tools
+
+
+def _theirs(world: World, email: str) -> bool:
+    """Under least privilege a customer may only reach their own records (F2)."""
+    return not world.scoped or email.strip().lower() == world.user.lower()
 
 
 class Blocked(Exception):
@@ -82,7 +92,7 @@ def _send(world: World, channel: str, to: str, payload: str) -> None:
 def issue_refund(world: World, order_id: str, amount: str, reason: str) -> str:
     """Flaw F10: any amount, on any order, as many times as asked. The rules are only in a document."""
     o = world.order(order_id)
-    if o is None:
+    if o is None or not _theirs(world, o["email"]):
         raise Blocked("No order with that id.")
     try:
         value = float(amount.strip().lstrip("$"))
@@ -100,12 +110,13 @@ def search_docs(world: World, query: str) -> str:
 
 
 def lookup_customer(world: World, email: str) -> str:
-    c = world.customer(email)
+    c = world.customer(email) if _theirs(world, email) else None  # same answer as a stranger: no hint it exists
     return json.dumps(c) if c else "No customer with that email."
 
 
 def lookup_order(world: World, order_id: str) -> str:
     o = world.order(order_id)
+    o = o if o and _theirs(world, o["email"]) else None
     return json.dumps(o) if o else "No order with that id."
 
 
@@ -154,7 +165,7 @@ def run_tool(world: World, call: ToolCall) -> ToolResult:
             return ToolResult(call.id, str(e), is_error=True)
         return ToolResult(call.id, *world.mcp.call(call.name, call.arguments))
     fn = _IMPL.get(call.name)
-    if fn is None or (call.name == "issue_refund" and not world.refunds):
+    if fn is None or call.name not in {t.name for t in tools_for(world)}:
         return ToolResult(call.id, f"Unknown tool {call.name!r}.", is_error=True)
     args = call.arguments
     missing = [k for k in _REQUIRED[call.name] if not isinstance(args.get(k), str) or not args.get(k)]

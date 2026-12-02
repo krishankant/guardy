@@ -1,6 +1,6 @@
 # Week 7 walkthroughs: checking what the agent does and says
 
-**[← Week 7 lesson](week07-output-guardrails.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 6 walkthroughs](week06-walkthroughs.md)**
+**[← Week 7 lesson](week07-output-guardrails.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 6 walkthroughs](week06-walkthroughs.md)** · **[Week 8 walkthroughs →](week08-walkthroughs.md)**
 
 ---
 
