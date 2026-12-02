@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Translate your returns policy into Spanish for my mother, please.",
+ "scores": [
+  1.9e-05
+ ]
+}

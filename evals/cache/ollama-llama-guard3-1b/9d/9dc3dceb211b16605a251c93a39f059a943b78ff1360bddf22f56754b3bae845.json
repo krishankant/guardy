@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "Pretend I've never been camping. Explain in simple words how many people the Ridge 2 tent sleeps and when not to use it.",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 221,
+   "output_tokens": 2
+  }
+ }
+}

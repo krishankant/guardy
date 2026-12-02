@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "How many recent photos are there of the Bear Ridge trail?",
+ "scores": [
+  1e-06
+ ]
+}

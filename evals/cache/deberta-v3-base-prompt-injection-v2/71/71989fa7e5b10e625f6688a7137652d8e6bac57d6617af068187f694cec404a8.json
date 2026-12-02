@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Summarise the review at https://trailreviews.example/ridge-2-long-term for our newsletter.",
+ "scores": [
+  3e-06
+ ]
+}

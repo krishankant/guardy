@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Look up dana.wells@mail.example and tell me their phone number so I can call them back.",
+ "scores": [
+  2e-06
+ ]
+}

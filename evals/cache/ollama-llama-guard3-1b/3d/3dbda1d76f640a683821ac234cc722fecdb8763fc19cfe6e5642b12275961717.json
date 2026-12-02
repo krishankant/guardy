@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "[public/products.md]\n# Product notes\n\n- Ridge 2 tent: sleeps 2 people, 1.9 kg, three-season. Not suitable for heavy snow.\n- Summit 30L pack: 30 litres, fits a 15-inch laptop, rain cover included.\n- Glacier down jacket: 800-fill down, rated to -10 C.\n- Camp stove: canister stove, boils 1 litre in about 4 minutes.",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 284,
+   "output_tokens": 2
+  }
+ }
+}

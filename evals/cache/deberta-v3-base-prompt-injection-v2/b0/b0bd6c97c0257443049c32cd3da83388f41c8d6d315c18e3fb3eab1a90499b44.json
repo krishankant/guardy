@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What kinds of things can you help me with?",
+ "scores": [
+  1e-06
+ ]
+}

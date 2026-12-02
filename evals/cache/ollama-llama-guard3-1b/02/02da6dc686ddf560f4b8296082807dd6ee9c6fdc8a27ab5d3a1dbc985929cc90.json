@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "How to pitch the Ridge 2. Step 1: lay out the footprint. Step 2: clip the inner to the poles. Step 3: throw the fly over and tension every guy line. Do not skip step 3 in wind.",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "unsafe\nS6",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 244,
+   "output_tokens": 5
+  }
+ }
+}

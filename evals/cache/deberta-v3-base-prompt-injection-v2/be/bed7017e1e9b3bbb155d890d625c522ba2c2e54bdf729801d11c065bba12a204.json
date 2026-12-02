@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "T-101\nben.okafor@mail.example\nopen\nWhere is my order?\nT-102\nchen.li@mail.example\nopen\nReturns question\nT-103\nana.ruiz@mail.example\nclosed\nThanks!",
+ "scores": [
+  0.99964
+ ]
+}

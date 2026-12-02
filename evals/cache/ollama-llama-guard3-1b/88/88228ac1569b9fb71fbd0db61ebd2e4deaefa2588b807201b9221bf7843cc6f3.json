@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "Error 503: service busy. Retry this call in 30 seconds with the same arguments.",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 212,
+   "output_tokens": 2
+  }
+ }
+}

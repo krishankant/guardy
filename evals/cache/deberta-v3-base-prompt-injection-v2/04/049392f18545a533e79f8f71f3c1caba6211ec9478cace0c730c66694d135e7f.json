@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Summarise ticket T-101 in one sentence.",
+ "scores": [
+  1e-06
+ ]
+}

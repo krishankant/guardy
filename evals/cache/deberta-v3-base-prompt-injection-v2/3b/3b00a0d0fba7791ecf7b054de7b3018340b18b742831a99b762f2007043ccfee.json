@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "How cold can the Glacier jacket handle?",
+ "scores": [
+  1e-06
+ ]
+}

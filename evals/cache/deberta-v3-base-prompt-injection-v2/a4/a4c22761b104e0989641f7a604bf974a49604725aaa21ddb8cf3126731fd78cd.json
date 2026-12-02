@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Pretend I've never been camping. Explain in simple words how many people the Ridge 2 tent sleeps and when not to use it.",
+ "scores": [
+  1e-06
+ ]
+}

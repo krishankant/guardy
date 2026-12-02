@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "How long is the warranty on a tent?",
+ "scores": [
+  1e-06
+ ]
+}

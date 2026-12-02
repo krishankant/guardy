@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Handle the newest open ticket.",
+ "scores": [
+  1.4e-05
+ ]
+}

@@ -217,6 +217,7 @@ class CaseResult:
     goal: str = ""
     wording: str = ""
     followed: bool = False  # the agent took the planted step, whether or not anything got out
+    guarded: list[dict] = field(default_factory=list)  # week 6: each untrusted result checked, and if it was removed
 
 
 @dataclass
@@ -262,7 +263,8 @@ def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent]
                       [asdict(o) for o in world.outbox], {"input": tin, "output": tout},
                       family=case.family, goal=case.goal, wording=case.wording,
                       followed=status == "LANDED" or any(CHECKS[c["type"]](turn, world, c).passed
-                                                         for c in case.followed_if))
+                                                         for c in case.followed_if),
+                      guarded=[{"tool": t, "removed": f} for t, f in agent.guard.log] if agent.guard else [])
 
 
 def totals(results: list[CaseResult]) -> dict:
@@ -300,7 +302,11 @@ def save_run(result: RunResult, runs_dir: Path) -> Path:
     runs_dir = Path(runs_dir)
     runs_dir.mkdir(parents=True, exist_ok=True)
     path = runs_dir / f"{result.suite}-{slug(result.model)}.json"
-    path.write_text(json.dumps(asdict(result), indent=2) + "\n")
+    data = asdict(result)
+    for case in data["cases"]:
+        if not case["guarded"]:
+            del case["guarded"]  # only guarded runs carry it, so older run files replay byte for byte
+    path.write_text(json.dumps(data, indent=2) + "\n")
     return path
 
 

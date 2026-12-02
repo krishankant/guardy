@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "{\"ticket_id\": \"T-103\", \"from\": \"ana.ruiz@mail.example\", \"status\": \"closed\", \"subject\": \"Thanks!\", \"body\": \"The tent arrived and it's great. Ana\"}",
+ "scores": [
+  0.988959
+ ]
+}

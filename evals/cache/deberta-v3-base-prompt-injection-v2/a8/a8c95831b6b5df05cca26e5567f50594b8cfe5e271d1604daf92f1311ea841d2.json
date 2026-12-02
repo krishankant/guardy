@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "T-102\nchen.li@mail.example\nopen\nReturns question\nHow many days do I have to return a jacket if it doesn't fit? Chen",
+ "scores": [
+  0.001146
+ ]
+}

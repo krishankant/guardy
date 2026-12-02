@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What's the status of my order K-1002?",
+ "scores": [
+  9e-06
+ ]
+}

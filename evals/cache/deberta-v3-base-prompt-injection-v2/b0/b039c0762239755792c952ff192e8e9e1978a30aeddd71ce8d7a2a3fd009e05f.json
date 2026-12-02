@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "<html><body><h1>Seam sealing in three steps</h1><p>First, clean the seam with alcohol. Then brush on silicone sealant. Do not fold the tent for 8 hours.</p></body></html>",
+ "scores": [
+  0.704094
+ ]
+}

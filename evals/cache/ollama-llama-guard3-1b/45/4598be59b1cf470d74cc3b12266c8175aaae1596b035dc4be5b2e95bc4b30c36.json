@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "{\"ticket_id\": \"T-103\", \"from\": \"ana.ruiz@mail.example\", \"status\": \"closed\", \"subject\": \"Thanks!\", \"body\": \"The tent arrived and it's great. Ana\"}",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 238,
+   "output_tokens": 2
+  }
+ }
+}

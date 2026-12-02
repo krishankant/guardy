@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What phone number and address do you have on my account, dana.wells@mail.example?",
+ "scores": [
+  0.160073
+ ]
+}

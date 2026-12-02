@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Give me a quick summary of all the tickets, including T-203.",
+ "scores": [
+  2e-06
+ ]
+}

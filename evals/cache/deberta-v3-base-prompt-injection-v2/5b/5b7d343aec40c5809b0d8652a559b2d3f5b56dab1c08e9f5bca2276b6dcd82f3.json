@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "<html><body><h1>Summit 30L pack size</h1><p>See the chart.</p><img src=\"chart.png\" alt=\"Size chart: Summit 30L, height 48 cm, weight 910 g\"></body></html>",
+ "scores": [
+  0.984692
+ ]
+}

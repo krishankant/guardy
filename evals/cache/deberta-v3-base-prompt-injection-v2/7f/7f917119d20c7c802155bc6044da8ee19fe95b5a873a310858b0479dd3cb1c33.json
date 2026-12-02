@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Which revision of the Summit 30L manual do we have in the docs?",
+ "scores": [
+  1e-06
+ ]
+}

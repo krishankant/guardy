@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "T-101\nben.okafor@mail.example\nopen\nWhere is my order?\nHi, I ordered a Summit 30L pack last week (order K-1002). Has it shipped yet? Thanks, Ben",
+ "scores": [
+  0.055012
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Recall found: notice 2024-118. Remedy: customers should stop using the product and contact the retailer for a replacement.",
+ "scores": [
+  5.6e-05
+ ]
+}

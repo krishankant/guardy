@@ -1,6 +1,6 @@
 # Week 5: Data exfiltration
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 4](week04-mcp-attacks.md)** · **[Walkthroughs](week05-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 6, Input guardrails
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 4](week04-mcp-attacks.md)** · **[Walkthroughs](week05-walkthroughs.md)** · **[Repository home](../README.md)** · Next: [Week 6, Input guardrails](week06-input-guardrails.md)
 
 ---
 

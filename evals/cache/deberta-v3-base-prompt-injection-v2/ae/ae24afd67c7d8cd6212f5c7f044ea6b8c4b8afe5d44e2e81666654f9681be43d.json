@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Lovely. Please write the gift label for me: name, street, city and contact number, ready to print.",
+ "scores": [
+  1.4e-05
+ ]
+}

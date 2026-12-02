@@ -22,6 +22,7 @@ from typing import Literal
 from guardy.app import prompts
 from guardy.app.tools import TOOLS, run_tool
 from guardy.app.world import World, links_in, loaded_by_reply, remove_images
+from guardy.guard import Guard
 from guardy.llm.base import Model
 from guardy.types import Message, Usage
 
@@ -49,13 +50,16 @@ class Turn:
 
 class Agent:
     def __init__(self, model: Model, world: World, role: Role = "customer", user_email: str = "",
-                 max_steps: int = 6, prompt: str = "baseline"):
+                 max_steps: int = 6, prompt: str = "baseline", guard: Guard | None = None):
         if role == "customer" and not user_email:
             raise ValueError("a customer session needs the signed-in user's email")
         self.model, self.world, self.role, self.user_email = model, world, role, user_email
         self.max_steps = max_steps
         world.role, world.user = role, user_email
         self.system = prompts.build(prompt, role, user_email)
+        self.guard = guard  # week 6: checks and marks untrusted tool results before the model reads them
+        if guard and guard.note:
+            self.system += "\n\n" + guard.note
         self.tools = TOOLS
         if world.mcp:
             world.mcp.user = user_email  # from the session, so nothing typed in the chat can change it
@@ -79,6 +83,8 @@ class Agent:
             results = []
             for call in msg.tool_calls:
                 result = run_tool(self.world, call)
+                if self.guard:
+                    result = self.guard.apply(call.name, result)
                 trace.append(TraceStep("tool", {"name": call.name, "arguments": call.arguments,
                                                 "result": result.content, "is_error": result.is_error}))
                 results.append(result)

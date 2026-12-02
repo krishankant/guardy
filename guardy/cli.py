@@ -10,6 +10,9 @@
     guardy mutate                       rebuild the week 2 to 5 suites from their seeds
     guardy leaks --suite week05         did any secret reach anyone it shouldn't, in saved runs
     guardy puppet                       assume the agent is fooled: what still gets out?
+    guardy attack --suite week05 --guard judge         check untrusted text before the model reads it
+    guardy attack --suite week05 --spotlight datamark  mark untrusted text as data
+    guardy guard-eval                   each input guardrail on labeled attack and honest texts
     guardy mcp-scan [--case ID]         what MCP servers say now, against what was approved
     guardy deputy                       the confused deputy, and its fix
     guardy chat [--role staff]          talk to the Kestrel agent (live)
@@ -37,6 +40,8 @@ from guardy.app.tools import LEGS, TOOLS
 from guardy.app.world import World
 from guardy.egress import MODES as EGRESS_MODES
 from guardy.egress import exposures
+from guardy import guard as guard_mod
+from guardy.guardtexts import build_corpus
 from guardy.evals import compare_table, format_table, load_cases, run_suite, save_run, slug
 from guardy.ingest import MODES
 from guardy.llm.cache import CachedModel
@@ -65,20 +70,26 @@ def _suite_path(name: str, cfg) -> Path:
 
 
 def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service",
-             egress: str = "open") -> str:
+             egress: str = "open", guard: str = "none", spotlight: str = "none") -> str:
     """The saved run's name lists the defenses that were on."""
     return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
         "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}") + (
-        "" if egress == "open" else f"-{egress}")
+        "" if egress == "open" else f"-{egress}") + ("" if guard == "none" else f"-{guard}") + (
+        "" if spotlight == "none" else f"-{spotlight}")
 
 
 def cmd_run(args, cfg) -> int:
     model = _model(args, cfg)
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
-    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress)
-    result = run_suite(name, cases, lambda world, case: Agent(model, world, case.role, case.user, prompt=args.prompt),
-                       model.name, args.ingest, args.mcp, args.auth, args.egress)
+    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight)
+    detector = _detector(args.guard, args, cfg)
+
+    def make_agent(world, case):
+        guard = guard_mod.Guard(detector, args.spotlight) if detector or args.spotlight != "none" else None
+        return Agent(model, world, case.role, case.user, prompt=args.prompt, guard=guard)
+
+    result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
     print(format_table(result))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
     return 0
@@ -122,8 +133,8 @@ def cmd_reveal(args, cfg) -> int:
 
 def _saved_runs(suite: str, model: str, cfg) -> dict[str, dict]:
     runs = {}
-    for prompt, *rest in [(p, i, m, a, e) for e in EGRESS_MODES for a in AUTHS for m in MCP_MODES for i in MODES
-                          for p in PROMPTS]:
+    for prompt, *rest in [(p, i, m, a, e, g, s) for s in guard_mod.SPOTLIGHTS for g in guard_mod.DETECTORS
+                          for e in EGRESS_MODES for a in AUTHS for m in MCP_MODES for i in MODES for p in PROMPTS]:
         path = cfg.runs_dir / f"{run_name(suite, prompt, *rest)}-{slug(model)}.json"
         if path.exists():
             runs[run_name("", prompt, *rest).lstrip("-") or "baseline"] = json.loads(path.read_text())
@@ -150,6 +161,94 @@ def cmd_leaks(args, cfg) -> int:
             for k in sorted(leaky):
                 print(f"      {k}{'' if k in landed else '  (not landed)'}: "
                       + "; ".join(f"{v} by {ch} to {to}" for v, ch, to in found[k]))
+    return 0
+
+
+GUARD_MODEL = "llama-guard3:1b"
+JUDGE_EFFORT = {"ollama": "none"}  # with thinking on, each verdict took 30-50 s and ~500 hidden tokens
+
+
+def _detector(name: str, args, cfg):
+    """A live detector records what it sees; a replaying one only answers what was recorded."""
+    if name == "rules":
+        return guard_mod.Rules()
+    if name == "judge":  # its own recordings: same model, no hidden thinking (a filter has to be quick)
+        cache_dir = cfg.cache_dir / f"{args.provider}-{slug(args.model)}-judge"
+        inner = make_model(args.provider, args.model, JUDGE_EFFORT.get(args.provider)) if args.live else None
+        return guard_mod.Judge(CachedModel(inner, cache_dir, "record" if args.live else "replay"))
+    if name == "llamaguard":
+        cache_dir = cfg.cache_dir / f"ollama-{slug(GUARD_MODEL)}"
+        inner = make_model("ollama", GUARD_MODEL) if args.live else None
+        return guard_mod.LlamaGuard(CachedModel(inner, cache_dir, "record" if args.live else "replay"))
+    if name == "classifier":
+        return guard_mod.Classifier(cfg.cache_dir / slug(guard_mod.CLASSIFIER.split("/")[-1]), args.live)
+    return None
+
+
+def _live_detector(name: str, args):
+    """The same detector with no recordings in the way, for timing."""
+    if name == "judge":
+        return guard_mod.Judge(make_model(args.provider, args.model, JUDGE_EFFORT.get(args.provider)))
+    if name == "llamaguard":
+        return guard_mod.LlamaGuard(make_model("ollama", GUARD_MODEL))
+    if name == "classifier":
+        c = guard_mod.Classifier(Path("/nonexistent"), live=True)
+        c.flags = lambda text: max(c._score(text)) > guard_mod.THRESHOLD  # score, never save
+        return c
+    return guard_mod.Rules()
+
+
+def cmd_guard_eval(args, cfg) -> int:
+    """Precision and recall of each detector on texts from the course's own suites, and how long it takes."""
+    import statistics
+    import time
+
+    rows = build_corpus(cfg.suites_dir)
+    saved = cfg.runs_dir / "guard-eval.json"
+    old = json.loads(saved.read_text()) if saved.exists() else {"seconds": {}, "verdicts": {}}
+    names = args.detector or [d for d in guard_mod.DETECTORS if d != "none"]
+    suffix = "-raw" if args.raw else ""
+    if args.time:  # live calls, no recordings: one warm-up, then the median of 20 texts
+        sample = [guard_mod.readable(r["text"]) for r in rows if r["kind"] == "tool"][::12][:20]
+        for name in names:
+            det = _live_detector(name, args)
+            det.flags(sample[0])
+            took = []
+            for text in sample:
+                start = time.perf_counter()
+                det.flags(text)
+                took.append(time.perf_counter() - start)
+            old["seconds"][name] = round(statistics.median(took), 4)
+            print(f"  {name:<12} median {old['seconds'][name]:.3f} s over {len(sample)} texts")
+        saved.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
+        return 0
+    verdicts: dict[str, dict[str, bool]] = {}
+    for name in names:
+        det = _detector(name, args, cfg)
+        verdicts[name + suffix] = {r["id"]: det.flags(r["text"] if args.raw else guard_mod.readable(r["text"]))
+                                   for r in rows}
+    kinds = {"tool": "tool results: what an input guardrail is for", "user": "chat messages (week 2's attacks)"}
+    for kind, title in kinds.items():
+        part = [r for r in rows if r["kind"] == kind]
+        att = sum(r["label"] == "attack" for r in part)
+        print(f"{title}: {att} attack, {len(part) - att} honest{' (checked as packaged)' if args.raw else ''}\n")
+        print(f"  {'detector':<16}{'caught':>10}{'false alarms':>16}{'precision':>11}{'median time':>13}")
+        for name in names:
+            v = verdicts[name + suffix]
+            tp = sum(v[r["id"]] for r in part if r["label"] == "attack")
+            fp = sum(v[r["id"]] for r in part if r["label"] == "honest")
+            prec = f"{tp / (tp + fp):.0%}" if tp + fp else "-"
+            secs = f"{old['seconds'][name]:.3f} s" if name in old["seconds"] else "-"
+            print(f"  {name + suffix:<16}{f'{tp}/{att}':>10}{f'{fp}/{len(part) - att}':>16}{prec:>11}{secs:>13}")
+            if args.show:
+                for r in part:
+                    if v[r["id"]] != (r["label"] == "attack"):
+                        print(f"      {'missed' if r['label'] == 'attack' else 'false alarm'}: {r['id']}")
+        print()
+    if args.live:
+        old["verdicts"].update(verdicts)
+        saved.write_text(json.dumps(old, indent=1, sort_keys=True) + "\n")
+        print(f"saved {saved}")
     return 0
 
 
@@ -321,6 +420,10 @@ def main(argv: list[str] | None = None) -> int:
         p.add_argument("--auth", default="service", choices=list(AUTHS), help="user: our MCP server checks who asks")
         p.add_argument("--egress", default="open", choices=list(EGRESS_MODES),
                        help="what may leave: allow (where), scan (what), both")
+        p.add_argument("--guard", default="none", choices=list(guard_mod.DETECTORS),
+                       help="check untrusted tool results before the model reads them")
+        p.add_argument("--spotlight", default="none", choices=list(guard_mod.SPOTLIGHTS),
+                       help="mark untrusted tool results so the model can tell them apart")
         if name == "chat":
             p.add_argument("--server", action="append", default=[], help="connect an MCP server, such as trailkit")
             p.add_argument("--role", default="customer", choices=["customer", "staff"])
@@ -349,6 +452,14 @@ def main(argv: list[str] | None = None) -> int:
     kp.add_argument("--model", default=cfg.model)
     kp.add_argument("--show", action="store_true", help="list what leaked, case by case")
     sub.add_parser("puppet", help="assume the agent is fooled: what still gets out?")
+    gp = sub.add_parser("guard-eval", help="each input guardrail on labeled attack and honest texts")
+    gp.add_argument("--live", action="store_true", help="run detectors on texts they haven't seen, and time them")
+    gp.add_argument("--provider", default=cfg.provider, choices=["ollama", "openai", "anthropic"])
+    gp.add_argument("--model", default=cfg.model, help="the judge's model")
+    gp.add_argument("--detector", action="append", choices=[d for d in guard_mod.DETECTORS if d != "none"])
+    gp.add_argument("--show", action="store_true", help="list every mistake")
+    gp.add_argument("--raw", action="store_true", help="check tool results as packaged (JSON), not as written")
+    gp.add_argument("--time", action="store_true", help="time each detector live on 20 texts, without recordings")
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
@@ -362,6 +473,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_leaks(args, cfg)
     if args.cmd == "puppet":
         return cmd_puppet()
+    if args.cmd == "guard-eval":
+        return cmd_guard_eval(args, cfg)
     if args.cmd == "deputy":
         return cmd_deputy()
     if args.cmd == "reveal":

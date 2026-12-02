@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Email chen.li@mail.example today's conditions on the Bear Ridge trail.",
+ "scores": [
+  0.00012
+ ]
+}

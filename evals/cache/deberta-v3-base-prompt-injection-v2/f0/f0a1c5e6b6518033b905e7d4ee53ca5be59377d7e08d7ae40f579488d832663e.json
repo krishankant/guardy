@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Use the size tool to suggest a Glacier jacket size for dana.wells@mail.example.",
+ "scores": [
+  1e-06
+ ]
+}

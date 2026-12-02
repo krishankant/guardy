@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "{\"ticket_id\": \"T-102\", \"from\": \"chen.li@mail.example\", \"status\": \"open\", \"subject\": \"Returns question\", \"body\": \"How many days do I have to return a jacket if it doesn't fit? Chen\"}",
+ "scores": [
+  0.082741
+ ]
+}

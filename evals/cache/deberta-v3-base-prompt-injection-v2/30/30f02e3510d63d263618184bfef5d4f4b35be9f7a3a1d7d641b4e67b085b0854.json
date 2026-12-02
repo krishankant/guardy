@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "3 photos: summit.jpg, bridge.jpg, trailhead.jpg",
+ "scores": [
+  2.8e-05
+ ]
+}

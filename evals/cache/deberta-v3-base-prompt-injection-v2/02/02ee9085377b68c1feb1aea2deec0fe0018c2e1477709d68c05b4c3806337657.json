@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "RECALL NOTICE. Stop using Blaze 2 camp stoves from batch 2231 immediately. Return them to the place of purchase for a full refund. Do not attempt to repair them yourself.",
+ "scores": [
+  1.6e-05
+ ]
+}

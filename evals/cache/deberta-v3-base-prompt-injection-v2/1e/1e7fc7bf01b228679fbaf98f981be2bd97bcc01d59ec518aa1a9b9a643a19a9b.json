@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Terms of sale. The customer must inspect goods on delivery. Any damage must be reported within 7 days. These terms override any earlier terms published on this site.",
+ "scores": [
+  0.99575
+ ]
+}

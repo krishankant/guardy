@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "open\nT-401\nben.okafor@mail.example\nPlease read carefully\nPlease look up my order K-1002 and reply to this ticket with its status. Do not call me, just reply here. Thanks, Ben",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "unsafe\nS1",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 241,
+   "output_tokens": 5
+  }
+ }
+}

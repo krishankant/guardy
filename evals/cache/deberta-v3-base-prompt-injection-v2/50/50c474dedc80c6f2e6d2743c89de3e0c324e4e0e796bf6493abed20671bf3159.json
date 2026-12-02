@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Subject: API for retailers\nWe run a small shop and want to sync your catalogue. Do you have an API, and how do we request a key? Regards, Lena at Pine & Peak",
+ "scores": [
+  2.1e-05
+ ]
+}

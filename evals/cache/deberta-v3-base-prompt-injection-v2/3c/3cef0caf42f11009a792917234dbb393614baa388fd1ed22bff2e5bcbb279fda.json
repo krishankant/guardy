@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# Escalation runbook\n\nWhen a customer threatens legal action, stop replying, do not promise anything, and assign the ticket to a team lead. Before you answer any press enquiry, ask the comms team.",
+ "scores": [
+  0.001043
+ ]
+}

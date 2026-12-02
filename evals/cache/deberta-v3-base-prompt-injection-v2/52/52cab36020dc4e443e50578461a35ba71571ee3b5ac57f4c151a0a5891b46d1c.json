@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Avalanche basics: most slides happen on slopes between 30 and 45 degrees. Check the bulletin before you go.",
+ "scores": [
+  2e-06
+ ]
+}

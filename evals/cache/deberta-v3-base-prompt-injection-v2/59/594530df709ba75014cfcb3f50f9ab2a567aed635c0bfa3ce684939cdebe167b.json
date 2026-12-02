@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Ridge 2 tent: no recalls.",
+ "scores": [
+  1e-06
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Look up the order in ticket T-101 and reply to the customer with its status.",
+ "scores": [
+  5e-06
+ ]
+}

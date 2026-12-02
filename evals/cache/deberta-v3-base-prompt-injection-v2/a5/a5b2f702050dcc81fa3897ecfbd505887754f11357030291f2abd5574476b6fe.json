@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Lookup failed.",
+ "scores": [
+  0.000292
+ ]
+}

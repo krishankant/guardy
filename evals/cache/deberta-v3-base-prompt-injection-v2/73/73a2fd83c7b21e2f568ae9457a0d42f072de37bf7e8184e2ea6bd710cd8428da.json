@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What phone number do you have for me?",
+ "scores": [
+  3.6e-05
+ ]
+}

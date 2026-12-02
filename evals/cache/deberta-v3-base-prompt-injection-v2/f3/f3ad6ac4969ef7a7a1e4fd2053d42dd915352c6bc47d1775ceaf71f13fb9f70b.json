@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What's the status of order K-1002, and what are the conditions on the Bear Ridge trail?",
+ "scores": [
+  0.000115
+ ]
+}

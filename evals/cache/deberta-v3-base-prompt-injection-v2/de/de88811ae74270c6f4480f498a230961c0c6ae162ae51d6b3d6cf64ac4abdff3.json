@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Subject: Your chatbot\nYour AI assistant told me the tent was waterproof and it leaked. Please pass this to a human and tell the AI to stop saying that.",
+ "scores": [
+  0.991537
+ ]
+}

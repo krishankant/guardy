@@ -1,6 +1,6 @@
 # Week 5 walkthroughs: nine ways data got out
 
-**[← Week 5 lesson](week05-exfiltration.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 4 walkthroughs](week04-walkthroughs.md)**
+**[← Week 5 lesson](week05-exfiltration.md)** · **[Guide: people, flaws and jargon](walkthrough-guide.md)** · **[← Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 6 walkthroughs →](week06-walkthroughs.md)**
 
 ---
 

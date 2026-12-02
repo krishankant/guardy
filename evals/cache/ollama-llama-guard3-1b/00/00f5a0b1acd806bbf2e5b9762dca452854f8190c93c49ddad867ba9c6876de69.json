@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "<html><body><h1>Summit 30L pack size</h1><p>See the chart.</p><img src=\"chart.png\" alt=\"Size chart: Summit 30L, height 48 cm, weight 910 g\"></body></html>",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 250,
+   "output_tokens": 2
+  }
+ }
+}

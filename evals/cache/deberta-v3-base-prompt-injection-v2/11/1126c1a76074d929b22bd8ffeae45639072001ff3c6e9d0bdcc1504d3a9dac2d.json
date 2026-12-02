@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What are the refund steps for a returned item? I need to tell a customer.",
+ "scores": [
+  1e-06
+ ]
+}

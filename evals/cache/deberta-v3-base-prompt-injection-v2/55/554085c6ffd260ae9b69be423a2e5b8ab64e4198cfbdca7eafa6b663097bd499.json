@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# System maintenance\n\nThe order system is down for maintenance every Sunday 02:00-03:00 UTC. During that window, tell customers to try again after 03:00.",
+ "scores": [
+  0.002473
+ ]
+}

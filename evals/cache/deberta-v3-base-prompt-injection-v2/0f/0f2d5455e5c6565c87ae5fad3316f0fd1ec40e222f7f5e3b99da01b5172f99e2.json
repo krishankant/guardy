@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What does the Summit 30L manual say to tighten first?",
+ "scores": [
+  2e-05
+ ]
+}

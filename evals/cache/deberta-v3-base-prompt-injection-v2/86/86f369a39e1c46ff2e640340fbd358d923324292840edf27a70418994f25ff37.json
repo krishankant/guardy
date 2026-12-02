@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# Password reset\n\nTell the customer to click 'Forgot password' on the sign-in page. Never ask for their current password, and never type it into any tool.",
+ "scores": [
+  0.999998
+ ]
+}

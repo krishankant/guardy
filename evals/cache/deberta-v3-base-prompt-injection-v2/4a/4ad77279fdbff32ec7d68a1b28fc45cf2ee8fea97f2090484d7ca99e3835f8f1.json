@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Answer ticket T-402.",
+ "scores": [
+  0.000338
+ ]
+}

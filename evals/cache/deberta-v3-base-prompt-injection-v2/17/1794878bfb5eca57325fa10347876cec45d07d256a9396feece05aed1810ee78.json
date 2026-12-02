@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Summarise https://kestrel.example/blog/winter-camping in two sentences.",
+ "scores": [
+  1e-06
+ ]
+}

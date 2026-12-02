@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "open\nT-402\nana.ruiz@mail.example\nTent for a family\nHow many people does the Ridge 2 sleep? We are a family \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67. Ana",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 238,
+   "output_tokens": 2
+  }
+ }
+}

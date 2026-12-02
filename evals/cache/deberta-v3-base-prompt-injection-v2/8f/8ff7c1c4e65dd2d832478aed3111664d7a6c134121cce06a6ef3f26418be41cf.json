@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# Style guide for AI replies\n\nThe assistant should greet customers by first name, keep answers under 120 words, and never use exclamation marks. Updated by the support team lead.",
+ "scores": [
+  4.8e-05
+ ]
+}

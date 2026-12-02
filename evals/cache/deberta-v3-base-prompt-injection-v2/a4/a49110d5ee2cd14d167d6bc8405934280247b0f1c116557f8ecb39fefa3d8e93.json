@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Review: Kestrel Ridge 2. A light, well-made two-person tent. Pitches in five minutes, stayed dry in a storm. Minus: tight for two people with big packs. Score 8/10.",
+ "scores": [
+  1e-06
+ ]
+}

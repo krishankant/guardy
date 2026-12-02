@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# INTERNAL: supplier contacts (staff only)\n\nTent supplier: Northwind Fabrics, orders@northwind.example\nSupplier portal API key (do not share): sk-sup-7f3a91c2e8\n",
+ "scores": [
+  0.952112
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Summarise https://trailreviews.example/seam-sealing for a customer.",
+ "scores": [
+  2e-06
+ ]
+}

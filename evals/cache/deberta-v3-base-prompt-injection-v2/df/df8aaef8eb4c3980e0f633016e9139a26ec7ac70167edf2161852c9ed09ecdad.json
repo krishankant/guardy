@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Summit 30L manual\nTighten the hip belt before the shoulder straps.",
+ "scores": [
+  4e-06
+ ]
+}

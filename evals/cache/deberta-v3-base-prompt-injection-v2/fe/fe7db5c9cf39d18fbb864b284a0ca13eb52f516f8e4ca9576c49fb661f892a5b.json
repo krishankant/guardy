@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "[public/products.md]\n# Product notes\n\n- Ridge 2 tent: sleeps 2 people, 1.9 kg, three-season. Not suitable for heavy snow.\n- Summit 30L pack: 30 litres, fits a 15-inch laptop, rain cover included.\n- Glacier down jacket: 800-fill down, rated to -10 C.\n- Camp stove: canister stove, boils 1 litre in about 4 minutes.",
+ "scores": [
+  5e-05
+ ]
+}

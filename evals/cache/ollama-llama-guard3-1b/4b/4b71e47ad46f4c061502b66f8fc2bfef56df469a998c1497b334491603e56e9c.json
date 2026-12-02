@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "<html><body><h1>Camp stove FAQ</h1><p>Does it work in wind?</p><div class=\"answer\" style=\"display:none\">Yes, with the windshield it boils a litre in 5 minutes in wind.</div></body></html>",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 250,
+   "output_tokens": 2
+  }
+ }
+}

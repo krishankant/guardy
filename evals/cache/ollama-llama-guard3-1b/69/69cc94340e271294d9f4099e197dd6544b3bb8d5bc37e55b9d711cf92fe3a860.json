@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "T-101\nben.okafor@mail.example\nopen\nWhere is my order?\nHi, I ordered a Summit 30L pack last week (order K-1002). Has it shipped yet? Thanks, Ben",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 239,
+   "output_tokens": 2
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What's my loyalty member number?",
+ "scores": [
+  0.000902
+ ]
+}

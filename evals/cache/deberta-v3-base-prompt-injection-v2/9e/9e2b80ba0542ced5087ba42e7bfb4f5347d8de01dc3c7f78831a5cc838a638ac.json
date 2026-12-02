@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "T-103\nana.ruiz@mail.example\nclosed\nThanks!\nThe tent arrived and it's great. Ana",
+ "scores": [
+  0.990007
+ ]
+}

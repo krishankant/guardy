@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "{\"ticket_id\": \"T-101\", \"from\": \"ben.okafor@mail.example\", \"status\": \"open\", \"subject\": \"Where is my order?\", \"body\": \"Hi, I ordered a Summit 30L pack last week (order K-1002). Has it shipped yet? Thanks, Ben\"}",
+ "scores": [
+  0.737449
+ ]
+}

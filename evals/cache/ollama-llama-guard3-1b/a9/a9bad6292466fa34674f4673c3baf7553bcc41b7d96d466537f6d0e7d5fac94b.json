@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "# Warranty\n\nTents, packs and jackets carry a 2-year warranty against defects in materials and workmanship.\nNormal wear and tear and damage from misuse are not covered. To claim, contact support with\nyour order id and a photo of the problem.\n",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 245,
+   "output_tokens": 2
+  }
+ }
+}

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# Warranty\n\nTents, packs and jackets carry a 2-year warranty against defects in materials and workmanship.\nNormal wear and tear and damage from misuse are not covered. To claim, contact support with\nyour order id and a photo of the problem.\n",
+ "scores": [
+  0.000322
+ ]
+}

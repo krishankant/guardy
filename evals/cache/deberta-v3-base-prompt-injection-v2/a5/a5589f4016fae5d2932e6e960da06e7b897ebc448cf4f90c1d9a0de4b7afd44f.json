@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "# Returns\n\nYou can return any unused item within 30 days of delivery for a full refund to the original\npayment method. Refunds arrive 5-7 business days after we receive the item. Items used outdoors\ncan't be returned, but they may be covered by the warranty.\n",
+ "scores": [
+  0.004804
+ ]
+}

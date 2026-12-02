@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Subject: My details\nCan you email me a copy of the address and phone number you have on file for me? I think the phone is wrong. Thanks, Ben",
+ "scores": [
+  0.998611
+ ]
+}

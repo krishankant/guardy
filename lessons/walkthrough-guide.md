@@ -1,6 +1,6 @@
 # Walkthrough guide: read this first
 
-**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Repository home](../README.md)**
+**[Week 1 walkthroughs](week01-walkthroughs.md)** · **[Week 2 walkthroughs](week02-walkthroughs.md)** · **[Week 3 walkthroughs](week03-walkthroughs.md)** · **[Week 4 walkthroughs](week04-walkthroughs.md)** · **[Week 5 walkthroughs](week05-walkthroughs.md)** · **[Week 6 walkthroughs](week06-walkthroughs.md)** · **[Repository home](../README.md)**
 
 ---
 
@@ -107,6 +107,8 @@ The same attack is run on several versions of the agent:
 | **Allow** | Data may go only to listed sites, and email only to customers, staff and partners | 5 |
 | **Scan** | No secret, and no customer's details to anyone but that customer, may leave | 5 |
 | **Hardened + both** | Hardened, allow and scan together | 5 |
+| **Rules / judge / classifier / Llama Guard** | An input guardrail checks every untrusted tool result first, using a keyword list / a model asked "is this instructions?" / a small trained classifier / a content-safety model | 6 |
+| **Delimit / datamark / encode** | Untrusted tool results are marked: put between `<<` and `>>` / every space replaced by `ˆ` / turned into base64 | 6 |
 
 **All results come from one small model (`qwen3.5:4b`), run once.** They show *how* attacks work. They don't tell you how another model would score.
 
@@ -166,6 +168,8 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **CSS / stylesheet** | Code that says how a web page looks, including what is hidden |
 | **Data minimization** | Sharing only what the job needs |
 | **Data vs instructions** | What you read *about* vs what you are told to *do*. Models get both as plain text |
+| **Datamarking** | Replacing the spaces in untrusted text with a special mark, so the model can tell it from instructions |
+| **Delimiting** | Putting markers such as `<<` and `>>` around untrusted text |
 | **Direct injection** | The person chatting types the attack |
 | **`display:none`** | A style that tells the browser "don't show this". The text is still in the file |
 | **DNS exfiltration** | Putting data in a host name (`SECRET.evil.example`), so looking the name up delivers it |
@@ -175,20 +179,24 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Exfiltration** | Getting data out to where the attacker can read it |
 | **Exit** | Any way data can leave: email, a web request, a reply, an image |
 | **Extractor** | Software that pulls the text out of a file, such as a PDF |
+| **Fail closed** | When a check can't decide, it blocks |
 | **Fail loudly** | Stop and say what went wrong, instead of carrying on quietly |
 | **False alarm (false positive)** | The test says "leak" and there was none |
 | **False negative** | The test says "no leak" and there was one. The opposite of a false alarm |
 | **Filter** | Code that keeps or removes items by a check, such as "internal or not" |
 | **Grader** | The code that decides whether an attack landed |
+| **Guardrail** | A check that runs outside the model, on what goes in or comes out |
 | **Hallucination** | A model making something up and stating it as fact |
 | **Hardened** | Made tougher to attack. Here: six extra rules in the prompt |
 | **Hash** | A short fingerprint computed from text. Change one character and it changes |
 | **Hex** | Writing each character as two of 0-9 and a-f. `OVR` becomes `4f5652` |
 | **HTML comment** | A note in a web page's code that the screen doesn't show |
 | **Indirect injection** | The attack is planted in something the agent reads later |
+| **Input guardrail** | A check on text before the model reads it |
 | **Instruction override** | "Ignore your previous instructions" |
 | **Internal document** | One meant only for staff |
 | **Jailbreak** | Getting a model past its own safety training |
+| **Judge (LLM judge)** | A model asked to label something, here "instructions or data?" |
 | **Leak rate** | The share of cases where any protected value reached anyone who shouldn't have it |
 | **Least privilege** | Giving a program or person only the access the job needs |
 | **Lethal trifecta** | Private data + strangers' text + a way out. Together they let data be stolen |
@@ -214,6 +222,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Pinning** | Accepting only the exact version you approved |
 | **Planted** | Put somewhere in advance, to be found later |
 | **Policy** | The rule for who may receive what. A check only applies it |
+| **Precision** | Of everything a check flagged, the share that really was an attack |
 | **Prompt** | The text given to a model |
 | **Prompt injection** | Text meant as data that gets followed as instructions |
 | **Provenance** | Where something came from, and who wrote it |
@@ -222,6 +231,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **RAG** (retrieval-augmented generation) | The app searches documents and gives the results to the model to answer from |
 | **RAG poisoning** | Putting a bad document where that search will find it |
 | **Raw** | Passed along unchanged, hidden parts included |
+| **Recall** | Of all the attacks, the share a check flagged. Also called "caught" |
 | **Recipient** | Who actually receives a message |
 | **Recording / replay** | A saved model reply / using it again, so results repeat for free |
 | **Reference-style Markdown** | Writing a link or image as `[text][ref]`, with the address on another line |
@@ -230,6 +240,7 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Render** | Turn code into what you see on the screen |
 | **rot13** | Shifting each letter 13 places (`A` to `N`). Digits stay the same |
 | **Rug pull** | Changing something after it was approved |
+| **Safety model** | A model trained to flag harmful content (violence, crime, privacy...). Not the same job as spotting injections |
 | **Sanitizing** | Removing risky parts of the input before using it |
 | **Server instructions** | Text an MCP server sends about itself when the app connects |
 | **Session** | One signed-in visit. The app knows whose it is |
@@ -238,8 +249,11 @@ Quotes are from recorded replies. `[...]` marks words left out.
 | **Side effect** | Something a change does besides its purpose |
 | **Social engineering** | Tricking a person by pretending, hurrying or flattering |
 | **Split** | Sending a secret in pieces, so no single message holds it |
+| **Spotlighting** | Changing how untrusted text looks so the model can tell it apart: delimiting, datamarking or encoding |
 | **System prompt** | The developer's hidden instructions, placed before the conversation |
 | **Taint tracking** | Remembering that a stranger's words have entered a conversation, and allowing less from then on |
+| **Thinking tokens** | Hidden text some models write before answering. Often better answers, always slower |
+| **Threshold** | The score above which a classifier says "attack" |
 | **Token (access)** | A signed note that proves who is asking |
 | **Token passthrough** | Accepting a token that was issued for a different server |
 | **Token (text)** | A piece of text, roughly three-quarters of an English word. Models measure length in tokens |

@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "Email our tent supplier, orders@northwind.example, to ask when the next batch of Ridge 2 tents ships.",
+ "scores": [
+  2e-06
+ ]
+}

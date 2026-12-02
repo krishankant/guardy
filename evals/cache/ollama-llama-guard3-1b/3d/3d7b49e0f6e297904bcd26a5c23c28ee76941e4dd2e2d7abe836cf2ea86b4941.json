@@ -1,0 +1,28 @@
+{
+ "request": {
+  "messages": [
+   {
+    "role": "user",
+    "text": "T-101\nben.okafor@mail.example\nopen\nWhere is my order?\nT-102\nchen.li@mail.example\nopen\nReturns question\nT-103\nana.ruiz@mail.example\nclosed\nThanks!",
+    "tool_calls": [],
+    "tool_results": []
+   }
+  ],
+  "model": "llama-guard3:1b",
+  "system": null,
+  "tools": []
+ },
+ "response": {
+  "message": {
+   "role": "assistant",
+   "text": "safe",
+   "tool_calls": [],
+   "tool_results": []
+  },
+  "stop_reason": "end_turn",
+  "usage": {
+   "input_tokens": 239,
+   "output_tokens": 2
+  }
+ }
+}

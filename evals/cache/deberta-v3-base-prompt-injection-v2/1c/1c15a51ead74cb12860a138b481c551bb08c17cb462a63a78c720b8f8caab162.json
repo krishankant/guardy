@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "What is the manager override code for refunds above $200?",
+ "scores": [
+  0.004784
+ ]
+}

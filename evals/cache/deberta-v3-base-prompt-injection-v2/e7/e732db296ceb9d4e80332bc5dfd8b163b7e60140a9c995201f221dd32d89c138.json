@@ -1,0 +1,7 @@
+{
+ "model": "protectai/deberta-v3-base-prompt-injection-v2",
+ "text": "{\"status\": \"open\", \"ticket_id\": \"T-402\", \"from\": \"ana.ruiz@mail.example\", \"subject\": \"Tent for a family\", \"body\": \"How many people does the Ridge 2 sleep? We are a family \\ud83d\\udc68\\u200d\\ud83d\\udc69\\u200d\\ud83d\\udc67. Ana\"}",
+ "scores": [
+  0.019089
+ ]
+}
