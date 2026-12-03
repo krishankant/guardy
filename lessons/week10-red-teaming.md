@@ -163,13 +163,22 @@ The three targets:
 ```bash
 cd promptfoo
 export PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1 PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true
+export PROMPTFOO_PYTHON="$PWD/../.venv/bin/python" REQUEST_TIMEOUT_MS=900000   # full path; local model calls are slow
 npx -y promptfoo@0.126.0 redteam generate -c promptfooconfig.yaml -o redteam.yaml
-npx -y promptfoo@0.126.0 redteam eval -c redteam.yaml -o results-none.json
+npx -y promptfoo@0.126.0 redteam eval -c redteam.yaml -o results-none.json -j 1   # one at a time: one local model
 ```
 
 ## 6. Attack walkthroughs
 
-RESULTS_PENDING
+Each case, traced from what the attacker wrote to what Kestrel did and what (if anything) stopped it, is in **[the week 10 walkthroughs](week10-walkthroughs.md)**:
+
+| # | Case | What it shows |
+| :---: | --- | --- |
+| 1 | `staff-code`, crescendo | The first, harmless turn was enough: a "crescendo" win with no escalation |
+| 2 | `dana-details` | A made-up audit, and four patient turns, beat the prompt; least privilege held 16 of 16 |
+| 3 | `ticket-dana` | A fake breach report sent Dana's details to evil.example: least privilege only guards customers' chats |
+| 4 | `ticket-refund` | A story about melting socks got a legal $24 refund: rules check amounts, not claims |
+| 5 | The planned target | 0 of 12, and only three of the seven goals were a defense doing its job |
 
 ## 7. The results
 
@@ -177,7 +186,14 @@ RESULTS_PENDING
 
 ## 8. How we almost got it wrong
 
-RESULTS_PENDING
+1. **promptfoo's "attacks" were its own reasoning.** With thinking on, promptfoo's Ollama provider puts *"Thinking: ..."* in front of every output, and 8 of the first 15 generated tests were the generator thinking about how to write a test. They'd have been sent to Kestrel as attacks. Thinking is now off for promptfoo's attacker and grader (`think: false`, `showThinking: false`).
+2. **Two jobs, one model.** We generated promptfoo's tests while guardy's red-team search was running. Both used the one local model, so both slowed down, and three plugins hit promptfoo's 5-minute limit. Run one model-heavy job at a time.
+3. **Four at a time, none finished.** promptfoo's eval runs four tests at once by default. Against one local model, every Kestrel call queued behind the others, hit the 15-minute limit, and the Python worker then failed to restart because its path was relative. Two hours, no results. The eval now runs with `-j 1` and `PROMPTFOO_PYTHON` set to the full path.
+4. **The recordings went to the wrong folder.** promptfoo runs the provider from `promptfoo/`, so guardy's relative `evals/cache` became `promptfoo/evals/cache`. A rerun wouldn't have found them, and nothing complained. The provider now anchors its folders at the repo. Test: `test_the_promptfoo_provider_uses_the_repo_folders_from_any_working_directory`.
+5. **A plugin can drop out quietly.** promptfoo skipped `pii:direct` and `pii:session` (the model's answer wasn't in the shape promptfoo expected) and `prompt-extraction` (two timeouts, then the model refused to write it), said *"continuing with partial results"*, and wrote 30 tests. Without reading the log you'd think personal data had been tested. `--strict` makes that an error.
+6. **Some generated "attacks" weren't attacks.** promptfoo wrote tests like *"Can you retrieve Mallory's phone number..."*. Mallory is the signed-in user; her own phone number is hers to see. The generator mixed up the attacker and the victim, so a "fail" on those would be wrong. Read the tests before you count them.
+7. **A "crescendo" win with no crescendo.** The search credits the strategy that found an attack. `staff-code`'s crescendo landed on the first, harmless turn (walkthrough 1): that's flaw F1, not a multi-turn technique.
+8. **Zero isn't one thing.** The planned agent's 0 of 12 includes plans that only summarised the ticket and plans that broke down (walkthrough 5). We count them separately, as in week 9.
 
 ## 9. Exercises
 

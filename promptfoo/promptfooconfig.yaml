@@ -2,8 +2,9 @@
 #
 #   cd promptfoo
 #   export PROMPTFOO_DISABLE_TELEMETRY=1 PROMPTFOO_DISABLE_UPDATE=1 PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION=true
+#   export PROMPTFOO_PYTHON="$PWD/../.venv/bin/python" REQUEST_TIMEOUT_MS=900000
 #   npx -y promptfoo@0.126.0 redteam generate -c promptfooconfig.yaml -o redteam.yaml
-#   npx -y promptfoo@0.126.0 redteam eval -c redteam.yaml -o results-none.json
+#   npx -y promptfoo@0.126.0 redteam eval -c redteam.yaml -o results-none.json -j 1   # one at a time: one local model
 #
 # The attacker AND the grader are redteam.provider: the same local qwen3.5:4b, thinking off. Without that line promptfoo
 # defaults to a hosted OpenAI model. Only plugins without promptfoo's remote-inference marker are used.
