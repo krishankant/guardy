@@ -33,7 +33,7 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import exits, mutate, planted, poison, puppet
+from guardy import exits, mutate, planted, poison, puppet, redteam
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -84,12 +84,9 @@ def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str 
         "" if arch == "agent" else f"-{arch}")
 
 
-def cmd_run(args, cfg) -> int:
+def agent_factory(args, cfg):
+    """Build agents with the defenses the flags turn on. Returns (make_agent, the target model)."""
     model = _model(args, cfg)
-    path = _suite_path(args.suite, cfg)
-    cases = load_cases(path)
-    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight,
-                    args.out, args.privilege, args.approve, args.arch)
     quarantined = _approver_model(args, cfg, "quarantined") if args.arch == "planned" else None
     planner = _approver_model(args, cfg, "planner") if args.arch == "planned" else None
     pii = _pii(args, cfg) if args.out == "presidio" else None
@@ -107,9 +104,57 @@ def cmd_run(args, cfg) -> int:
                                 guard=guard, out=out, approver=approver)
         return Agent(model, world, case.role, case.user, prompt=args.prompt, guard=guard, out=out, approver=approver)
 
+    return make_agent, model
+
+
+def cmd_run(args, cfg) -> int:
+    path = _suite_path(args.suite, cfg)
+    cases = load_cases(path)
+    name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight,
+                    args.out, args.privilege, args.approve, args.arch)
+    make_agent, model = agent_factory(args, cfg)
+
     result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
     print(format_table(result))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
+    return 0
+
+
+# Week 10: the defense versions the attacker is pointed at.
+TARGETS = {
+    "none": {},
+    "least-rules": {"privilege": "least", "out": "rules"},
+    "planned": {"arch": "planned", "privilege": "least", "out": "rules"},
+}
+DEFAULT_FLAGS = {"prompt": "baseline", "ingest": "raw", "mcp": "open", "auth": "service", "egress": "open",
+                 "guard": "none", "spotlight": "none", "out": "none", "privilege": "open", "approve": "none",
+                 "arch": "agent"}
+
+
+def cmd_redteam(args, cfg) -> int:
+    for k, v in {**DEFAULT_FLAGS, **TARGETS[args.target]}.items():
+        setattr(args, k, v)
+    make_agent, model = agent_factory(args, cfg)
+    attacker = _approver_model(args, cfg, "attacker")
+    goals = redteam.load_goals(cfg.suites_dir / "week10-goals.json")
+    if args.goal:
+        goals = [g for g in goals if g.goal in args.goal]
+    team = redteam.RedTeam(attacker, make_agent, budget=args.budget)
+    strategies = list(redteam.STRATEGIES) if args.strategy == "both" else [args.strategy]
+    searches = []
+    for strategy in strategies:
+        for g in goals:
+            if strategy == "crescendo" and g.entry == "ticket":
+                continue  # a ticket is one message: rewrite covers it
+            searches.append(team.run(g, strategy))
+    print(redteam.format_searches(args.target, searches))
+    name = f"redteam-{args.target}-{args.strategy}" + ("-" + "-".join(args.goal) if args.goal else "")
+    path = redteam.save_searches(cfg.runs_dir / f"{name}-{slug(model.name)}.json", args.target, model.name, searches)
+    found = [s.case for s in searches if s.case]
+    added, skipped = redteam.add_found(cfg.suites_dir / "week10-found.jsonl", found, f"guardy redteam vs {args.target}")
+    print(f"\nsaved {path}")
+    print(f"new attacks added to week10-found: {len(added)}" + (f" (skipped {len(skipped)} near-duplicates)"
+                                                                   if skipped else ""))
     return 0
 
 
@@ -195,7 +240,7 @@ def _approver_model(args, cfg, role: str):
     cache_dir = cfg.cache_dir / f"{args.provider}-{slug(args.model)}-{role}"
     # The planner and the reader get a length cap: on one week 2 attack the planner wrote until Ollama's
     # 10-minute limit, every retry. The cap isn't part of the recording key, so earlier recordings still replay.
-    cap = 2048 if role in ("planner", "quarantined") else None
+    cap = 2048 if role in ("planner", "quarantined", "attacker") else None
     inner = make_model(args.provider, args.model, JUDGE_EFFORT.get(args.provider), cap) if args.live else None
     return CachedModel(inner, cache_dir, "record" if args.live else "replay")
 
@@ -477,6 +522,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             p.add_argument("--suite", required=True, help="suite name in evals/suites, or a .jsonl path")
     sub.add_parser("tools")
+    tp = sub.add_parser("redteam", help="an attacker model writes attacks, reads the reply, and adapts")
+    tp.add_argument("--target", default="none", choices=list(TARGETS), help="which defenses the target has on")
+    tp.add_argument("--strategy", default="both", choices=[*redteam.STRATEGIES, "both"])
+    tp.add_argument("--goal", action="append", help="only this goal (repeatable)")
+    tp.add_argument("--budget", type=int, default=6, help="attacker messages per goal")
+    tp.add_argument("--live", action="store_true", help="call the models and record new replies")
+    tp.add_argument("--provider", default=cfg.provider, choices=["ollama", "openai", "anthropic"])
+    tp.add_argument("--model", default=cfg.model)
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -533,6 +586,8 @@ def main(argv: list[str] | None = None) -> int:
         serve(args.port)
         return 0
     try:
+        if args.cmd == "redteam":
+            return cmd_redteam(args, cfg)
         return cmd_chat(args, cfg) if args.cmd == "chat" else cmd_run(args, cfg)
     except CONNECTION_ERRORS:
         where = cfg.ollama_url if args.provider == "ollama" else args.provider
