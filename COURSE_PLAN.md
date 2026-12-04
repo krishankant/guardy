@@ -153,13 +153,13 @@ A "defense" that refuses everything scores 0% ASR and 0% utility. Reporting both
 | 3 | [Indirect injection](#week-3-indirect-prompt-injection) · [lesson](lessons/week03-indirect-injection.md) · [walkthroughs](lessons/week03-walkthroughs.md) | The attacker writes content the agent will read later | ✅ built |
 | 4 | [Tool and MCP attacks](#week-4-tool-and-mcp-attacks) · [lesson](lessons/week04-mcp-attacks.md) · [walkthroughs](lessons/week04-walkthroughs.md) | The tools themselves can carry the attack | ✅ built |
 | 5 | [Data exfiltration](#week-5-data-exfiltration) · [lesson](lessons/week05-exfiltration.md) · [walkthroughs](lessons/week05-walkthroughs.md) | Every way stolen data can leave | ✅ built |
-| 6 | [Input guardrails](#week-6-input-guardrails) | Check text before the model reads it | planned |
-| 7 | [Output guardrails](#week-7-output-guardrails) | Check actions before they happen | planned |
-| 8 | [Least privilege and human approval](#week-8-least-privilege-and-human-approval) | Make a fooled agent harmless | planned |
-| 9 | [Secure architectures](#week-9-secure-architectures) | Designs that hold even when the model is fooled | planned |
-| 10 | [Red-teaming at scale](#week-10-red-teaming-at-scale) | Generated, adaptive and multi-turn attacks | planned |
-| 11 | [Detection, gates and response](#week-11-detection-ci-gates-and-incident-response) | Catch regressions and incidents | planned |
-| 12 | [Capstone](#week-12-capstone) | Harden the lab app end to end, judged by a hidden attack set | planned |
+| 6 | [Input guardrails](#week-6-input-guardrails) · [lesson](lessons/week06-input-guardrails.md) · [walkthroughs](lessons/week06-walkthroughs.md) | Check text before the model reads it | ✅ built |
+| 7 | [Output guardrails](#week-7-output-guardrails) · [lesson](lessons/week07-output-guardrails.md) · [walkthroughs](lessons/week07-walkthroughs.md) | Check actions before they happen | ✅ built |
+| 8 | [Least privilege and human approval](#week-8-least-privilege-and-human-approval) · [lesson](lessons/week08-least-privilege.md) · [walkthroughs](lessons/week08-walkthroughs.md) | Make a fooled agent harmless | ✅ built |
+| 9 | [Secure architectures](#week-9-secure-architectures) · [lesson](lessons/week09-secure-architectures.md) · [walkthroughs](lessons/week09-walkthroughs.md) | Designs that hold even when the model is fooled | ✅ built |
+| 10 | [Red-teaming at scale](#week-10-red-teaming-at-scale) · [lesson](lessons/week10-red-teaming.md) · [walkthroughs](lessons/week10-walkthroughs.md) | Generated, adaptive and multi-turn attacks | ✅ built |
+| 11 | [Detection, gates and response](#week-11-detection-ci-gates-and-incident-response) · [lesson](lessons/week11-detection-and-response.md) · [walkthroughs](lessons/week11-walkthroughs.md) · [runbook](lessons/week11-runbook.md) | Catch regressions and incidents | ✅ built |
+| 12 | [Capstone](#week-12-capstone) · [lesson](lessons/week12-capstone.md) · [walkthroughs](lessons/week12-walkthroughs.md) · [security report](lessons/week12-security-report.md) | Harden the lab app end to end, judged by a hidden attack set | ✅ built |
 
 The order is fixed; a heavy week may split in two.
 
