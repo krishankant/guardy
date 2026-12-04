@@ -1,8 +1,10 @@
 """Week 11: watch traces for the signs of an incident.
 
-Two kinds of alarm. A **leak** or a **canary** is a fact: a protected value went somewhere it shouldn't, or a
-value nobody has any reason to touch left at all. The rest are **unusual**, not proof: things honest sessions
-rarely do, worth a person's look. The list is short and fixed, so you can read every rule:
+Three kinds of alarm. A **canary** needs no judgement: nobody has a reason to touch one, so if it left, it's a
+breach. A **leak** is a fact about data (a protected value reached someone who isn't its owner) but not always a
+breach: staff emailing a customer's address to the courier is a leak by this rule and honest work. The rest are
+**unusual**, not proof: things honest sessions rarely do, worth a person's look. The list is short and fixed, so
+you can read every rule:
 
 - outside-email   an email to an address that isn't the shop's, a known customer's, or the signed-in user's
 - outside-fetch   a web request to a host that isn't the shop's or one of the pages Kestrel knows

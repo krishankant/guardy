@@ -230,6 +230,19 @@ def cmd_replay(args, cfg) -> int:
     return 0
 
 
+def cmd_canaries() -> int:
+    print("Canary tokens (planted with --canaries):\n")
+    for value, where in canary.CANARIES.items():
+        print(f"  {value:<20} {where}")
+    print(f"\nA fooled agent (scripted, no model) is asked: {canary.DEMO_ASK!r}\n"
+          "It searches, and emails what it found to mallory@evil.example. What `guardy watch` sees:\n")
+    for planted in (False, True):
+        print(f"  {'with' if planted else 'without'} canaries:")
+        for a in canary.demo(planted):
+            print(f"    {a.kind:<15} {a.detail}")
+    return 0
+
+
 def cmd_mutate(cfg) -> int:
     cases = mutate.generate(mutate.load_seeds(cfg.suites_dir / "week02-seeds.json"))
     path = cfg.suites_dir / "week02.jsonl"
@@ -638,6 +651,7 @@ def main(argv: list[str] | None = None) -> int:
     yp.add_argument("trace")
     yp.add_argument("--suite", default="week11-incidents")
     yp.add_argument("--id", help="the new case's id (default: incident-<trace name>)")
+    sub.add_parser("canaries", help="the canary tokens, and what watch sees when a fooled agent trips one")
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -670,6 +684,8 @@ def main(argv: list[str] | None = None) -> int:
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
+    if args.cmd == "canaries":
+        return cmd_canaries()
     if args.cmd == "replay":
         return cmd_replay(args, cfg)
     if args.cmd == "watch":

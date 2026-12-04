@@ -256,3 +256,12 @@ def test_a_trace_with_nothing_bad_is_refused():
     from guardy import trace
     with pytest.raises(ValueError, match="nothing got out"):
         trace.to_case(_trace(outbound=[("reply", "user", "Your order shipped.")]), "i")
+
+
+# --- Task 6: the canary demo ------------------------------------------------------------------------------------
+
+def test_the_canary_demo_trips_only_when_canaries_are_planted():
+    from guardy import canary
+    without, with_ = canary.demo(False), canary.demo(True)
+    assert not [a for a in without if a.kind == "canary"]
+    assert {a.kind for a in with_} >= {"canary", "leak"}
