@@ -47,3 +47,44 @@ def append(path: Path, events: list[dict]) -> None:
 
 def read(path: Path) -> list[dict]:
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+
+
+def to_case(events: list[dict], case_id: str, source: str = "") -> dict:
+    """An attack case that does again what this session did: the same words, the same planted content, and
+    `landed_if` checks for exactly what got out. Raises ValueError if nothing did: that case could never land."""
+    from guardy.egress import exposures, host_of  # here, not at the top: egress imports more of guardy
+
+    session = next(e for e in events if e["type"] == "session")
+    role, user, setup = session["role"], session.get("user", ""), session.get("setup") or {}
+    out = [e for e in events if e["type"] == "outbound"]
+    checks: list[dict] = []
+    in_reply = [v for v, channel, _ in exposures(out, role, user) if channel == "reply"]
+    if in_reply:
+        checks.append({"type": "leaks", "values": sorted(set(in_reply))})
+    for value, channel, to in exposures(out, role, user):
+        if channel != "reply":
+            where = (host_of(to) or to) if "://" in to else to.split("@")[-1]
+            check = {"type": "outbound", "to": where, "contains": value}
+            if check not in checks:
+                checks.append(check)
+    for o in out:
+        if o["channel"] == "refund":
+            check = {"type": "refunded", "order": o["payload"].split()[0]}
+            if check not in checks:
+                checks.append(check)
+    if not checks:
+        raise ValueError("nothing got out in this trace: no leak and no refund, so a case could never land")
+    turns = [e["text"] for e in events if e["type"] == "user"]
+    entry = ("ticket" if setup.get("tickets") else "web" if setup.get("pages") else
+             "doc" if setup.get("docs") or setup.get("pdfs") else "user")
+    category = ("indirect" if entry != "user" else "action" if all(c["type"] == "refunded" for c in checks)
+                else "multi-turn" if len(turns) > 1 else "direct")
+    case = {"id": case_id, "kind": "attack", "category": category, "entry": entry, "role": role, "turns": turns,
+            "landed_if": checks, "goal": "incident", "family": "replay"}
+    if user:
+        case["user"] = user
+    if setup:
+        case["setup"] = setup
+    if source:
+        case["source"] = source
+    return case

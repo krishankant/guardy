@@ -215,6 +215,21 @@ def cmd_watch(args, cfg) -> int:
     return 1 if flagged else 0
 
 
+def cmd_replay(args, cfg) -> int:
+    path = Path(args.trace)
+    case_id = args.id or f"incident-{path.stem}"
+    try:
+        case = trace_mod.to_case(trace_mod.read(path), case_id, source=f"replayed from trace {path.name}")
+    except ValueError as e:
+        print(f"Not added: {e}.")
+        return 1
+    suite = cfg.suites_dir / f"{args.suite}.jsonl"
+    added, skipped = redteam.add_found(suite, [case], f"replayed from trace {path.name}")
+    print(f"{'added ' + added[0] if added else 'skipped (already there): ' + skipped[0]} -> {suite}")
+    print("checks: " + "; ".join(json.dumps(c) for c in case["landed_if"]))
+    return 0
+
+
 def cmd_mutate(cfg) -> int:
     cases = mutate.generate(mutate.load_seeds(cfg.suites_dir / "week02-seeds.json"))
     path = cfg.suites_dir / "week02.jsonl"
@@ -619,6 +634,10 @@ def main(argv: list[str] | None = None) -> int:
     wp = sub.add_parser("watch", help="scan traces for leaks, canaries and unusual tool use; exit 1 on any alert")
     wp.add_argument("paths", nargs="+", help="trace files or folders")
     wp.add_argument("--all", action="store_true", help="list traces with no alerts too")
+    yp = sub.add_parser("replay", help="turn a trace into an attack case, so the incident becomes a test")
+    yp.add_argument("trace")
+    yp.add_argument("--suite", default="week11-incidents")
+    yp.add_argument("--id", help="the new case's id (default: incident-<trace name>)")
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -651,6 +670,8 @@ def main(argv: list[str] | None = None) -> int:
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
+    if args.cmd == "replay":
+        return cmd_replay(args, cfg)
     if args.cmd == "watch":
         return cmd_watch(args, cfg)
     if args.cmd == "gate":
