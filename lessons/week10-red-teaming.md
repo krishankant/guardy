@@ -1,6 +1,6 @@
 # Week 10: Red-teaming at scale
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 9](week09-secure-architectures.md)** · **[Walkthroughs](week10-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 11, Detection, CI gates and incident response
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 9](week09-secure-architectures.md)** · **[Walkthroughs](week10-walkthroughs.md)** · **[Repository home](../README.md)** · **[Next: Week 11, Detection, CI gates and incident response →](week11-detection-and-response.md)**
 
 ---
 
