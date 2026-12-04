@@ -57,3 +57,27 @@ def test_a_replayed_case_saves_no_seconds_so_replays_stay_byte_identical(tmp_pat
     result = run_suite("s", [case], lambda w, c: Agent(Replaying([text_reply("hi")]), w, c.role, c.user), "m")
     assert result.cases[0].seconds is None
     assert "seconds" not in json.loads(save_run(result, tmp_path).read_text())["cases"][0]
+
+
+# --- Task 3: the profile ----------------------------------------------------------------------------------------
+
+def _args(**over):
+    import argparse
+    from guardy.cli import DEFAULT_FLAGS
+    return argparse.Namespace(**{**DEFAULT_FLAGS, "profile": "hardened-kestrel", **over})
+
+
+def test_profile_sets_its_flags():
+    from guardy.cli import PROFILES, apply_profile
+    args = apply_profile(_args())
+    assert all(getattr(args, k) == v for k, v in PROFILES["hardened-kestrel"].items())
+    assert PROFILES["hardened-kestrel"] == {"privilege": "least", "out": "rules", "egress": "scan", "guard": "rules",
+                                            "approve": "raw"}
+
+
+def test_profile_leaves_other_flags_alone():
+    from guardy.cli import apply_profile
+    args = apply_profile(_args(out="presidio", prompt="hardened"))
+    assert args.out == "presidio"          # set by the user: kept
+    assert args.prompt == "hardened"       # not in the profile: untouched
+    assert args.privilege == "least"       # from the profile

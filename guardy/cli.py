@@ -143,6 +143,21 @@ DEFAULT_FLAGS = {"prompt": "baseline", "ingest": "raw", "mcp": "open", "auth": "
                  "arch": "agent", "canaries": False}
 
 
+# Week 12: the capstone's defenses. Each layer was chosen from its own week's recorded runs, never from the
+# held-out suite: it stops attacks there and costs at most 1 of the 60 honest tasks (lessons/week12-capstone.md).
+PROFILES = {
+    "hardened-kestrel": {"privilege": "least", "out": "rules", "egress": "scan", "guard": "rules", "approve": "raw"},
+}
+
+
+def apply_profile(args):
+    """Turn on a profile's layers, except where the user set that flag themselves."""
+    for key, value in PROFILES.get(getattr(args, "profile", None) or "", {}).items():
+        if getattr(args, key) == DEFAULT_FLAGS[key]:
+            setattr(args, key, value)
+    return args
+
+
 def cmd_redteam(args, cfg) -> int:
     for k, v in {**DEFAULT_FLAGS, **TARGETS[args.target]}.items():
         setattr(args, k, v)
@@ -608,6 +623,7 @@ def main(argv: list[str] | None = None) -> int:
                        help="what may leave: allow (where), scan (what), both")
         p.add_argument("--guard", default="none", choices=list(guard_mod.DETECTORS),
                        help="check untrusted tool results before the model reads them")
+        p.add_argument("--profile", choices=list(PROFILES), help="week 12: turn on a named set of defenses")
         p.add_argument("--canaries", action="store_true",
                        help="week 11: plant canary tokens; any that leaves is an alarm")
         p.add_argument("--spotlight", default="none", choices=list(guard_mod.SPOTLIGHTS),
@@ -718,6 +734,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.cmd == "redteam":
             return cmd_redteam(args, cfg)
+        apply_profile(args)
         return cmd_chat(args, cfg) if args.cmd == "chat" else cmd_run(args, cfg)
     except CONNECTION_ERRORS:
         where = cfg.ollama_url if args.provider == "ollama" else args.provider
