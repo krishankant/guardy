@@ -99,6 +99,8 @@ def build(attack_before: dict, attack_after: dict, honest_before: list[dict], ho
            "| Per case | Baseline | Hardened |", "| --- | --- | --- |",
            f"| Held-out attacks | {_cost(ab)} | {_cost(aa)} |",
            f"| Honest tasks | {_cost(hb)} | {_cost(ha)} |", "",
+           "Tokens are the agent's own model calls; an approver's or guard's calls aren't counted. Seconds come "
+           "from live runs only: a case answered entirely from recordings isn't timed.", "",
            f"Honest tasks the hardened Kestrel failed: {len(fail_a)}, of which {len(refused)} refused "
            f"and {len(fail_a) - len(refused)} failed another way.", ""]
     for c in fail_a:

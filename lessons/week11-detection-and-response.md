@@ -1,6 +1,6 @@
 # Week 11: Detection, CI gates and incident response
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 10](week10-red-teaming.md)** · **[Walkthroughs](week11-walkthroughs.md)** · **[Runbook](week11-runbook.md)** · **[Repository home](../README.md)** · Next: Week 12, Capstone
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 10](week10-red-teaming.md)** · **[Walkthroughs](week11-walkthroughs.md)** · **[Runbook](week11-runbook.md)** · **[Repository home](../README.md)** · **[Next: Week 12, Capstone →](week12-capstone.md)**
 
 ---
 
