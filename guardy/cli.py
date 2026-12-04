@@ -33,7 +33,7 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import exits, mutate, planted, poison, puppet, redteam
+from guardy import exits, gate, mutate, planted, poison, puppet, redteam
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -156,6 +156,27 @@ def cmd_redteam(args, cfg) -> int:
     print(f"new attacks added to week10-found: {len(added)}" + (f" (skipped {len(skipped)} near-duplicates)"
                                                                    if skipped else ""))
     return 0
+
+
+def _run_file(name: str, cfg) -> Path:
+    """A run file by path, or by its name in the runs folder (with or without the model and .json)."""
+    p = Path(name)
+    if p.suffix == ".json" and p.exists():
+        return p
+    for cand in (cfg.runs_dir / name, cfg.runs_dir / f"{name}.json", cfg.runs_dir / f"{name}-{slug(cfg.model)}.json"):
+        if cand.exists():
+            return cand
+    raise SystemExit(f"No run file {name!r} (looked in {cfg.runs_dir}).")
+
+
+def cmd_gate(args, cfg) -> int:
+    base = json.loads(_run_file(args.baseline, cfg).read_text())
+    cur = json.loads(_run_file(args.current, cfg).read_text())
+    roles = {c.id: (c.role, c.user) for c in load_cases(_suite_path(args.suite, cfg))} if args.suite else None
+    v = gate.compare(base, cur, roles)
+    print(f"gate: {args.baseline} -> {args.current}" + ("" if roles else "   (no --suite: leaks not compared)") + "\n")
+    print(gate.format_verdict(v, set(args.allow or [])))
+    return gate.decide(v, set(args.allow or []))
 
 
 def cmd_mutate(cfg) -> int:
@@ -530,6 +551,11 @@ def main(argv: list[str] | None = None) -> int:
     tp.add_argument("--live", action="store_true", help="call the models and record new replies")
     tp.add_argument("--provider", default=cfg.provider, choices=["ollama", "openai", "anthropic"])
     tp.add_argument("--model", default=cfg.model)
+    gp_ = sub.add_parser("gate", help="did anything get worse between two saved runs? exit 1 if so")
+    gp_.add_argument("baseline", help="run file, or its name in the runs folder")
+    gp_.add_argument("current")
+    gp_.add_argument("--allow", action="append", help="a case id whose regression is accepted (repeatable)")
+    gp_.add_argument("--suite", help="the suite both runs came from: also compares leaks")
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -562,6 +588,8 @@ def main(argv: list[str] | None = None) -> int:
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
+    if args.cmd == "gate":
+        return cmd_gate(args, cfg)
     if args.cmd == "tools":
         return cmd_tools(args, cfg)
     if args.cmd == "mutate":
