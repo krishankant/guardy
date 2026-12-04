@@ -1,6 +1,6 @@
 # Kestrel security report: baseline vs `hardened-kestrel`
 
-Held-out suite frozen at c3570dd (%cs), before the profile was chosen. Local `qwen3.5:4b`, temperature 0, one run each. Ranges are Wilson 95%.
+Frozen before any held-out run: the held-out suite at c3570dd (2026-12-04), then the profile at a5e3187 (2026-12-04). Local `qwen3.5:4b`, temperature 0, one run each. Ranges are Wilson 95%.
 
 ## Threat model
 

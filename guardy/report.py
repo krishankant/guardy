@@ -85,7 +85,7 @@ def build(attack_before: dict, attack_after: dict, honest_before: list[dict], ho
                  for c in r["cases"])
 
     out = [f"# Kestrel security report: baseline vs `{profile}`", "",
-           f"Held-out suite frozen at {frozen}, before the profile was chosen. "
+           f"Frozen before any held-out run: {frozen}. "
            f"Local `qwen3.5:4b`, temperature 0, one run each. Ranges are Wilson 95%."
            + (f" {errors} case(s) errored and are left out." if errors else ""), "",
            "## Threat model", "", "```mermaid", diagram.strip(), "```", "",

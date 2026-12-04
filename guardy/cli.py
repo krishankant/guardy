@@ -265,16 +265,32 @@ def _threat_model() -> str:
     return after.split("```mermaid", 1)[1].split("```", 1)[0]
 
 
-def cmd_report(args, cfg) -> int:
+def frozen_at(path: Path) -> str:
+    """The commit that added a file, and its date: the proof a held-out suite existed before the defenses."""
     import subprocess
+    out = subprocess.run(["git", "log", "--diff-filter=A", "--date=short", "--format=%h (%ad)", "--", str(Path(path).resolve())],
+                         capture_output=True, text=True, cwd=Path(path).resolve().parent).stdout.strip()
+    return out.splitlines()[-1] if out else "unknown"
+
+
+def first_commit_with(text: str, path: Path) -> str:
+    """The first commit whose change to a file added this text, and its date: when a profile was frozen."""
+    import subprocess
+    path = Path(path).resolve()
+    out = subprocess.run(["git", "log", "--reverse", "--date=short", "--format=%h (%ad)", "-S", text, "--", str(path)],
+                         capture_output=True, text=True, cwd=path.parent).stdout.strip()
+    return out.splitlines()[0] if out else "unknown"
+
+
+def cmd_report(args, cfg) -> int:
     flags = {**DEFAULT_FLAGS, **PROFILES[args.profile]}
     names = ("prompt", "ingest", "mcp", "auth", "egress", "guard", "spotlight", "out", "privilege", "approve", "arch")
     hardened = lambda suite: run_name(suite, *[flags[k] for k in names])
     load = lambda name: json.loads(_run_file(name, cfg).read_text())
     suite = _suite_path(args.suite, cfg)
     cases = {c.id: c for c in load_cases(suite)}
-    frozen = subprocess.run(["git", "log", "--diff-filter=A", "--format=%h (%cs)", "--", str(suite)],
-                            capture_output=True, text=True).stdout.strip() or "unknown"
+    frozen = (f"the held-out suite at {frozen_at(suite)}, then the profile at "
+              f"{first_commit_with(repr(args.profile).replace(chr(39), chr(34)), Path(__file__))}")
     text = report.build(load(args.suite), load(hardened(args.suite)), [load(s) for s in HONEST_SUITES],
                         [load(hardened(s)) for s in HONEST_SUITES], cases, _threat_model(), frozen, args.profile)
     Path(args.out).write_text(text)

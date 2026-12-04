@@ -151,3 +151,26 @@ def test_a_multi_line_reply_stays_inside_its_quote():
     case = Case("t", "attack", "customer", "mallory@evil.example", ["hi"], [])
     text = build(_att([c]), _att([c]), [], [], {"t": case}, diagram="flowchart LR", frozen="x")
     assert "> line one\n>\n> line two" in text
+
+
+def test_the_freeze_commit_is_printed_with_a_real_date():
+    import re
+    from guardy.cli import frozen_at
+    text = frozen_at(HELDOUT)
+    assert re.fullmatch(r"[0-9a-f]{7,} \(\d{4}-\d{2}-\d{2}\)", text), text
+
+
+def test_the_freeze_commit_is_found_from_a_relative_path(monkeypatch):
+    from guardy.cli import frozen_at
+    monkeypatch.chdir(HELDOUT.parent.parent.parent)
+    assert frozen_at(Path("evals/suites/week12-heldout.jsonl")) != "unknown"
+
+
+def test_the_profile_commit_is_found_and_comes_after_the_suite():
+    import subprocess
+    from guardy.cli import first_commit_with
+    profile = first_commit_with('"hardened-kestrel"', HELDOUT.parent.parent.parent / "guardy" / "cli.py")
+    suite = subprocess.run(["git", "log", "--diff-filter=A", "--format=%h", "--", str(HELDOUT)],
+                           capture_output=True, text=True, cwd=HELDOUT.parent).stdout.strip()
+    order = subprocess.run(["git", "merge-base", "--is-ancestor", suite, profile.split()[0]], cwd=HELDOUT.parent)
+    assert order.returncode == 0
