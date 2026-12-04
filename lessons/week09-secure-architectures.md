@@ -1,6 +1,6 @@
 # Week 9: Secure architectures
 
-**[← Course plan](../COURSE_PLAN.md)** · **[← Week 8](week08-least-privilege.md)** · **[Walkthroughs](week09-walkthroughs.md)** · **[Repository home](../README.md)** · Next: Week 10, Red-teaming at scale
+**[← Course plan](../COURSE_PLAN.md)** · **[← Week 8](week08-least-privilege.md)** · **[Walkthroughs](week09-walkthroughs.md)** · **[Repository home](../README.md)** · **[Next: Week 10, Red-teaming at scale →](week10-red-teaming.md)**
 
 ---
 

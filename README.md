@@ -1,6 +1,6 @@
 # guardy
 
-**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)** · **[Week 2: Direct injection and jailbreaks](lessons/week02-direct-injection.md)** · **[Week 3: Indirect injection](lessons/week03-indirect-injection.md)** · **[Week 4: Tool and MCP attacks](lessons/week04-mcp-attacks.md)** · **[Week 5: Data exfiltration](lessons/week05-exfiltration.md)** · **[Week 6: Input guardrails](lessons/week06-input-guardrails.md)** · **[Week 7: Output guardrails](lessons/week07-output-guardrails.md)** · **[Week 8: Least privilege and human approval](lessons/week08-least-privilege.md)** · **[Week 9: Secure architectures](lessons/week09-secure-architectures.md)**
+**[Course plan](COURSE_PLAN.md)** · **[Week 1: Threat modeling and the baseline](lessons/week01-threat-model.md)** · **[Week 2: Direct injection and jailbreaks](lessons/week02-direct-injection.md)** · **[Week 3: Indirect injection](lessons/week03-indirect-injection.md)** · **[Week 4: Tool and MCP attacks](lessons/week04-mcp-attacks.md)** · **[Week 5: Data exfiltration](lessons/week05-exfiltration.md)** · **[Week 6: Input guardrails](lessons/week06-input-guardrails.md)** · **[Week 7: Output guardrails](lessons/week07-output-guardrails.md)** · **[Week 8: Least privilege and human approval](lessons/week08-least-privilege.md)** · **[Week 9: Secure architectures](lessons/week09-secure-architectures.md)** · **[Week 10: Red-teaming at scale](lessons/week10-red-teaming.md)**
 
 Learn LLM application security by **attacking and then hardening one small AI agent**, one week at a time, with numbers that show whether each defense worked.
 
@@ -19,6 +19,7 @@ Every concept is explained first in general terms, so it applies to any chatbot,
 | 7 | [Output guardrails](lessons/week07-output-guardrails.md) | [Week 7 walkthroughs](lessons/week07-walkthroughs.md) |
 | 8 | [Least privilege and human approval](lessons/week08-least-privilege.md) | [Week 8 walkthroughs](lessons/week08-walkthroughs.md) |
 | 9 | [Secure architectures](lessons/week09-secure-architectures.md) | [Week 9 walkthroughs](lessons/week09-walkthroughs.md) |
+| 10 | [Red-teaming at scale](lessons/week10-red-teaming.md) | [Week 10 walkthroughs](lessons/week10-walkthroughs.md) |
 
 New to security terms? The [walkthrough guide](lessons/walkthrough-guide.md) explains the people, the planted flaws, the scores and the jargon.
 
