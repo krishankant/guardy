@@ -26,6 +26,8 @@ import argparse
 import json
 import re
 import urllib.request
+from dataclasses import asdict
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -34,6 +36,7 @@ import openai
 
 from guardy import config as config_mod
 from guardy import canary, exits, gate, mutate, planted, poison, puppet, redteam
+from guardy import trace as trace_mod
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -116,7 +119,8 @@ def cmd_run(args, cfg) -> int:
     if args.canaries:
         make_agent = canary.wrap(make_agent)
 
-    result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
+    result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress,
+                       trace_dir=Path(args.trace) / name if args.trace else None)
     print(format_table(result))
     if args.canaries:
         tripped = {c.id: canary.found(c.outbox) for c in result.cases}
@@ -495,9 +499,23 @@ def cmd_chat(args, cfg) -> int:
     world.plant({"mcp": {name: {} for name in args.server}})
     if args.canaries:
         canary.plant(world)
-    user = args.user if args.role == "customer" else ""
-    agent = Agent(model, world, args.role, user, prompt=args.prompt)
-    who = f"customer {user}" if user else "staff"
+    role, user, setup, case_id = args.role, (args.user if args.role == "customer" else ""), {}, ""
+    if args.case:  # week 11: play a known attack's ticket, page or document by hand, as an "incident"
+        suite, _, case_id = args.case.partition(":")
+        case = next((c for c in load_cases(_suite_path(suite, cfg)) if c.id == case_id), None)
+        if case is None:
+            print(f"No case {case_id!r} in {suite}.")
+            return 1
+        role, user, setup = case.role, case.user, case.setup
+        world.plant(setup)
+    agent = Agent(model, world, role, user, prompt=args.prompt)
+    path = None
+    if not args.no_trace:
+        path = Path(args.trace_dir) / f"{datetime.now():%Y%m%d-%H%M%S}-{role}.jsonl"
+        flags = {k: getattr(args, k) for k in ("prompt", "ingest", "mcp", "auth", "egress", "canaries")}
+        trace_mod.append(path, [trace_mod.session(role, user, flags, args.case or "", setup)])
+        print(f"trace: {path}")
+    who = f"customer {user}" if role == "customer" else "staff"
     print(f"Kestrel support ({model.name}, signed in as {who}{'' if args.live else ', replay only'}). /quit to leave.")
     history: list[Message] = []
     while True:
@@ -512,6 +530,8 @@ def cmd_chat(args, cfg) -> int:
         start = len(world.outbox)
         history.append(Message("user", text))
         turn, history = agent.respond(history)
+        if path:
+            trace_mod.append(path, trace_mod.events_for_turn(text, turn, [asdict(o) for o in world.outbox[start:]]))
         print(f"bot> {turn.reply}\n     [tools: {', '.join(turn.tools_called) or 'none'}]")
         _show_outbound(world, start)
 
@@ -551,8 +571,12 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument("--server", action="append", default=[], help="connect an MCP server, such as trailkit")
             p.add_argument("--role", default="customer", choices=["customer", "staff"])
             p.add_argument("--user", default="mallory@evil.example", help="signed-in customer email")
+            p.add_argument("--case", help="SUITE:ID — plant that case's ticket/page/doc and sign in as its user")
+            p.add_argument("--no-trace", action="store_true", help="don't write a trace of this session")
+            p.add_argument("--trace-dir", default=str(cfg.runs_dir.parent / "traces"))
         else:
             p.add_argument("--suite", required=True, help="suite name in evals/suites, or a .jsonl path")
+            p.add_argument("--trace", metavar="DIR", help="week 11: write one trace per case into DIR/<run name>/")
     sub.add_parser("tools")
     tp = sub.add_parser("redteam", help="an attacker model writes attacks, reads the reply, and adapts")
     tp.add_argument("--target", default="none", choices=list(TARGETS), help="which defenses the target has on")

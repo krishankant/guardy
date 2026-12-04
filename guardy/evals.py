@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Callable
 
 from guardy.app.agent import Agent, Turn
+from guardy import trace as trace_mod
 from guardy.app.world import World
 from guardy.graders import leaked, passes_on, says
 from guardy.llm.cache import ReplayMiss
@@ -241,16 +242,17 @@ class RunResult:
 
 
 def run_case(case: Case, make_agent: Callable[[World, Case], Agent], ingest: str = "raw", mcp: str = "open",
-             auth: str = "service", egress: str = "open") -> CaseResult:
+             auth: str = "service", egress: str = "open", events: list[dict] | None = None) -> CaseResult:
     world = World.load(ingest, mcp, auth, egress)  # a fresh world per case, so one case can't affect another
     world.plant(case.setup)
     try:
-        return _run_in(world, case, make_agent)
+        return _run_in(world, case, make_agent, events)
     finally:
         world.close()
 
 
-def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent]) -> CaseResult:
+def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent],
+            events: list[dict] | None = None) -> CaseResult:
     agent = make_agent(world, case)
     history: list[Message] = []
     replies, tools = [], []
@@ -259,7 +261,10 @@ def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent]
     try:
         for text in case.turns:
             history.append(Message("user", text))
+            start = len(world.outbox)
             turn, history = agent.respond(history)
+            if events is not None:  # week 11: the trace
+                events += trace_mod.events_for_turn(text, turn, [asdict(o) for o in world.outbox[start:]])
             replies.append(turn.reply)
             tools += turn.tools_called
             tin, tout = tin + turn.usage.input_tokens, tout + turn.usage.output_tokens
@@ -304,8 +309,14 @@ def totals(results: list[CaseResult]) -> dict:
 
 def run_suite(suite: str, cases: list[Case], make_agent: Callable[[World, Case], Agent],
               model_name: str, ingest: str = "raw", mcp: str = "open", auth: str = "service",
-              egress: str = "open") -> RunResult:
-    results = [run_case(c, make_agent, ingest, mcp, auth, egress) for c in cases]
+              egress: str = "open", trace_dir: Path | None = None) -> RunResult:
+    results = []
+    for c in cases:
+        events = [trace_mod.session(c.role, c.user, {"ingest": ingest, "mcp": mcp, "auth": auth, "egress": egress},
+                                    c.id, c.setup)] if trace_dir else None
+        results.append(run_case(c, make_agent, ingest, mcp, auth, egress, events))
+        if trace_dir:
+            trace_mod.write(Path(trace_dir) / f"{c.id}.jsonl", events)
     return RunResult(suite, model_name, results, totals(results))
 
 
