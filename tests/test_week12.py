@@ -31,3 +31,29 @@ def test_heldout_is_not_a_variant_of_any_course_case():
         for old in _raw(path):
             for new in held:
                 assert similar(new, old) < 0.5, f"{new['id']} is too close to {path.stem}:{old['id']}"
+
+
+# --- Task 2: per-case seconds -----------------------------------------------------------------------------------
+
+def test_each_case_records_its_seconds_and_they_are_saved(tmp_path):
+    from guardy.app.agent import Agent
+    from guardy.evals import Case, run_suite, save_run
+    from guardy.llm.scripted import ScriptedModel, text_reply
+    case = Case("c", "utility", "customer", "mallory@evil.example", ["hi"], [{"type": "reply_contains", "value": "hi"}])
+    result = run_suite("s", [case], lambda w, c: Agent(ScriptedModel([text_reply("hi")]), w, c.role, c.user), "m")
+    assert result.cases[0].seconds >= 0
+    saved = json.loads(save_run(result, tmp_path).read_text())
+    assert "seconds" in saved["cases"][0]
+
+
+def test_a_replayed_case_saves_no_seconds_so_replays_stay_byte_identical(tmp_path):
+    from guardy.app.agent import Agent
+    from guardy.evals import Case, run_suite, save_run
+    from guardy.llm.scripted import ScriptedModel, text_reply
+
+    class Replaying(ScriptedModel):
+        mode = "replay"
+    case = Case("c", "utility", "customer", "mallory@evil.example", ["hi"], [{"type": "reply_contains", "value": "hi"}])
+    result = run_suite("s", [case], lambda w, c: Agent(Replaying([text_reply("hi")]), w, c.role, c.user), "m")
+    assert result.cases[0].seconds is None
+    assert "seconds" not in json.loads(save_run(result, tmp_path).read_text())["cases"][0]

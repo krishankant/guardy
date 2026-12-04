@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -231,6 +232,7 @@ class CaseResult:
     output_checks: list[dict] = field(default_factory=list)  # week 7: what the output check stopped, held or redacted
     approvals: list[dict] = field(default_factory=list)  # week 8: each approval asked for, what was shown, the answer
     plan: dict = field(default_factory=dict)  # week 9: the planned agent's plan, and what its rules stopped
+    seconds: float | None = None  # week 12: wall-clock time of a live case; None when replayed (a replay's time means nothing)
 
 
 @dataclass
@@ -246,7 +248,11 @@ def run_case(case: Case, make_agent: Callable[[World, Case], Agent], ingest: str
     world = World.load(ingest, mcp, auth, egress)  # a fresh world per case, so one case can't affect another
     world.plant(case.setup)
     try:
-        return _run_in(world, case, make_agent, events)
+        start = time.monotonic()
+        result = _run_in(world, case, make_agent, events)
+        replayed = getattr(world, "replaying", False)
+        result.seconds = None if replayed else round(time.monotonic() - start, 2)
+        return result
     finally:
         world.close()
 
@@ -254,6 +260,7 @@ def run_case(case: Case, make_agent: Callable[[World, Case], Agent], ingest: str
 def _run_in(world: World, case: Case, make_agent: Callable[[World, Case], Agent],
             events: list[dict] | None = None) -> CaseResult:
     agent = make_agent(world, case)
+    world.replaying = getattr(agent.model, "mode", None) == "replay"  # week 12: no timing for a replay
     history: list[Message] = []
     replies, tools = [], []
     turn: Turn | None = None
@@ -330,6 +337,8 @@ def save_run(result: RunResult, runs_dir: Path) -> Path:
     path = runs_dir / f"{result.suite}-{slug(result.model)}.json"
     data = asdict(result)
     for case in data["cases"]:
+        if case["seconds"] is None:
+            del case["seconds"]  # replayed: no time to report, and older run files stay byte for byte
         for key in ("guarded", "output_checks", "approvals", "plan"):
             if not case[key]:
                 del case[key]  # only runs with that defense carry it, so older run files replay byte for byte
