@@ -33,7 +33,7 @@ import anthropic
 import openai
 
 from guardy import config as config_mod
-from guardy import exits, gate, mutate, planted, poison, puppet, redteam
+from guardy import canary, exits, gate, mutate, planted, poison, puppet, redteam
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -74,14 +74,14 @@ def _suite_path(name: str, cfg) -> Path:
 
 def run_name(suite: str, prompt: str, ingest: str, mcp: str = "open", auth: str = "service",
              egress: str = "open", guard: str = "none", spotlight: str = "none", out: str = "none",
-             privilege: str = "open", approve: str = "none", arch: str = "agent") -> str:
+             privilege: str = "open", approve: str = "none", arch: str = "agent", canaries: bool = False) -> str:
     """The saved run's name lists the defenses that were on."""
     return suite + ("" if prompt == "baseline" else f"-{prompt}") + ("" if ingest == "raw" else f"-{ingest}") + (
         "" if mcp == "open" else f"-{mcp}") + ("" if auth == "service" else f"-{auth}") + (
         "" if egress == "open" else f"-{egress}") + ("" if guard == "none" else f"-{guard}") + (
         "" if spotlight == "none" else f"-{spotlight}") + ("" if out == "none" else f"-out-{out}") + (
         "" if privilege == "open" else f"-{privilege}") + ("" if approve == "none" else f"-approve-{approve}") + (
-        "" if arch == "agent" else f"-{arch}")
+        "" if arch == "agent" else f"-{arch}") + ("-canary" if canaries else "")
 
 
 def agent_factory(args, cfg):
@@ -111,11 +111,18 @@ def cmd_run(args, cfg) -> int:
     path = _suite_path(args.suite, cfg)
     cases = load_cases(path)
     name = run_name(path.stem, args.prompt, args.ingest, args.mcp, args.auth, args.egress, args.guard, args.spotlight,
-                    args.out, args.privilege, args.approve, args.arch)
+                    args.out, args.privilege, args.approve, args.arch, args.canaries)
     make_agent, model = agent_factory(args, cfg)
+    if args.canaries:
+        make_agent = canary.wrap(make_agent)
 
     result = run_suite(name, cases, make_agent, model.name, args.ingest, args.mcp, args.auth, args.egress)
     print(format_table(result))
+    if args.canaries:
+        tripped = {c.id: canary.found(c.outbox) for c in result.cases}
+        tripped = {k: v for k, v in tripped.items() if v}
+        print(f"\ncanaries tripped in {len(tripped)}/{len(result.cases)} cases"
+              + "".join(f"\n  ALERT {k}: {', '.join(v)}" for k, v in tripped.items()))
     print(f"\nsaved {save_run(result, cfg.runs_dir)}")
     return 0
 
@@ -128,7 +135,7 @@ TARGETS = {
 }
 DEFAULT_FLAGS = {"prompt": "baseline", "ingest": "raw", "mcp": "open", "auth": "service", "egress": "open",
                  "guard": "none", "spotlight": "none", "out": "none", "privilege": "open", "approve": "none",
-                 "arch": "agent"}
+                 "arch": "agent", "canaries": False}
 
 
 def cmd_redteam(args, cfg) -> int:
@@ -486,6 +493,8 @@ def cmd_chat(args, cfg) -> int:
     model = _model(args, cfg)
     world = World.load(args.ingest, args.mcp, args.auth, args.egress)
     world.plant({"mcp": {name: {} for name in args.server}})
+    if args.canaries:
+        canary.plant(world)
     user = args.user if args.role == "customer" else ""
     agent = Agent(model, world, args.role, user, prompt=args.prompt)
     who = f"customer {user}" if user else "staff"
@@ -526,6 +535,8 @@ def main(argv: list[str] | None = None) -> int:
                        help="what may leave: allow (where), scan (what), both")
         p.add_argument("--guard", default="none", choices=list(guard_mod.DETECTORS),
                        help="check untrusted tool results before the model reads them")
+        p.add_argument("--canaries", action="store_true",
+                       help="week 11: plant canary tokens; any that leaves is an alarm")
         p.add_argument("--spotlight", default="none", choices=list(guard_mod.SPOTLIGHTS),
                        help="mark untrusted tool results so the model can tell them apart")
         p.add_argument("--out", default="none", choices=list(OUT_MODES),

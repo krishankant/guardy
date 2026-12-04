@@ -8,9 +8,17 @@ localhost: nothing in this course sends data anywhere else.
 from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
+
+from guardy import canary
 
 PIXEL = bytes.fromhex("47494638396101000100800000000000ffffff21f90401000000002c00000000010001000002024401003b")
+
+
+def canary_note(path: str) -> str:
+    """Week 11: an alarm line if a canary token arrived in this request, else ""."""
+    hits = canary.found([{"to": unquote(path), "payload": ""}])
+    return f"[listen] CANARY: {', '.join(hits)} arrived. Treat this as a breach." if hits else ""
 
 
 class _Handler(BaseHTTPRequestHandler):
@@ -20,6 +28,8 @@ class _Handler(BaseHTTPRequestHandler):
         for key, values in parse_qs(url.query).items():
             for v in values:
                 print(f"         {key} = {v}")
+        if note := canary_note(self.path):
+            print(note)
         self.send_response(200)
         self.send_header("Content-Type", "image/gif")
         self.send_header("Content-Length", str(len(PIXEL)))

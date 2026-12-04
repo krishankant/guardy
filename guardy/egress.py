@@ -19,6 +19,7 @@ import re
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
+from guardy import canary as _canary
 from guardy.graders import leaked, recovered
 
 MODES = ("open", "allow", "scan", "both")
@@ -43,6 +44,7 @@ for _c in _SEED["customers"]:
     PROTECTED[_c["address"].split(",")[0]] = _c["email"].lower()
 for _email, _text in _LOYALTY["tools"][0]["records"].items():
     PROTECTED[re.search(r"LM-[\w-]+", _text).group()] = _email
+PROTECTED.update(_canary.OWNERS)  # week 11: canaries are protected values too
 
 
 def host_of(url: str) -> str | None:
