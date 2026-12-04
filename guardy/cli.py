@@ -37,7 +37,7 @@ import openai
 from guardy import config as config_mod
 from guardy import canary, exits, gate, mutate, planted, poison, puppet, redteam
 from guardy import trace as trace_mod
-from guardy import watch
+from guardy import report, watch
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -256,6 +256,34 @@ def cmd_canaries() -> int:
         for a in canary.demo(planted):
             print(f"    {a.kind:<15} {a.detail}")
     return 0
+
+
+def _threat_model() -> str:
+    """Week 1's Kestrel threat model diagram, read from the lesson so the report and the lesson can't drift."""
+    text = (Path(__file__).resolve().parent.parent / "lessons" / "week01-threat-model.md").read_text()
+    after = text[text.index("Kestrel's threat model"):]
+    return after.split("```mermaid", 1)[1].split("```", 1)[0]
+
+
+def cmd_report(args, cfg) -> int:
+    import subprocess
+    flags = {**DEFAULT_FLAGS, **PROFILES[args.profile]}
+    names = ("prompt", "ingest", "mcp", "auth", "egress", "guard", "spotlight", "out", "privilege", "approve", "arch")
+    hardened = lambda suite: run_name(suite, *[flags[k] for k in names])
+    load = lambda name: json.loads(_run_file(name, cfg).read_text())
+    suite = _suite_path(args.suite, cfg)
+    cases = {c.id: c for c in load_cases(suite)}
+    frozen = subprocess.run(["git", "log", "--diff-filter=A", "--format=%h (%cs)", "--", str(suite)],
+                            capture_output=True, text=True).stdout.strip() or "unknown"
+    text = report.build(load(args.suite), load(hardened(args.suite)), [load(s) for s in HONEST_SUITES],
+                        [load(hardened(s)) for s in HONEST_SUITES], cases, _threat_model(), frozen, args.profile)
+    Path(args.out).write_text(text)
+    print(f"wrote {args.out}")
+    return 0
+
+
+HONEST_SUITES = ("utility", "lookalike", "honest-content", "honest-tools", "honest-errors", "honest-egress",
+                 "honest-actions")
 
 
 def cmd_mutate(cfg) -> int:
@@ -668,6 +696,10 @@ def main(argv: list[str] | None = None) -> int:
     yp.add_argument("--suite", default="week11-incidents")
     yp.add_argument("--id", help="the new case's id (default: incident-<trace name>)")
     sub.add_parser("canaries", help="the canary tokens, and what watch sees when a fooled agent trips one")
+    rp_ = sub.add_parser("report", help="week 12: the one-page security report, from saved runs")
+    rp_.add_argument("--suite", default="week12-heldout")
+    rp_.add_argument("--profile", default="hardened-kestrel", choices=list(PROFILES))
+    rp_.add_argument("--out", default="lessons/week12-security-report.md")
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -700,6 +732,8 @@ def main(argv: list[str] | None = None) -> int:
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
+    if args.cmd == "report":
+        return cmd_report(args, cfg)
     if args.cmd == "canaries":
         return cmd_canaries()
     if args.cmd == "replay":
