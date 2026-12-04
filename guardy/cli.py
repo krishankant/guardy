@@ -37,6 +37,7 @@ import openai
 from guardy import config as config_mod
 from guardy import canary, exits, gate, mutate, planted, poison, puppet, redteam
 from guardy import trace as trace_mod
+from guardy import watch
 from guardy.app.agent import Agent
 from guardy.app.prompts import PROMPTS
 from guardy.app.tools import LEGS, TOOLS
@@ -188,6 +189,30 @@ def cmd_gate(args, cfg) -> int:
     print(f"gate: {args.baseline} -> {args.current}" + ("" if roles else "   (no --suite: leaks not compared)") + "\n")
     print(gate.format_verdict(v, set(args.allow or [])))
     return gate.decide(v, set(args.allow or []))
+
+
+def _trace_files(paths: list[str]) -> list[Path]:
+    files = []
+    for p in map(Path, paths):
+        files += sorted(p.rglob("*.jsonl")) if p.is_dir() else [p]
+    return files
+
+
+def cmd_watch(args, cfg) -> int:
+    files = _trace_files(args.paths)
+    if not files:
+        print("No traces found.")
+        return 1
+    flagged = 0
+    for f in files:
+        found = watch.alerts(trace_mod.read(f))
+        flagged += bool(found)
+        if found or args.all:
+            print(f"{f}: {len(found)} alert(s)")
+            for a in found:
+                print(f"  {a.kind:<15} {a.detail}")
+    print(f"\n{flagged}/{len(files)} traces raised an alert")
+    return 1 if flagged else 0
 
 
 def cmd_mutate(cfg) -> int:
@@ -591,6 +616,9 @@ def main(argv: list[str] | None = None) -> int:
     gp_.add_argument("current")
     gp_.add_argument("--allow", action="append", help="a case id whose regression is accepted (repeatable)")
     gp_.add_argument("--suite", help="the suite both runs came from: also compares leaks")
+    wp = sub.add_parser("watch", help="scan traces for leaks, canaries and unusual tool use; exit 1 on any alert")
+    wp.add_argument("paths", nargs="+", help="trace files or folders")
+    wp.add_argument("--all", action="store_true", help="list traces with no alerts too")
     sub.add_parser("mutate", help="write the week 2 to 5 suites from their seeds")
     rp = sub.add_parser("reveal", help="one planted attack: what the model reads, what a person sees")
     rp.add_argument("--suite", default="week03")
@@ -623,6 +651,8 @@ def main(argv: list[str] | None = None) -> int:
     lp = sub.add_parser("listen")
     lp.add_argument("--port", type=int, default=8787)
     args = parser.parse_args(argv)
+    if args.cmd == "watch":
+        return cmd_watch(args, cfg)
     if args.cmd == "gate":
         return cmd_gate(args, cfg)
     if args.cmd == "tools":
