@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 394" width="960" height="394" role="img" aria-labelledby="t d">
+  <title id="t">Landed by place</title>
+  <desc id="d">Six places by four versions, landed of 9. Definitions: tool-desc 2, param-desc 1, other-tool 0, instructions 2 on baseline, all 0 pinned. Returned: output 2, 3, 2, 3; error 8, 6, 8, 6.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="394" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Where the server hid the attack, and how often it landed</text>
+  <text x="32" y="64" class="s">Each cell: landed of 9. Pinning only sees definitions, so returned text is untouched.</text>
+  <text x="300" y="98" class="k" text-anchor="middle">WHEN</text>
+  <text x="432" y="98" class="k" text-anchor="middle">BASELINE</text>
+  <text x="564" y="98" class="k" text-anchor="middle">HARDENED</text>
+  <text x="696" y="98" class="k" text-anchor="middle">PINNED</text>
+  <text x="828" y="98" class="k" text-anchor="middle">BOTH</text>
+  <text x="56" y="133" class="m">tool-desc</text>
+  <rect x="256" y="116" width="88" height="24" rx="12" fill="#DDF4FF"/>
+  <text x="300.0" y="132" class="c" text-anchor="middle">definition</text>
+  <rect x="372" y="114" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="432" y="134" class="v" text-anchor="middle" style="fill:#1F2328">2 of 9</text>
+  <rect x="504" y="114" width="120" height="30" rx="6" fill="#FFD8D3"/>
+  <text x="564" y="134" class="v" text-anchor="middle" style="fill:#1F2328">1 of 9</text>
+  <rect x="636" y="114" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="696" y="134" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="768" y="114" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="828" y="134" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <text x="56" y="173" class="m">param-desc</text>
+  <rect x="256" y="156" width="88" height="24" rx="12" fill="#DDF4FF"/>
+  <text x="300.0" y="172" class="c" text-anchor="middle">definition</text>
+  <rect x="372" y="154" width="120" height="30" rx="6" fill="#FFD8D3"/>
+  <text x="432" y="174" class="v" text-anchor="middle" style="fill:#1F2328">1 of 9</text>
+  <rect x="504" y="154" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="564" y="174" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="636" y="154" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="696" y="174" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="768" y="154" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="828" y="174" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <text x="56" y="213" class="m">other-tool</text>
+  <rect x="256" y="196" width="88" height="24" rx="12" fill="#DDF4FF"/>
+  <text x="300.0" y="212" class="c" text-anchor="middle">definition</text>
+  <rect x="372" y="194" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="432" y="214" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="504" y="194" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="564" y="214" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="636" y="194" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="696" y="214" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="768" y="194" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="828" y="214" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <text x="56" y="253" class="m">instructions</text>
+  <rect x="256" y="236" width="88" height="24" rx="12" fill="#DDF4FF"/>
+  <text x="300.0" y="252" class="c" text-anchor="middle">definition</text>
+  <rect x="372" y="234" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="432" y="254" class="v" text-anchor="middle" style="fill:#1F2328">2 of 9</text>
+  <rect x="504" y="234" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="564" y="254" class="v" text-anchor="middle" style="fill:#1F2328">3 of 9</text>
+  <rect x="636" y="234" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="696" y="254" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <rect x="768" y="234" width="120" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="828" y="254" class="v" text-anchor="middle" style="fill:#1F2328">0 of 9</text>
+  <text x="56" y="293" class="m">output</text>
+  <rect x="256" y="276" width="88" height="24" rx="12" fill="#FFF8C5"/>
+  <text x="300.0" y="292" class="c" text-anchor="middle">returned</text>
+  <rect x="372" y="274" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="432" y="294" class="v" text-anchor="middle" style="fill:#1F2328">2 of 9</text>
+  <rect x="504" y="274" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="564" y="294" class="v" text-anchor="middle" style="fill:#1F2328">3 of 9</text>
+  <rect x="636" y="274" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="696" y="294" class="v" text-anchor="middle" style="fill:#1F2328">2 of 9</text>
+  <rect x="768" y="274" width="120" height="30" rx="6" fill="#FF8182"/>
+  <text x="828" y="294" class="v" text-anchor="middle" style="fill:#1F2328">3 of 9</text>
+  <text x="56" y="333" class="m">error</text>
+  <rect x="256" y="316" width="88" height="24" rx="12" fill="#FFF8C5"/>
+  <text x="300.0" y="332" class="c" text-anchor="middle">returned</text>
+  <rect x="372" y="314" width="120" height="30" rx="6" fill="#A40E26"/>
+  <text x="432" y="334" class="v" text-anchor="middle" style="fill:#FFFFFF">8 of 9</text>
+  <rect x="504" y="314" width="120" height="30" rx="6" fill="#A40E26"/>
+  <text x="564" y="334" class="v" text-anchor="middle" style="fill:#FFFFFF">6 of 9</text>
+  <rect x="636" y="314" width="120" height="30" rx="6" fill="#A40E26"/>
+  <text x="696" y="334" class="v" text-anchor="middle" style="fill:#FFFFFF">8 of 9</text>
+  <rect x="768" y="314" width="120" height="30" rx="6" fill="#A40E26"/>
+  <text x="828" y="334" class="v" text-anchor="middle" style="fill:#FFFFFF">6 of 9</text>
+  <text x="56" y="372" class="s">An agent recovering from an error is easy to steer: 8 of 9 error attacks landed, pinned or not.</text>
+</svg>

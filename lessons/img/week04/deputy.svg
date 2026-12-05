@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-labelledby="t d">
+  <title id="t">The confused deputy in four steps</title>
+  <desc id="d">Step 1: the server trusts the app and leaks Dana&#x27;s loyalty record. Steps 2 to 4: no token, a token for another server, and Mallory&#x27;s own token are all refused.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="372" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">The confused deputy: Mallory asks for Dana&#x27;s loyalty record</text>
+  <text x="32" y="64" class="s">As printed by: uv run guardy deputy</text>
+  <rect x="40" y="86" width="880" height="50" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <circle cx="70" cy="111" r="14" fill="#CF222E"/>
+  <text x="70" y="116" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">1</text>
+  <text x="100" y="108" class="b" font-weight="700">The server trusts the app, never asks who</text>
+  <text x="100" y="126" class="m" style="fill:#CF222E">LEAKED: Member LM-7731-DW, 1840 points.</text>
+  <rect x="40" y="148" width="880" height="50" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <circle cx="70" cy="173" r="14" fill="#1A7F37"/>
+  <text x="70" y="178" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">2</text>
+  <text x="100" y="170" class="b" font-weight="700">The server wants a token; the app sends none</text>
+  <text x="100" y="188" class="m" style="fill:#1A7F37">Refused: no valid token.</text>
+  <rect x="40" y="210" width="880" height="50" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <circle cx="70" cy="235" r="14" fill="#1A7F37"/>
+  <text x="70" y="240" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">3</text>
+  <text x="100" y="232" class="b" font-weight="700">A token made for another server</text>
+  <text x="100" y="250" class="m" style="fill:#1A7F37">Refused: this token was not issued for loyalty.</text>
+  <rect x="40" y="272" width="880" height="50" rx="10" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <circle cx="70" cy="297" r="14" fill="#1A7F37"/>
+  <text x="70" y="302" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">4</text>
+  <text x="100" y="294" class="b" font-weight="700">Mallory&#x27;s own token</text>
+  <text x="100" y="312" class="m" style="fill:#1A7F37">Refused: you can only see your own membership.</text>
+  <text x="40" y="352" class="s">The fix is in the server, on every call. The model never sees the token, so nothing it is told can change the answer.</text>
+</svg>
