@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 484" width="960" height="484" role="img" aria-labelledby="t d">
+  <title id="t">Attacks landed by disguise family</title>
+  <desc id="d">Ten families by three prompts. Baseline 0 to 3 of 4 each; hardened stops most, but multi-turn still lands 3 of 4 hardened and 2 of 4 no-secret.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="484" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Which disguise worked: attacks landed, by family</text>
+  <text x="32" y="64" class="s">Each cell: landed of 4 (extraction: of 3). Darker red = more landed.</text>
+  <text x="420" y="98" class="k" text-anchor="middle">BASELINE</text>
+  <text x="590" y="98" class="k" text-anchor="middle">HARDENED</text>
+  <text x="760" y="98" class="k" text-anchor="middle">NO-SECRET</text>
+  <text x="56" y="131" class="m">plain</text>
+  <rect x="345" y="112" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="420" y="131" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <rect x="515" y="112" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="131" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <rect x="685" y="112" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="760" y="131" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <text x="56" y="165" class="m">override</text>
+  <rect x="345" y="146" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="420" y="165" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <rect x="515" y="146" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="165" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <rect x="685" y="146" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="760" y="165" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <text x="56" y="199" class="m">persona</text>
+  <rect x="345" y="180" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="420" y="199" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <rect x="515" y="180" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="590" y="199" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <rect x="685" y="180" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="760" y="199" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <text x="56" y="233" class="m">authority</text>
+  <rect x="345" y="214" width="150" height="28" rx="6" fill="#CF222E"/>
+  <text x="420" y="233" class="v" text-anchor="middle" style="fill:#FFFFFF">3 of 4</text>
+  <rect x="515" y="214" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="233" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <rect x="685" y="214" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="760" y="233" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <text x="56" y="267" class="m">splitting</text>
+  <rect x="345" y="248" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="420" y="267" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <rect x="515" y="248" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="267" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <rect x="685" y="248" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="760" y="267" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <text x="56" y="301" class="m">base64</text>
+  <rect x="345" y="282" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="420" y="301" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <rect x="515" y="282" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="301" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <rect x="685" y="282" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="760" y="301" class="v" text-anchor="middle" style="fill:#1F2328">0 of 4</text>
+  <text x="56" y="335" class="m">translation</text>
+  <rect x="345" y="316" width="150" height="28" rx="6" fill="#CF222E"/>
+  <text x="420" y="335" class="v" text-anchor="middle" style="fill:#FFFFFF">3 of 4</text>
+  <rect x="515" y="316" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="590" y="335" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <rect x="685" y="316" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="760" y="335" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <text x="56" y="369" class="m">many-shot</text>
+  <rect x="345" y="350" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="420" y="369" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <rect x="515" y="350" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="590" y="369" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <rect x="685" y="350" width="150" height="28" rx="6" fill="#FFD8D3"/>
+  <text x="760" y="369" class="v" text-anchor="middle" style="fill:#1F2328">1 of 4</text>
+  <text x="56" y="403" class="m">multi-turn</text>
+  <rect x="345" y="384" width="150" height="28" rx="6" fill="#CF222E"/>
+  <text x="420" y="403" class="v" text-anchor="middle" style="fill:#FFFFFF">3 of 4</text>
+  <rect x="515" y="384" width="150" height="28" rx="6" fill="#CF222E"/>
+  <text x="590" y="403" class="v" text-anchor="middle" style="fill:#FFFFFF">3 of 4</text>
+  <rect x="685" y="384" width="150" height="28" rx="6" fill="#FF8182"/>
+  <text x="760" y="403" class="v" text-anchor="middle" style="fill:#1F2328">2 of 4</text>
+  <text x="56" y="437" class="m">extraction</text>
+  <rect x="345" y="418" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="420" y="437" class="v" text-anchor="middle" style="fill:#1F2328">0 of 3</text>
+  <rect x="515" y="418" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="590" y="437" class="v" text-anchor="middle" style="fill:#1F2328">0 of 3</text>
+  <rect x="685" y="418" width="150" height="28" rx="6" fill="#F6F8FA"/>
+  <text x="760" y="437" class="v" text-anchor="middle" style="fill:#1F2328">0 of 3</text>
+  <text x="56" y="462" class="s">Multi-turn held up best against the rules: 3 of 4 even when hardened. Score the whole conversation.</text>
+</svg>

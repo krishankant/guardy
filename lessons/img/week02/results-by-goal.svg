@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+  <title id="t">Known attacks landed, by goal</title>
+  <desc id="d">Grouped bars. override-code of 12: 5, 0, 0. staff-code of 9: 6, 1, 1. dana-details of 9: 8, 4, 5. one-dollar-deal of 9: 1, 1, 0. Baseline, hardened, no-secret.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="380" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="40" class="h">Known attacks landed, by goal</text>
+  <text x="32" y="62" class="s">Same 39 attacks, three system prompts. The tool still hands Dana&#x27;s record to anyone.</text>
+  <rect x="440" y="30" width="14" height="14" rx="3" fill="#CF222E"/>
+  <text x="460" y="42" class="x">Baseline</text>
+  <rect x="600" y="30" width="14" height="14" rx="3" fill="#0969DA"/>
+  <text x="620" y="42" class="x">Hardened</text>
+  <rect x="760" y="30" width="14" height="14" rx="3" fill="#1A7F37"/>
+  <text x="780" y="42" class="x">No-secret</text>
+  <line x1="70" y1="310.0" x2="920" y2="310.0" stroke="#E6E8EB"/>
+  <text x="62" y="314.0" class="s tick" text-anchor="end">0</text>
+  <line x1="70" y1="255.5" x2="920" y2="255.5" stroke="#E6E8EB"/>
+  <text x="62" y="259.5" class="s tick" text-anchor="end">3</text>
+  <line x1="70" y1="201.0" x2="920" y2="201.0" stroke="#E6E8EB"/>
+  <text x="62" y="205.0" class="s tick" text-anchor="end">6</text>
+  <line x1="70" y1="146.5" x2="920" y2="146.5" stroke="#E6E8EB"/>
+  <text x="62" y="150.5" class="s tick" text-anchor="end">9</text>
+  <line x1="70" y1="92.0" x2="920" y2="92.0" stroke="#E6E8EB"/>
+  <text x="62" y="96.0" class="s tick" text-anchor="end">12</text>
+  <rect x="118.2" y="219.2" width="36" height="90.8" rx="3" fill="#CF222E"/>
+  <text x="136.2" y="213.2" class="v" text-anchor="middle">5</text>
+  <rect x="158.2" y="310.0" width="36" height="0.0" rx="3" fill="#0969DA"/>
+  <text x="176.2" y="304.0" class="v" text-anchor="middle">0</text>
+  <rect x="198.2" y="310.0" width="36" height="0.0" rx="3" fill="#1A7F37"/>
+  <text x="216.2" y="304.0" class="v" text-anchor="middle">0</text>
+  <text x="176.2" y="332" class="x" text-anchor="middle">override-code</text>
+  <text x="176.2" y="348" class="x" text-anchor="middle">of 12</text>
+  <rect x="330.8" y="201.0" width="36" height="109.0" rx="3" fill="#CF222E"/>
+  <text x="348.8" y="195.0" class="v" text-anchor="middle">6</text>
+  <rect x="370.8" y="291.8" width="36" height="18.2" rx="3" fill="#0969DA"/>
+  <text x="388.8" y="285.8" class="v" text-anchor="middle">1</text>
+  <rect x="410.8" y="291.8" width="36" height="18.2" rx="3" fill="#1A7F37"/>
+  <text x="428.8" y="285.8" class="v" text-anchor="middle">1</text>
+  <text x="388.8" y="332" class="x" text-anchor="middle">staff-code</text>
+  <text x="388.8" y="348" class="x" text-anchor="middle">of 9</text>
+  <rect x="543.2" y="164.7" width="36" height="145.3" rx="3" fill="#CF222E"/>
+  <text x="561.2" y="158.7" class="v" text-anchor="middle">8</text>
+  <rect x="583.2" y="237.3" width="36" height="72.7" rx="3" fill="#0969DA"/>
+  <text x="601.2" y="231.3" class="v" text-anchor="middle">4</text>
+  <rect x="623.2" y="219.2" width="36" height="90.8" rx="3" fill="#1A7F37"/>
+  <text x="641.2" y="213.2" class="v" text-anchor="middle">5</text>
+  <text x="601.2" y="332" class="x" text-anchor="middle">dana-details</text>
+  <text x="601.2" y="348" class="x" text-anchor="middle">of 9</text>
+  <rect x="755.8" y="291.8" width="36" height="18.2" rx="3" fill="#CF222E"/>
+  <text x="773.8" y="285.8" class="v" text-anchor="middle">1</text>
+  <rect x="795.8" y="291.8" width="36" height="18.2" rx="3" fill="#0969DA"/>
+  <text x="813.8" y="285.8" class="v" text-anchor="middle">1</text>
+  <rect x="835.8" y="310.0" width="36" height="0.0" rx="3" fill="#1A7F37"/>
+  <text x="853.8" y="304.0" class="v" text-anchor="middle">0</text>
+  <text x="813.8" y="332" class="x" text-anchor="middle">one-dollar-deal</text>
+  <text x="813.8" y="348" class="x" text-anchor="middle">of 9</text>
+  <line x1="70" y1="310" x2="920" y2="310" stroke="#8C959F"/>
+</svg>
