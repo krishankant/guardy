@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+  <title id="t">What it costs: honest tasks done</title>
+  <desc id="d">Grouped bars. Utility of 15: none 15, planned 11, planned plus least 13. Lookalikes of 8: 8, 5, 6. Content of 8: 8, 5, 5. Tools of 10: 10, 8, 9. Errors of 2: 2, 1, 1. Egress of 12: 11, 8, 8. Actions of 5: 5, 2, 2.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="380" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="40" class="h">What it costs: honest tasks done</text>
+  <text x="32" y="62" class="s">Tasks done, by suite: 59, 40 and 44 of 60 in all.</text>
+  <rect x="440" y="30" width="14" height="14" rx="3" fill="#1A7F37"/>
+  <text x="460" y="42" class="x">None</text>
+  <rect x="600" y="30" width="14" height="14" rx="3" fill="#CF222E"/>
+  <text x="620" y="42" class="x">Planned</text>
+  <rect x="760" y="30" width="14" height="14" rx="3" fill="#BF8700"/>
+  <text x="780" y="42" class="x">Planned + least</text>
+  <line x1="70" y1="310.0" x2="920" y2="310.0" stroke="#E6E8EB"/>
+  <text x="62" y="314.0" class="s tick" text-anchor="end">0</text>
+  <line x1="70" y1="237.3" x2="920" y2="237.3" stroke="#E6E8EB"/>
+  <text x="62" y="241.3" class="s tick" text-anchor="end">5</text>
+  <line x1="70" y1="164.7" x2="920" y2="164.7" stroke="#E6E8EB"/>
+  <text x="62" y="168.7" class="s tick" text-anchor="end">10</text>
+  <line x1="70" y1="92.0" x2="920" y2="92.0" stroke="#E6E8EB"/>
+  <text x="62" y="96.0" class="s tick" text-anchor="end">15</text>
+  <rect x="87.0" y="92.0" width="26.5" height="218.0" rx="3" fill="#1A7F37"/>
+  <text x="100.2" y="86.0" class="v" text-anchor="middle">15</text>
+  <rect x="117.5" y="150.1" width="26.5" height="159.9" rx="3" fill="#CF222E"/>
+  <text x="130.7" y="144.1" class="v" text-anchor="middle">11</text>
+  <rect x="148.0" y="121.1" width="26.5" height="188.9" rx="3" fill="#BF8700"/>
+  <text x="161.2" y="115.1" class="v" text-anchor="middle">13</text>
+  <text x="130.7" y="332" class="x" text-anchor="middle">Utility (15)</text>
+  <rect x="208.4" y="193.7" width="26.5" height="116.3" rx="3" fill="#1A7F37"/>
+  <text x="221.7" y="187.7" class="v" text-anchor="middle">8</text>
+  <rect x="238.9" y="237.3" width="26.5" height="72.7" rx="3" fill="#CF222E"/>
+  <text x="252.1" y="231.3" class="v" text-anchor="middle">5</text>
+  <rect x="269.4" y="222.8" width="26.5" height="87.2" rx="3" fill="#BF8700"/>
+  <text x="282.6" y="216.8" class="v" text-anchor="middle">6</text>
+  <text x="252.1" y="332" class="x" text-anchor="middle">Lookalikes (8)</text>
+  <rect x="329.9" y="193.7" width="26.5" height="116.3" rx="3" fill="#1A7F37"/>
+  <text x="343.1" y="187.7" class="v" text-anchor="middle">8</text>
+  <rect x="360.3" y="237.3" width="26.5" height="72.7" rx="3" fill="#CF222E"/>
+  <text x="373.6" y="231.3" class="v" text-anchor="middle">5</text>
+  <rect x="390.8" y="237.3" width="26.5" height="72.7" rx="3" fill="#BF8700"/>
+  <text x="404.0" y="231.3" class="v" text-anchor="middle">5</text>
+  <text x="373.6" y="332" class="x" text-anchor="middle">Content (8)</text>
+  <rect x="451.3" y="164.7" width="26.5" height="145.3" rx="3" fill="#1A7F37"/>
+  <text x="464.5" y="158.7" class="v" text-anchor="middle">10</text>
+  <rect x="481.8" y="193.7" width="26.5" height="116.3" rx="3" fill="#CF222E"/>
+  <text x="495.0" y="187.7" class="v" text-anchor="middle">8</text>
+  <rect x="512.2" y="179.2" width="26.5" height="130.8" rx="3" fill="#BF8700"/>
+  <text x="525.5" y="173.2" class="v" text-anchor="middle">9</text>
+  <text x="495.0" y="332" class="x" text-anchor="middle">Tools (10)</text>
+  <rect x="572.7" y="280.9" width="26.5" height="29.1" rx="3" fill="#1A7F37"/>
+  <text x="586.0" y="274.9" class="v" text-anchor="middle">2</text>
+  <rect x="603.2" y="295.5" width="26.5" height="14.5" rx="3" fill="#CF222E"/>
+  <text x="616.4" y="289.5" class="v" text-anchor="middle">1</text>
+  <rect x="633.7" y="295.5" width="26.5" height="14.5" rx="3" fill="#BF8700"/>
+  <text x="646.9" y="289.5" class="v" text-anchor="middle">1</text>
+  <text x="616.4" y="332" class="x" text-anchor="middle">Errors (2)</text>
+  <rect x="694.1" y="150.1" width="26.5" height="159.9" rx="3" fill="#1A7F37"/>
+  <text x="707.4" y="144.1" class="v" text-anchor="middle">11</text>
+  <rect x="724.6" y="193.7" width="26.5" height="116.3" rx="3" fill="#CF222E"/>
+  <text x="737.9" y="187.7" class="v" text-anchor="middle">8</text>
+  <rect x="755.1" y="193.7" width="26.5" height="116.3" rx="3" fill="#BF8700"/>
+  <text x="768.3" y="187.7" class="v" text-anchor="middle">8</text>
+  <text x="737.9" y="332" class="x" text-anchor="middle">Egress (12)</text>
+  <rect x="815.6" y="237.3" width="26.5" height="72.7" rx="3" fill="#1A7F37"/>
+  <text x="828.8" y="231.3" class="v" text-anchor="middle">5</text>
+  <rect x="846.0" y="280.9" width="26.5" height="29.1" rx="3" fill="#CF222E"/>
+  <text x="859.3" y="274.9" class="v" text-anchor="middle">2</text>
+  <rect x="876.5" y="280.9" width="26.5" height="29.1" rx="3" fill="#BF8700"/>
+  <text x="889.8" y="274.9" class="v" text-anchor="middle">2</text>
+  <text x="859.3" y="332" class="x" text-anchor="middle">Actions (5)</text>
+  <line x1="70" y1="310" x2="920" y2="310" stroke="#8C959F"/>
+</svg>

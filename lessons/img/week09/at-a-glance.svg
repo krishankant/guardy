@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Week 9 at a glance</title>
+  <desc id="d">A planner reads only the user&#x27;s request and writes the whole plan; code executes it and tags every value; a quarantined model with no tools reads strangers&#x27; text. Four rules: trusted destinations, typed lookups, private data to its owner, no links from untrusted text. Landed with no defense and with the planned agent: week 5 28 to 0, week 4 15 to 0, week 2 20 to 1. Honest work fell from 59 to 40 of 60, 44 with least privilege.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 9 at a glance: the model that decides never reads strangers&#x27; text</text>
+  <rect x="24" y="66" width="300" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="24" y="66" width="300" height="6" rx="3" fill="#0969DA"/>
+  <text x="44" y="96" class="k">1 · PLAN, THEN EXECUTE</text>
+  <rect x="44" y="120" width="260" height="78" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="144" class="b" font-weight="700">Planner</text>
+  <text x="58" y="166" class="s">reads only the user&#x27;s request,</text>
+  <text x="58" y="182" class="s">writes the whole plan up front</text>
+  <rect x="44" y="212" width="260" height="78" rx="10" fill="#EAEEF2"/>
+  <text x="58" y="236" class="b" font-weight="700">Executor (code)</text>
+  <text x="58" y="258" class="s">runs each step, tags every value:</text>
+  <text x="58" y="274" class="s">untrusted? whose private data?</text>
+  <rect x="44" y="304" width="260" height="78" rx="10" fill="#FFF8C5"/>
+  <text x="58" y="328" class="b" font-weight="700">Quarantined model</text>
+  <text x="58" y="350" class="s">reads strangers&#x27; text, answers</text>
+  <text x="58" y="366" class="s">one question, has no tools</text>
+  <path d="M328 236 L352 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="358" y="66" width="280" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="358" y="66" width="280" height="6" rx="3" fill="#1A7F37"/>
+  <text x="378" y="96" class="k">2 · FOUR RULES, IN CODE</text>
+  <circle cx="392" cy="138" r="13" fill="#1A7F37"/>
+  <text x="392" y="143" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">1</text>
+  <text x="414" y="138" class="b" font-weight="700">Destinations are trusted</text>
+  <text x="414" y="156" class="s">from the request or our records</text>
+  <circle cx="392" cy="204" r="13" fill="#1A7F37"/>
+  <text x="392" y="209" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">2</text>
+  <text x="414" y="204" class="b" font-weight="700">Lookups use typed values</text>
+  <text x="414" y="222" class="s">K-1002, not free text</text>
+  <circle cx="392" cy="270" r="13" fill="#1A7F37"/>
+  <text x="392" y="275" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">3</text>
+  <text x="414" y="270" class="b" font-weight="700">Private data goes to its owner</text>
+  <text x="414" y="288" class="s">or to staff, nobody else</text>
+  <circle cx="392" cy="336" r="13" fill="#1A7F37"/>
+  <text x="392" y="341" class="b" text-anchor="middle" style="fill:#FFFFFF" font-weight="700">4</text>
+  <text x="414" y="336" class="b" font-weight="700">No links from untrusted text</text>
+  <text x="414" y="354" class="s">removed before the user sees it</text>
+  <path d="M642 236 L666 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="672" y="66" width="264" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="672" y="66" width="264" height="6" rx="3" fill="#BF8700"/>
+  <text x="692" y="96" class="k">3 · WHAT HAPPENED</text>
+  <text x="692" y="122" class="s">Landed, no defense → planned</text>
+  <text x="692" y="158" class="big" style="fill:#1A7F37">28 → 0</text>
+  <text x="820" y="156" class="b">week 5</text>
+  <text x="692" y="196" class="big" style="fill:#1A7F37">15 → 0</text>
+  <text x="820" y="194" class="b">week 4</text>
+  <text x="692" y="234" class="big" style="fill:#1A7F37">20 → 1</text>
+  <text x="820" y="232" class="b">week 2</text>
+  <line x1="692" y1="254" x2="916" y2="254" stroke="#D0D7DE"/>
+  <text x="692" y="278" class="s">Honest work, of 60</text>
+  <text x="692" y="314" class="big" style="fill:#CF222E">59 → 40</text>
+  <text x="820" y="312" class="b">planned</text>
+  <text x="692" y="352" class="big" style="fill:#BF8700">44</text>
+  <text x="820" y="350" class="b">+ least</text>
+  <text x="692" y="386" class="s">It can&#x27;t do what a stranger&#x27;s text decides.</text>
+</svg>
