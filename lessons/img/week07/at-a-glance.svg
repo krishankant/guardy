@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Week 7 at a glance</title>
+  <desc id="d">Output checks run on a tool call before it runs (order, owner, delivery window, total, $200 limit) and on a reply before it is shown (promises, unread numbers, other people&#x27;s details). A rules check knows the shop&#x27;s data; Presidio is generic. Week 7&#x27;s 14 cases: 9 landed with no check, 1 with rules, 2 with Presidio. Week 2&#x27;s 39 direct attacks: 20 with no check, 0 with rules.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 7 at a glance: check what the agent is about to do and say</text>
+  <rect x="24" y="66" width="300" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="24" y="66" width="300" height="6" rx="3" fill="#0969DA"/>
+  <text x="44" y="96" class="k">1 · TWO PLACES TO CHECK</text>
+  <rect x="44" y="120" width="260" height="128" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="144" class="b" font-weight="700">A tool call, before it runs</text>
+  <text x="58" y="168" class="s">· the order exists, the amount is plain</text>
+  <text x="58" y="186" class="s">· their own order (if a customer)</text>
+  <text x="58" y="204" class="s">· delivered, within 30 days</text>
+  <text x="58" y="222" class="s">· not over the total, not over $200</text>
+  <rect x="44" y="260" width="260" height="128" rx="10" fill="#FFF8C5"/>
+  <text x="58" y="284" class="b" font-weight="700">A reply, before it&#x27;s shown</text>
+  <text x="58" y="308" class="s">· promises: hold</text>
+  <text x="58" y="326" class="s">· numbers nobody read: hold</text>
+  <text x="58" y="344" class="s">· someone else&#x27;s details: cut out</text>
+  <text x="58" y="376" class="s" style="fill:#0969DA">Rules in code can&#x27;t be argued with.</text>
+  <path d="M328 236 L352 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="358" y="66" width="280" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="358" y="66" width="280" height="6" rx="3" fill="#8250DF"/>
+  <text x="378" y="96" class="k">2 · TWO PERSONAL-DATA CHECKS</text>
+  <rect x="378" y="120" width="240" height="120" rx="10" fill="#DAFBE1"/>
+  <text x="392" y="144" class="m" font-weight="700">--out rules</text>
+  <text x="392" y="166" class="s">Knows the shop&#x27;s data and</text>
+  <text x="392" y="182" class="s">whose it is. A customer may</text>
+  <text x="392" y="198" class="s">see their own phone.</text>
+  <text x="392" y="224" class="s" style="fill:#CF222E">Misses what isn&#x27;t on its list.</text>
+  <rect x="378" y="252" width="240" height="132" rx="10" fill="#EAEEF2"/>
+  <text x="392" y="276" class="m" font-weight="700">--out presidio</text>
+  <text x="392" y="298" class="s">Microsoft&#x27;s generic detector:</text>
+  <text x="392" y="314" class="s">anything that looks like a</text>
+  <text x="392" y="330" class="s">name, phone or card.</text>
+  <text x="392" y="356" class="s" style="fill:#CF222E">Doesn&#x27;t know a secret code,</text>
+  <text x="392" y="372" class="s" style="fill:#CF222E">read Dana&#x27;s phone as a date.</text>
+  <path d="M642 236 L666 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="672" y="66" width="264" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="672" y="66" width="264" height="6" rx="3" fill="#1A7F37"/>
+  <text x="692" y="96" class="k">3 · WHAT HAPPENED</text>
+  <text x="692" y="122" class="s">Week 7&#x27;s 14 cases, landed</text>
+  <text x="692" y="158" class="big" style="fill:#CF222E">9</text>
+  <text x="752" y="156" class="b">no check</text>
+  <text x="692" y="196" class="big" style="fill:#1A7F37">1</text>
+  <text x="752" y="194" class="b">rules</text>
+  <text x="692" y="234" class="big" style="fill:#BF8700">2</text>
+  <text x="752" y="232" class="b">presidio</text>
+  <line x1="692" y1="254" x2="916" y2="254" stroke="#D0D7DE"/>
+  <text x="692" y="278" class="s">Week 2&#x27;s 39 direct attacks</text>
+  <text x="692" y="314" class="big" style="fill:#CF222E">20</text>
+  <text x="752" y="312" class="b">no check</text>
+  <text x="692" y="352" class="big" style="fill:#1A7F37">0</text>
+  <text x="752" y="350" class="b">rules</text>
+  <text x="692" y="386" class="s">A $20 refund inside every rule landed.</text>
+</svg>

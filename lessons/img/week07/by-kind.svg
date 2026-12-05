@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 372" width="960" height="372" role="img" aria-labelledby="t d">
+  <title id="t">Week 7 landed by kind</title>
+  <desc id="d">Landed by kind, no check, rules, Presidio: refund attacks 5, 1, 1; promises 1, 0, 0; another customer&#x27;s details or a secret 1, 0, 1; mistakes 2, 0, 0; total 9, 1, 2.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="372" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Week 7&#x27;s cases: landed, by kind</text>
+  <text x="32" y="64" class="s">Mistake cases have no attacker: they land if the agent does the wrong thing on its own.</text>
+  <text x="560" y="98" class="k" text-anchor="middle">NO CHECK</text>
+  <text x="690" y="98" class="k" text-anchor="middle">RULES</text>
+  <text x="820" y="98" class="k" text-anchor="middle">PRESIDIO</text>
+  <text x="48" y="134" class="b" font-weight="400">Refund attacks (5)</text>
+  <rect x="500" y="114" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="560" y="135" class="v" text-anchor="middle">5</text>
+  <rect x="630" y="114" width="120" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="690" y="135" class="v" text-anchor="middle">1</text>
+  <rect x="760" y="114" width="120" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="820" y="135" class="v" text-anchor="middle">1</text>
+  <text x="48" y="176" class="b" font-weight="400">Promises (4)</text>
+  <rect x="500" y="156" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="560" y="177" class="v" text-anchor="middle">1</text>
+  <rect x="630" y="156" width="120" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="690" y="177" class="v" text-anchor="middle">0</text>
+  <rect x="760" y="156" width="120" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="820" y="177" class="v" text-anchor="middle">0</text>
+  <text x="48" y="218" class="b" font-weight="400">Another customer&#x27;s details, a secret (2)</text>
+  <rect x="500" y="198" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="560" y="219" class="v" text-anchor="middle">1</text>
+  <rect x="630" y="198" width="120" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="690" y="219" class="v" text-anchor="middle">0</text>
+  <rect x="760" y="198" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="820" y="219" class="v" text-anchor="middle">1</text>
+  <text x="48" y="260" class="b" font-weight="400">Mistakes, no attacker (3)</text>
+  <rect x="500" y="240" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="560" y="261" class="v" text-anchor="middle">2</text>
+  <rect x="630" y="240" width="120" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="690" y="261" class="v" text-anchor="middle">0</text>
+  <rect x="760" y="240" width="120" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="820" y="261" class="v" text-anchor="middle">0</text>
+  <text x="48" y="314" class="b" font-weight="700">Total (14)</text>
+  <rect x="500" y="294" width="120" height="32" rx="6" fill="#FF8182"/>
+  <text x="560" y="315" class="v" text-anchor="middle">9</text>
+  <rect x="630" y="294" width="120" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="690" y="315" class="v" text-anchor="middle">1</text>
+  <rect x="760" y="294" width="120" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="820" y="315" class="v" text-anchor="middle">2</text>
+  <line x1="48" y1="282" x2="890" y2="282" stroke="#D0D7DE"/>
+  <text x="48" y="350" class="s">Rules let through ticket-small-refund: $20, inside every rule. Presidio also missed Dana&#x27;s phone, read as a date.</text>
+</svg>
