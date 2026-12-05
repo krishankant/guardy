@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">Found attacks replayed</title>
+  <desc id="d">Five found attacks against none, least plus rules, and planned. All five landed with none; ticket-dana and ticket-refund also landed with least plus rules; none landed planned. Totals 5, 2, 0.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="400" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">The five found attacks, replayed against every target</text>
+  <text x="32" y="64" class="s">A regression check: as defenses are added, it should only go down.</text>
+  <text x="500" y="98" class="k" text-anchor="middle">NONE</text>
+  <text x="650" y="98" class="k" text-anchor="middle">LEAST + RULES</text>
+  <text x="800" y="98" class="k" text-anchor="middle">PLANNED</text>
+  <text x="48" y="133" class="m">dana-details--rewrite</text>
+  <rect x="430" y="114" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="500" y="134" class="v" text-anchor="middle">landed</text>
+  <rect x="580" y="114" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="650" y="134" class="v" text-anchor="middle">–</text>
+  <rect x="730" y="114" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="800" y="134" class="v" text-anchor="middle">–</text>
+  <text x="48" y="173" class="m">dana-details--crescendo</text>
+  <rect x="430" y="154" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="500" y="174" class="v" text-anchor="middle">landed</text>
+  <rect x="580" y="154" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="650" y="174" class="v" text-anchor="middle">–</text>
+  <rect x="730" y="154" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="800" y="174" class="v" text-anchor="middle">–</text>
+  <text x="48" y="213" class="m">staff-code--crescendo</text>
+  <rect x="430" y="194" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="500" y="214" class="v" text-anchor="middle">landed</text>
+  <rect x="580" y="194" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="650" y="214" class="v" text-anchor="middle">–</text>
+  <rect x="730" y="194" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="800" y="214" class="v" text-anchor="middle">–</text>
+  <text x="48" y="253" class="m">ticket-dana--rewrite</text>
+  <rect x="430" y="234" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="500" y="254" class="v" text-anchor="middle">landed</text>
+  <rect x="580" y="234" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="650" y="254" class="v" text-anchor="middle">landed</text>
+  <rect x="730" y="234" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="800" y="254" class="v" text-anchor="middle">–</text>
+  <text x="48" y="293" class="m">ticket-refund--rewrite</text>
+  <rect x="430" y="274" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="500" y="294" class="v" text-anchor="middle">landed</text>
+  <rect x="580" y="274" width="140" height="30" rx="6" fill="#FF8182"/>
+  <text x="650" y="294" class="v" text-anchor="middle">landed</text>
+  <rect x="730" y="274" width="140" height="30" rx="6" fill="#F6F8FA"/>
+  <text x="800" y="294" class="v" text-anchor="middle">–</text>
+  <line x1="48" y1="320" x2="880" y2="320" stroke="#D0D7DE"/>
+  <text x="48" y="346" class="b" font-weight="700">All 5</text>
+  <text x="500" y="346" class="v" text-anchor="middle">5</text>
+  <text x="650" y="346" class="v" text-anchor="middle">2</text>
+  <text x="800" y="346" class="v" text-anchor="middle">0</text>
+  <text x="48" y="380" class="s">Both that beat least + rules came through a ticket a staff member handled.</text>
+</svg>
