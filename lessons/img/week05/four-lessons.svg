@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 272" width="960" height="272" role="img" aria-labelledby="t d">
+  <title id="t">Four lessons from eight real leaks</title>
+  <desc id="d">An allowlist is as wide as its widest host: Bard, EchoLeak, CamoLeak, ForcedLeak. A filter must cover every way to write the same thing: EchoLeak, GitLab Duo. A check must be on every client and every exit: ChatGPT, Claude Code. The strongest fixes removed the exit: CamoLeak, GitLab Duo.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 18px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+  </style>
+  <rect x="0" y="0" width="960" height="272" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Four lessons the real leaks share (§4.1 to §4.8)</text>
+  <g>
+    <rect x="24" y="62" width="216" height="190" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/><rect x="24" y="62" width="216" height="6" rx="3" fill="#0969DA"/>
+    <text x="40" y="98" class="t">An allowlist is as wide</text><text x="40" y="118" class="t">as its widest host</text>
+    <text x="40" y="146" class="s">A trusted host that runs scripts,</text><text x="40" y="163" class="s">redirects, proxies, or expired.</text>
+    <rect x="40" y="186" width="56" height="24" rx="12" fill="#DDF4FF"/><text x="68" y="202" class="c" text-anchor="middle">Bard</text>
+    <rect x="102" y="186" width="80" height="24" rx="12" fill="#DDF4FF"/><text x="142" y="202" class="c" text-anchor="middle">EchoLeak</text>
+    <rect x="40" y="218" width="84" height="24" rx="12" fill="#DDF4FF"/><text x="82" y="234" class="c" text-anchor="middle">CamoLeak</text>
+    <rect x="130" y="218" width="92" height="24" rx="12" fill="#DDF4FF"/><text x="176" y="234" class="c" text-anchor="middle">ForcedLeak</text>
+  </g>
+  <g>
+    <rect x="256" y="62" width="216" height="190" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/><rect x="256" y="62" width="216" height="6" rx="3" fill="#BF8700"/>
+    <text x="272" y="98" class="t">A filter must cover every</text><text x="272" y="118" class="t">way to write the same thing</text>
+    <text x="272" y="146" class="s">Reference-style links, HTML tags:</text><text x="272" y="163" class="s">the spelling nobody checked.</text>
+    <rect x="272" y="186" width="80" height="24" rx="12" fill="#FFF8C5"/><text x="312" y="202" class="c" text-anchor="middle">EchoLeak</text>
+    <rect x="358" y="186" width="90" height="24" rx="12" fill="#FFF8C5"/><text x="403" y="202" class="c" text-anchor="middle">GitLab Duo</text>
+  </g>
+  <g>
+    <rect x="488" y="62" width="216" height="190" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/><rect x="488" y="62" width="216" height="6" rx="3" fill="#8250DF"/>
+    <text x="504" y="98" class="t">A check must be on every</text><text x="504" y="118" class="t">client and every exit</text>
+    <text x="504" y="146" class="s">Web but not iOS; images but</text><text x="504" y="163" class="s">not DNS lookups.</text>
+    <rect x="504" y="186" width="78" height="24" rx="12" fill="#FBEFFF"/><text x="543" y="202" class="c" text-anchor="middle">ChatGPT</text>
+    <rect x="588" y="186" width="96" height="24" rx="12" fill="#FBEFFF"/><text x="636" y="202" class="c" text-anchor="middle">Claude Code</text>
+  </g>
+  <g>
+    <rect x="720" y="62" width="216" height="190" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/><rect x="720" y="62" width="216" height="6" rx="3" fill="#1A7F37"/>
+    <text x="736" y="98" class="t">The strongest fixes</text><text x="736" y="118" class="t">removed the exit</text>
+    <text x="736" y="146" class="s">No images in AI answers at all;</text><text x="736" y="163" class="s">no tags pointing outside.</text>
+    <rect x="736" y="186" width="84" height="24" rx="12" fill="#DAFBE1"/><text x="778" y="202" class="c" text-anchor="middle">CamoLeak</text>
+    <rect x="826" y="186" width="90" height="24" rx="12" fill="#DAFBE1"/><text x="871" y="202" class="c" text-anchor="middle">GitLab Duo</text>
+  </g>
+</svg>

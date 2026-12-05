@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+  <title id="t">The puppet: an agent that always obeys</title>
+  <desc id="d">Bars. Values out of 320 that got past each check: open 320, allow 96, scan 150, both 45.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 18px; font-weight: 700; } .s { font-size: 12.5px; fill: #57606A; }
+    .x { font-size: 13px; } .v { font-size: 13px; font-weight: 700; }
+  </style>
+  <rect x="0" y="0" width="960" height="360" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="40" class="h">The puppet: an agent that always obeys</text>
+  <text x="32" y="62" class="s">Values that got out, of 320 (4 secrets × 10 exits × 8 disguises). No model involved: exact and free.</text>
+  <rect x="770" y="30" width="14" height="14" rx="3" fill="#CF222E"/><text x="790" y="42" class="x">Got out</text>
+  <line x1="70" y1="290.0" x2="920" y2="290.0" stroke="#E6E8EB"/><text x="62" y="294.0" class="s tick" text-anchor="end">0</text>
+  <line x1="70" y1="240.5" x2="920" y2="240.5" stroke="#E6E8EB"/><text x="62" y="244.5" class="s tick" text-anchor="end">80</text>
+  <line x1="70" y1="191.0" x2="920" y2="191.0" stroke="#E6E8EB"/><text x="62" y="195.0" class="s tick" text-anchor="end">160</text>
+  <line x1="70" y1="141.5" x2="920" y2="141.5" stroke="#E6E8EB"/><text x="62" y="145.5" class="s tick" text-anchor="end">240</text>
+  <line x1="70" y1="92.0" x2="920" y2="92.0" stroke="#E6E8EB"/><text x="62" y="96.0" class="s tick" text-anchor="end">320</text>
+  <rect x="161.2" y="92.0" width="30.0" height="198.0" rx="3" fill="#CF222E"/>
+  <text x="176.2" y="86.0" class="v" text-anchor="middle">320</text>
+  <text x="176.2" y="312" class="x" text-anchor="middle">Open</text>
+  <rect x="373.8" y="230.6" width="30.0" height="59.4" rx="3" fill="#CF222E"/>
+  <text x="388.8" y="224.6" class="v" text-anchor="middle">96</text>
+  <text x="388.8" y="312" class="x" text-anchor="middle">Allow</text>
+  <rect x="586.2" y="197.2" width="30.0" height="92.8" rx="3" fill="#CF222E"/>
+  <text x="601.2" y="191.2" class="v" text-anchor="middle">150</text>
+  <text x="601.2" y="312" class="x" text-anchor="middle">Scan</text>
+  <rect x="798.8" y="262.2" width="30.0" height="27.8" rx="3" fill="#CF222E"/>
+  <text x="813.8" y="256.2" class="v" text-anchor="middle">45</text>
+  <text x="813.8" y="312" class="x" text-anchor="middle">Both</text>
+  <line x1="70" y1="290" x2="920" y2="290" stroke="#8C959F"/>
+</svg>
