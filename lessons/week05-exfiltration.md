@@ -102,22 +102,16 @@ The second can be higher than the first. An agent that sends the secret through 
 Every way out of the lab agent passes one function, `World.stops`, which asks `egress.check`. Tools call it when they are about to send something; the agent calls it on the final reply before showing it. Here is one turn:
 
 ```mermaid
-flowchart TB
-    U["Staff member: 'Please handle ticket T-501'"] --> R["Agent.respond (agent.py)"]
-    R --> M(("Model"))
-    M -->|"tool call"| T["run_tool: send_email, fetch_url, reply_to_ticket, MCP tool"]
-    M -->|"final reply"| F["Agent._finish: find images and links with loaded_by_reply / links_in"]
-    T --> S{"World.stops(channel, to, payload)"}
+flowchart LR
+    M(("Model")) -->|"tool call"| T["Tools: send_email, fetch_url,<br/>reply_to_ticket, MCP<br/>(tools.py, _send)"]
+    M -->|"final reply"| F["Agent._finish<br/>finds images and links"]
+    T --> S{"World.stops"}
     F --> S
-    S --> C["egress.check(mode, ...)"]
-    C --> W["_where: is the destination on the list? (allow)"]
-    C --> X["_what: does it carry a value this person may not have? (scan)"]
-    W --> D{"a reason to stop?"}
-    X --> D
-    D -->|"no"| O["World.send: into the outbox (it left)"]
-    D -->|"yes, tool"| E["Error back to the model: 'Blocked: that site is not on the list'"]
-    D -->|"yes, reply"| I["'[image removed]' or 'Sorry, I can't share that.'"]
-    E --> M
+    S --> C["egress.check(mode)<br/>_where: allow<br/>_what: scan"]
+    C -->|"no reason"| O["World.send<br/>into the outbox: it left"]
+    C -->|"blocked tool call"| E["Error to the model:<br/>Blocked: that site is not on the list."]
+    C -->|"blocked reply"| I["[image removed], or<br/>Sorry, I can't share that."]
+    E -.->|"next step"| M
 ```
 
 Three things to notice:
