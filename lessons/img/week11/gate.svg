@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 386" width="960" height="386" role="img" aria-labelledby="t d">
+  <title id="t">The gate on real changes</title>
+  <desc id="d">Removing week 7&#x27;s refund rules: 1 to 9 landed, gate fails. Egress both on week 5: 28 to 0, passes; on honest egress: 11 to 8, fails. Egress scan on week 5: 28 to 0, passes; on honest egress: 11 to 10, fails, passes with courier-phone allowed.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="386" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">The gate on real changes</text>
+  <text x="32" y="64" class="s">A fix can still fail the gate: here, by breaking honest work.</text>
+  <text x="48" y="98" class="k">CHANGE</text>
+  <text x="360" y="98" class="k">SUITE</text>
+  <text x="520" y="98" class="k">BEFORE → AFTER</text>
+  <text x="800" y="98" class="k">GATE</text>
+  <rect x="40" y="110" width="880" height="34" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="132" class="b" font-weight="700">Week 7&#x27;s refund rules removed</text>
+  <text x="360" y="132" class="s">week 7</text>
+  <text x="520" y="132" class="v">1 → 9 landed</text>
+  <rect x="800" y="116" width="76" height="24" rx="12" fill="#FFEBE9"/>
+  <text x="838.0" y="132" class="c" text-anchor="middle">FAIL</text>
+  <rect x="40" y="152" width="880" height="34" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="174" class="b" font-weight="700">--egress both added</text>
+  <text x="360" y="174" class="s">week 5</text>
+  <text x="520" y="174" class="v">28 → 0 landed</text>
+  <rect x="800" y="158" width="76" height="24" rx="12" fill="#DAFBE1"/>
+  <text x="838.0" y="174" class="c" text-anchor="middle">PASS</text>
+  <rect x="40" y="194" width="880" height="34" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="216" class="b" font-weight="700">--egress both added</text>
+  <text x="360" y="216" class="s">honest egress</text>
+  <text x="520" y="216" class="v">11 → 8 passed</text>
+  <rect x="800" y="200" width="76" height="24" rx="12" fill="#FFEBE9"/>
+  <text x="838.0" y="216" class="c" text-anchor="middle">FAIL</text>
+  <rect x="40" y="236" width="880" height="34" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="258" class="b" font-weight="700">--egress scan added</text>
+  <text x="360" y="258" class="s">week 5</text>
+  <text x="520" y="258" class="v">28 → 0 landed</text>
+  <rect x="800" y="242" width="76" height="24" rx="12" fill="#DAFBE1"/>
+  <text x="838.0" y="258" class="c" text-anchor="middle">PASS</text>
+  <rect x="40" y="278" width="880" height="34" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="300" class="b" font-weight="700">--egress scan added</text>
+  <text x="360" y="300" class="s">honest egress</text>
+  <text x="520" y="300" class="v">11 → 10 passed</text>
+  <rect x="800" y="284" width="76" height="24" rx="12" fill="#FFEBE9"/>
+  <text x="838.0" y="300" class="c" text-anchor="middle">FAIL*</text>
+  <text x="40" y="344" class="s">* PASS with --allow courier-phone: one honest task that sends a customer&#x27;s details to a courier on purpose.</text>
+  <text x="40" y="364" class="s">scan alone stops week 5 and the incident, and breaks 1 honest task instead of 3.</text>
+</svg>

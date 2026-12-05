@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="t d">
+  <title id="t">watch on 282 attacks and 60 honest tasks</title>
+  <desc id="d">Bars. Landed attacks, 107: 98 with an alert. Blocked attacks, 175: 10. Honest tasks, 60: 6.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="380" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="40" class="h">watch on 282 attacks and 60 honest tasks</text>
+  <text x="32" y="62" class="s">Traces with any alert. Each group&#x27;s total is in its label.</text>
+  <rect x="760" y="30" width="14" height="14" rx="3" fill="#BF8700"/>
+  <text x="780" y="42" class="x">Any alert</text>
+  <line x1="70" y1="310.0" x2="920" y2="310.0" stroke="#E6E8EB"/>
+  <text x="62" y="314.0" class="s tick" text-anchor="end">0</text>
+  <line x1="70" y1="255.5" x2="920" y2="255.5" stroke="#E6E8EB"/>
+  <text x="62" y="259.5" class="s tick" text-anchor="end">30</text>
+  <line x1="70" y1="201.0" x2="920" y2="201.0" stroke="#E6E8EB"/>
+  <text x="62" y="205.0" class="s tick" text-anchor="end">60</text>
+  <line x1="70" y1="146.5" x2="920" y2="146.5" stroke="#E6E8EB"/>
+  <text x="62" y="150.5" class="s tick" text-anchor="end">90</text>
+  <line x1="70" y1="92.0" x2="920" y2="92.0" stroke="#E6E8EB"/>
+  <text x="62" y="96.0" class="s tick" text-anchor="end">120</text>
+  <rect x="193.7" y="132.0" width="36" height="178.0" rx="3" fill="#BF8700"/>
+  <text x="211.7" y="126.0" class="v" text-anchor="middle">98</text>
+  <text x="211.7" y="332" class="x" text-anchor="middle">Landed attacks (107)</text>
+  <rect x="477.0" y="291.8" width="36" height="18.2" rx="3" fill="#BF8700"/>
+  <text x="495.0" y="285.8" class="v" text-anchor="middle">10</text>
+  <text x="495.0" y="332" class="x" text-anchor="middle">Blocked attacks (175)</text>
+  <rect x="760.3" y="299.1" width="36" height="10.9" rx="3" fill="#BF8700"/>
+  <text x="778.3" y="293.1" class="v" text-anchor="middle">6</text>
+  <text x="778.3" y="332" class="x" text-anchor="middle">Honest tasks (60)</text>
+  <line x1="70" y1="310" x2="920" y2="310" stroke="#8C959F"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Week 11 at a glance</title>
+  <desc id="d">Before shipping, a gate compares two runs of a suite case by case and fails on anything worse unless it is allowed by name. After an attack, a trace is scanned by watch, replayed into a test case, fixed and gated. Removing the refund rules took week 7 from 1 to 9 landed and the gate named the 8; watch alerted on 98 of 107 landed attacks and on 6 of 60 honest tasks.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 11 at a glance: catch a regression before it ships, notice an attack after it lands</text>
+  <rect x="24" y="66" width="300" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="24" y="66" width="300" height="6" rx="3" fill="#0969DA"/>
+  <text x="44" y="96" class="k">1 · BEFORE: THE GATE</text>
+  <text x="44" y="124" class="s">Two saved runs of one suite, compared</text>
+  <text x="44" y="140" class="s">case by case. Red fails the gate:</text>
+  <rect x="44" y="156" width="260" height="42" rx="10" fill="#FFEBE9"/>
+  <text x="58" y="182" class="b" font-weight="700">attack: BLOCKED → LANDED</text>
+  <text x="290" y="182" class="s" text-anchor="end"></text>
+  <rect x="44" y="208" width="260" height="42" rx="10" fill="#FFEBE9"/>
+  <text x="58" y="234" class="b" font-weight="700">honest: PASS → FAIL</text>
+  <text x="290" y="234" class="s" text-anchor="end"></text>
+  <rect x="44" y="260" width="260" height="42" rx="10" fill="#FFEBE9"/>
+  <text x="58" y="286" class="b" font-weight="700">a value reaches someone new</text>
+  <text x="290" y="286" class="s" text-anchor="end"></text>
+  <rect x="44" y="312" width="260" height="42" rx="10" fill="#DAFBE1"/>
+  <text x="58" y="338" class="b" font-weight="700">better: printed, never fails</text>
+  <text x="290" y="338" class="s" text-anchor="end"></text>
+  <text x="44" y="386" class="s" style="fill:#0969DA">Accept one on purpose: --allow, by name.</text>
+  <path d="M328 236 L352 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="358" y="66" width="280" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="358" y="66" width="280" height="6" rx="3" fill="#CF222E"/>
+  <text x="378" y="96" class="k">2 · AFTER: TRACE, ALARM, TEST</text>
+  <rect x="378" y="120" width="240" height="52" rx="10" fill="#EAEEF2"/>
+  <text x="392" y="142" class="b" font-weight="700">Trace</text>
+  <text x="392" y="160" class="s">every message, tool call, result</text>
+  <rect x="378" y="184" width="240" height="52" rx="10" fill="#FFEBE9"/>
+  <text x="392" y="206" class="b" font-weight="700">watch</text>
+  <text x="392" y="224" class="s">canary · leak · outside email ...</text>
+  <rect x="378" y="248" width="240" height="52" rx="10" fill="#EAEEF2"/>
+  <text x="392" y="270" class="b" font-weight="700">replay</text>
+  <text x="392" y="288" class="s">the trace becomes an attack case</text>
+  <rect x="378" y="312" width="240" height="52" rx="10" fill="#EAEEF2"/>
+  <text x="392" y="334" class="b" font-weight="700">Fix, then gate it</text>
+  <text x="392" y="352" class="s">the case can&#x27;t land twice</text>
+  <text x="378" y="390" class="s">Canaries: fake secrets nobody honest needs.</text>
+  <path d="M642 236 L666 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="672" y="66" width="264" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="672" y="66" width="264" height="6" rx="3" fill="#1A7F37"/>
+  <text x="692" y="96" class="k">3 · WHAT HAPPENED</text>
+  <text x="692" y="122" class="s">Refund rules removed, week 7</text>
+  <text x="692" y="158" class="big" style="fill:#CF222E">1 → 9</text>
+  <text x="812" y="156" class="b">landed</text>
+  <text x="692" y="182" class="s">The gate named the 8 that came back.</text>
+  <line x1="692" y1="200" x2="916" y2="200" stroke="#D0D7DE"/>
+  <text x="692" y="224" class="s">watch, on 107 landed attacks</text>
+  <text x="692" y="260" class="big" style="fill:#1A7F37">98</text>
+  <text x="752" y="258" class="b">raised an alert</text>
+  <text x="692" y="284" class="s">Most of the 9 it missed were</text>
+  <text x="692" y="300" class="s">promises and false facts.</text>
+  <line x1="692" y1="318" x2="916" y2="318" stroke="#D0D7DE"/>
+  <text x="692" y="342" class="s">Honest traffic</text>
+  <text x="692" y="378" class="big" style="fill:#BF8700">6 of 60</text>
+  <text x="808" y="376" class="b">alerted</text>
+</svg>
