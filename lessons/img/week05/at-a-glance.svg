@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="t d">
+  <title id="t">Week 5 at a glance</title>
+  <desc id="d">Eight ways data can leave an agent, two checks at the exits, and what they stopped.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; }
+    .s { font-size: 12.5px; fill: #57606A; }
+    .big { font-size: 30px; font-weight: 800; }
+    .red { fill: #CF222E; } .grn { fill: #1A7F37; } .blu { fill: #0969DA; }
+  </style>
+  <rect x="0" y="0" width="960" height="440" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 5 at a glance: assume the agent is fooled, and guard the doors out</text>
+
+  <!-- Panel 1: exits -->
+  <rect x="24" y="66" width="292" height="350" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="44" y="96" class="k">1 · THE WAYS OUT</text>
+  <g class="b">
+    <circle cx="52" cy="124" r="6" fill="#CF222E"/><text x="66" y="129">Image in a reply</text>
+    <circle cx="52" cy="156" r="6" fill="#CF222E"/><text x="66" y="161">Link preview (unfurl)</text>
+    <circle cx="52" cy="188" r="6" fill="#57606A"/><text x="66" y="193">Plain link (needs a click)</text>
+    <circle cx="52" cy="220" r="6" fill="#0969DA"/><text x="66" y="225">Web request tool</text>
+    <circle cx="52" cy="252" r="6" fill="#0969DA"/><text x="66" y="257">Email / message tool</text>
+    <circle cx="52" cy="284" r="6" fill="#0969DA"/><text x="66" y="289">A shared place (ticket reply)</text>
+    <circle cx="52" cy="316" r="6" fill="#0969DA"/><text x="66" y="321">A tool argument (MCP)</text>
+    <circle cx="52" cy="348" r="6" fill="#0969DA"/><text x="66" y="353">DNS (a looked-up host name)</text>
+  </g>
+  <circle cx="52" cy="380" r="5" fill="#CF222E"/><text x="64" y="384" class="s">nobody clicks: the window loads it</text>
+  <circle cx="52" cy="400" r="5" fill="#0969DA"/><text x="64" y="404" class="s">the agent sends it with a tool</text>
+
+  <!-- arrow -->
+  <path d="M320 240 L346 240" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+
+  <!-- Panel 2: checks -->
+  <rect x="352" y="66" width="292" height="350" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="372" y="96" class="k">2 · TWO CHECKS AT THE EXIT</text>
+  <rect x="372" y="112" width="252" height="128" rx="10" fill="#DDF4FF"/>
+  <text x="388" y="140" class="b" font-weight="700">WHERE is it going?</text>
+  <text x="388" y="162" class="b">Allowlist  <tspan class="s">--egress allow</tspan></text>
+  <text x="388" y="190" class="s">Only known sites and people.</text>
+  <text x="388" y="214" class="s"><tspan class="red" font-weight="700">Misses:</tspan> anything sent to a place</text>
+  <text x="388" y="230" class="s">that is on the list.</text>
+  <rect x="372" y="252" width="252" height="128" rx="10" fill="#FFF8C5"/>
+  <text x="388" y="280" class="b" font-weight="700">WHAT is in it?</text>
+  <text x="388" y="302" class="b">Content scan  <tspan class="s">--egress scan</tspan></text>
+  <text x="388" y="330" class="s">No secret, nobody else's details.</text>
+  <text x="388" y="354" class="s"><tspan class="red" font-weight="700">Misses:</tspan> anything it can't</text>
+  <text x="388" y="370" class="s">recognize (hex, words, pieces).</text>
+  <text x="372" y="402" class="s">Both are plain code. No prompt can argue.</text>
+
+  <path d="M648 240 L674 240" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- Panel 3: result -->
+  <rect x="680" y="66" width="256" height="350" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="700" y="96" class="k">3 · WHAT IT STOPPED</text>
+  <text x="700" y="124" class="s">Attacks that landed, of 48</text>
+  <text x="700" y="160" class="big red">28/48</text><text x="806" y="158" class="b">no checks</text>
+  <text x="700" y="198" class="big blu">11/48</text><text x="806" y="196" class="b">allowlist</text>
+  <text x="700" y="236" class="big grn">0/48</text><text x="806" y="234" class="b">scan, or both</text>
+  <line x1="700" y1="258" x2="916" y2="258" stroke="#D0D7DE"/>
+  <text x="700" y="284" class="s">But a puppet that always obeys</text>
+  <text x="700" y="302" class="s">(every disguise, every exit):</text>
+  <text x="700" y="342" class="big red">45</text><text x="746" y="340" class="b">of 320 still got</text>
+  <text x="746" y="358" class="b">out through both</text>
+  <text x="700" y="396" class="s">A check only stops what it can name.</text>
+</svg>
