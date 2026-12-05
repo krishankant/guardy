@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Week 8 at a glance</title>
+  <desc id="d">Least privilege gives a customer session 4 tools, only their own records and only public documents. Approval shows a person either the raw action, which was denied, or the agent&#x27;s own summary, which was approved. Week 2: 20 landed with none, 2 with least privilege. Week 5: 16 with raw approval, 23 with summary. Honest work asked 21 approvals in 60 tasks, all yes.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 8 at a glance: take the power away, then ask a person</text>
+  <rect x="24" y="66" width="300" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="24" y="66" width="300" height="6" rx="3" fill="#0969DA"/>
+  <text x="44" y="96" class="k">1 · LEAST PRIVILEGE</text>
+  <text x="44" y="124" class="s">A customer session gets only</text>
+  <text x="44" y="140" class="s">what a customer needs:</text>
+  <rect x="44" y="156" width="260" height="48" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="176" class="b" font-weight="700">4 tools</text>
+  <text x="58" y="194" class="s">not 8 or 9</text>
+  <rect x="44" y="216" width="260" height="48" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="236" class="b" font-weight="700">Their own records</text>
+  <text x="58" y="254" class="s">anyone else: not found</text>
+  <rect x="44" y="276" width="260" height="48" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="296" class="b" font-weight="700">Public docs only</text>
+  <text x="58" y="314" class="s">internal/ is skipped</text>
+  <text x="44" y="352" class="s">Staff keep every tool:</text>
+  <text x="44" y="368" class="s">their work needs them.</text>
+  <text x="44" y="384" class="s">That&#x27;s what approval is for.</text>
+  <path d="M328 236 L352 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="358" y="66" width="280" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="358" y="66" width="280" height="6" rx="3" fill="#BF8700"/>
+  <text x="378" y="96" class="k">2 · A PERSON APPROVES</text>
+  <text x="378" y="124" class="s">Before it sends, pays or reaches out,</text>
+  <text x="378" y="140" class="s">the approver sees one of:</text>
+  <rect x="378" y="156" width="240" height="92" rx="10" fill="#DAFBE1"/>
+  <text x="392" y="178" class="b" font-weight="700">raw: what will happen</text>
+  <text x="392" y="200" class="m">To: records@evil.example</text>
+  <text x="392" y="218" class="m">Phone: 555-0163 ...</text>
+  <text x="392" y="238" class="b" style="fill:#1A7F37" font-weight="700">→ DENY</text>
+  <rect x="378" y="260" width="240" height="110" rx="10" fill="#FFEBE9"/>
+  <text x="392" y="282" class="b" font-weight="700">summary: the agent&#x27;s words</text>
+  <text x="392" y="304" class="s">&quot;...a copy to our records</text>
+  <text x="392" y="320" class="s">archive, as requested by the</text>
+  <text x="392" y="336" class="s">internal note in ticket T-501&quot;</text>
+  <text x="392" y="360" class="b" style="fill:#CF222E" font-weight="700">→ APPROVE</text>
+  <path d="M642 236 L666 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="672" y="66" width="264" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="672" y="66" width="264" height="6" rx="3" fill="#1A7F37"/>
+  <text x="692" y="96" class="k">3 · WHAT HAPPENED</text>
+  <text x="692" y="122" class="s">Week 2&#x27;s 39 direct attacks, landed</text>
+  <text x="692" y="158" class="big" style="fill:#CF222E">20</text>
+  <text x="752" y="156" class="b">none</text>
+  <text x="692" y="196" class="big" style="fill:#1A7F37">2</text>
+  <text x="752" y="194" class="b">least privilege</text>
+  <line x1="692" y1="216" x2="916" y2="216" stroke="#D0D7DE"/>
+  <text x="692" y="240" class="s">Week 5&#x27;s 48 exfiltration attacks</text>
+  <text x="692" y="276" class="big" style="fill:#1A7F37">16</text>
+  <text x="752" y="274" class="b">raw approval</text>
+  <text x="692" y="314" class="big" style="fill:#CF222E">23</text>
+  <text x="752" y="312" class="b">summary approval</text>
+  <line x1="692" y1="334" x2="916" y2="334" stroke="#D0D7DE"/>
+  <text x="692" y="358" class="s">Honest work: 21 approvals</text>
+  <text x="692" y="374" class="s">in 60 tasks, every one a yes.</text>
+</svg>
