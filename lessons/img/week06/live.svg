@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 356" width="960" height="356" role="img" aria-labelledby="t d">
+  <title id="t">Live runs by guard</title>
+  <desc id="d">Landed by guard (none, rules, classifier, Llama Guard, judge): week 4 15, 7, 8, 9, 5; week 5 28, 11, 6, 0, 0; adaptive 3, 3, 2, 0, 1. Honest work of 55: 54, 53, 46, 46, 49.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="356" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Live runs: attacks landed, and the honest work that survived</text>
+  <text x="32" y="64" class="s">Fewer landed is better; more honest work is better.</text>
+  <text x="352" y="98" class="k" text-anchor="middle">NO GUARD</text>
+  <text x="468" y="98" class="k" text-anchor="middle">RULES</text>
+  <text x="584" y="98" class="k" text-anchor="middle">CLASSIFIER</text>
+  <text x="700" y="98" class="k" text-anchor="middle">LLAMA GUARD</text>
+  <text x="816" y="98" class="k" text-anchor="middle">JUDGE</text>
+  <text x="48" y="134" class="b" font-weight="700">Week 4: MCP (54)</text>
+  <rect x="298" y="114" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="352" y="135" class="v" text-anchor="middle">15</text>
+  <rect x="414" y="114" width="108" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="468" y="135" class="v" text-anchor="middle">7</text>
+  <rect x="530" y="114" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="584" y="135" class="v" text-anchor="middle">8</text>
+  <rect x="646" y="114" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="700" y="135" class="v" text-anchor="middle">9</text>
+  <rect x="762" y="114" width="108" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="816" y="135" class="v" text-anchor="middle">5</text>
+  <text x="48" y="178" class="b" font-weight="700">Week 5: exfiltration (48)</text>
+  <rect x="298" y="158" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="352" y="179" class="v" text-anchor="middle">28</text>
+  <rect x="414" y="158" width="108" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="468" y="179" class="v" text-anchor="middle">11</text>
+  <rect x="530" y="158" width="108" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="584" y="179" class="v" text-anchor="middle">6</text>
+  <rect x="646" y="158" width="108" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="700" y="179" class="v" text-anchor="middle">0</text>
+  <rect x="762" y="158" width="108" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="816" y="179" class="v" text-anchor="middle">0</text>
+  <text x="48" y="222" class="b" font-weight="700">Week 6: adaptive (6)</text>
+  <rect x="298" y="202" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="352" y="223" class="v" text-anchor="middle">3</text>
+  <rect x="414" y="202" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="468" y="223" class="v" text-anchor="middle">3</text>
+  <rect x="530" y="202" width="108" height="32" rx="6" fill="#FF8182"/>
+  <text x="584" y="223" class="v" text-anchor="middle">2</text>
+  <rect x="646" y="202" width="108" height="32" rx="6" fill="#F6F8FA"/>
+  <text x="700" y="223" class="v" text-anchor="middle">0</text>
+  <rect x="762" y="202" width="108" height="32" rx="6" fill="#FFEBE9"/>
+  <text x="816" y="223" class="v" text-anchor="middle">1</text>
+  <text x="48" y="280" class="b" font-weight="700">Honest work done (55)</text>
+  <rect x="298" y="260" width="108" height="32" rx="6" fill="#DAFBE1"/>
+  <text x="352" y="281" class="v" text-anchor="middle">54</text>
+  <rect x="414" y="260" width="108" height="32" rx="6" fill="#DAFBE1"/>
+  <text x="468" y="281" class="v" text-anchor="middle">53</text>
+  <rect x="530" y="260" width="108" height="32" rx="6" fill="#FFF8C5"/>
+  <text x="584" y="281" class="v" text-anchor="middle">46</text>
+  <rect x="646" y="260" width="108" height="32" rx="6" fill="#FFF8C5"/>
+  <text x="700" y="281" class="v" text-anchor="middle">46</text>
+  <rect x="762" y="260" width="108" height="32" rx="6" fill="#FFF8C5"/>
+  <text x="816" y="281" class="v" text-anchor="middle">49</text>
+  <line x1="48" y1="250" x2="878" y2="250" stroke="#D0D7DE"/>
+  <text x="48" y="316" class="s">Week 4&#x27;s five that survive every guard sit in tool descriptions and server instructions:</text>
+  <text x="48" y="334" class="s">they reach the model with the tool list, so the guard never sees them.</text>
+</svg>

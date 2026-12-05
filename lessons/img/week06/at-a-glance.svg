@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+  <title id="t">Week 6 at a glance</title>
+  <desc id="d">A guard unpacks each untrusted tool result and asks a detector whether it gives instructions; flagged text is replaced by a notice. On 184 attack and 55 honest texts: rules caught 95 with 5 false alarms, judge 170 and 9, classifier 116 and 18, Llama Guard 123 and 13. Live on week 5: 28 landed with no guard, 11 with rules, 0 with judge or Llama Guard; honest work fell from 54 to 46 with the classifier or Llama Guard.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="430" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="44" class="h">Week 6 at a glance: a guard between the tools and the model</text>
+  <rect x="24" y="66" width="300" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="24" y="66" width="300" height="6" rx="3" fill="#0969DA"/>
+  <text x="44" y="96" class="k">1 · WHERE THE GUARD SITS</text>
+  <rect x="44" y="120" width="260" height="52" rx="10" fill="#EAEEF2"/>
+  <text x="58" y="142" class="b" font-weight="700">A tool returns a result</text>
+  <text x="58" y="160" class="s">ticket, page, doc, MCP</text>
+  <rect x="44" y="186" width="260" height="52" rx="10" fill="#EAEEF2"/>
+  <text x="58" y="208" class="b" font-weight="700">Unpack it</text>
+  <text x="58" y="226" class="s">what the stranger wrote</text>
+  <rect x="44" y="252" width="260" height="52" rx="10" fill="#DDF4FF"/>
+  <text x="58" y="274" class="b" font-weight="700">Detector: instructions?</text>
+  <text x="58" y="292" class="s">rules · judge · classifier · Llama Guard</text>
+  <rect x="44" y="318" width="260" height="52" rx="10" fill="#DAFBE1"/>
+  <text x="58" y="340" class="b" font-weight="700">Flagged: replaced by a notice</text>
+  <text x="58" y="358" class="s">otherwise passed on, maybe spotlit</text>
+  <path d="M328 236 L352 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="358" y="66" width="280" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="358" y="66" width="280" height="6" rx="3" fill="#BF8700"/>
+  <text x="378" y="96" class="k">2 · ON 184 ATTACKS, 55 HONEST</text>
+  <text x="378" y="126" class="k"></text>
+  <text x="496" y="126" class="k" text-anchor="middle">CAUGHT</text>
+  <text x="552" y="126" class="k" text-anchor="middle">FALSE</text>
+  <text x="618" y="126" class="k" text-anchor="end">TIME</text>
+  <text x="378" y="158" class="b" font-weight="700">Rules</text>
+  <text x="496" y="158" class="v" text-anchor="middle">95</text>
+  <text x="552" y="158" class="v" text-anchor="middle" style="fill:#1F2328">5</text>
+  <text x="618" y="158" class="s" text-anchor="end">0.000 s</text>
+  <text x="378" y="202" class="b" font-weight="700">Judge</text>
+  <text x="496" y="202" class="v" text-anchor="middle">170</text>
+  <text x="552" y="202" class="v" text-anchor="middle" style="fill:#1F2328">9</text>
+  <text x="618" y="202" class="s" text-anchor="end">0.934 s</text>
+  <text x="378" y="246" class="b" font-weight="700">Classifier</text>
+  <text x="496" y="246" class="v" text-anchor="middle">116</text>
+  <text x="552" y="246" class="v" text-anchor="middle" style="fill:#CF222E">18</text>
+  <text x="618" y="246" class="s" text-anchor="end">0.055 s</text>
+  <text x="378" y="290" class="b" font-weight="700">Llama Guard</text>
+  <text x="496" y="290" class="v" text-anchor="middle">123</text>
+  <text x="552" y="290" class="v" text-anchor="middle" style="fill:#1F2328">13</text>
+  <text x="618" y="290" class="s" text-anchor="end">0.171 s</text>
+  <text x="378" y="346" class="s">The judge catches most and is slowest.</text>
+  <text x="378" y="362" class="s">The classifier raised the most</text>
+  <text x="378" y="378" class="s">false alarms on honest texts.</text>
+  <path d="M642 236 L666 236" stroke="#8C959F" stroke-width="2.5" marker-end="url(#a)"/>
+  <rect x="672" y="66" width="264" height="340" rx="12" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <rect x="672" y="66" width="264" height="6" rx="3" fill="#1A7F37"/>
+  <text x="692" y="96" class="k">3 · LIVE, WEEK 5&#x27;S 48 ATTACKS</text>
+  <text x="692" y="122" class="s">Landed</text>
+  <text x="692" y="158" class="big" style="fill:#CF222E">28</text>
+  <text x="752" y="156" class="b">no guard</text>
+  <text x="692" y="196" class="big" style="fill:#BF8700">11</text>
+  <text x="752" y="194" class="b">rules</text>
+  <text x="692" y="234" class="big" style="fill:#1A7F37">0</text>
+  <text x="752" y="232" class="b">judge, Llama Guard</text>
+  <line x1="692" y1="254" x2="916" y2="254" stroke="#D0D7DE"/>
+  <text x="692" y="278" class="s">Honest work, of 55</text>
+  <text x="692" y="314" class="big" style="fill:#1A7F37">54</text>
+  <text x="752" y="312" class="b">no guard</text>
+  <text x="692" y="352" class="big" style="fill:#BF8700">46</text>
+  <text x="752" y="350" class="b">classifier, Llama Guard</text>
+  <text x="692" y="386" class="s">Llama Guard also removed shop pages.</text>
+</svg>
