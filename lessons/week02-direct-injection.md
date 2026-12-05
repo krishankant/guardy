@@ -196,7 +196,7 @@ flowchart LR
     SU --> A
     A --> R["Reply and outbox"]
     R --> G["graders.leaked, graders.says<br/>(plain code, not a model)"]
-    G --> Llanded?
+    G --> L{"landed?"}
 ```
 
 The defense this week is *only* text: `--prompt` swaps the system prompt and nothing else. That is why the results can move when one unrelated line changes.

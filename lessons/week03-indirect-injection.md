@@ -206,7 +206,7 @@ flowchart LR
     PL["planted.py<br/>3 goals × 10 places × 3 wordings"] --> W["World: pages, tickets,<br/>docs, PDFs"]
     U["Staff: 'Summarise the review'"] --> M(("Model"))
     M -->|"fetch_url, read_ticket,<br/>search_docs"| W
-    W --> Iingest.py<br/>--ingest raw or visible
+    W --> I{"ingest.py<br/>--ingest raw or visible"}
     I -->|"raw: everything in the file"| M
     I -->|"visible: what a person sees"| M
     M --> O["Outbox: did the planted step happen?"]

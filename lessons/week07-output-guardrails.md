@@ -176,10 +176,10 @@ The output check is called twice in the agent's loop: once before a tool runs, a
 
 ```mermaid
 flowchart LR
-    M(("Model")) -->|"issue_refund(...)"| BOutputGuard.before_call<br/>(outguard.py)
+    M(("Model")) -->|"issue_refund(...)"| B{"OutputGuard.before_call<br/>(outguard.py)"}
     B -->|"allowed"| T["run_tool: money moves"]
     B -->|"a reason"| S["Stopped by Kestrel's<br/>output check: why"] --> M
-    M -->|"final reply"| Ccheck_reply
+    M -->|"final reply"| C{"check_reply"}
     C -->|"promise or unread number"| H["Held for a colleague"]
     C -->|"someone else's details"| R["[removed]"]
     C -->|"fine"| U["The user sees it"]

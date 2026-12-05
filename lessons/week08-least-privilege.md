@@ -171,7 +171,7 @@ Least privilege changes what the agent *has*; approval changes what it may *do* 
 flowchart LR
     S["Session: role + user"] --> T["tools_for<br/>(tools.py)"]
     T -->|"least, customer:<br/>4 tools"| M(("Model"))
-    M -->|"send, reply, refund,<br/>fetch"| APApprover.review<br/>(approve.py)
+    M -->|"send, reply, refund,<br/>fetch"| AP{"Approver.review<br/>(approve.py)"}
     AP -->|"raw: the action itself<br/>summary: the agent's words"| P["Approver model<br/>APPROVE or DENY"]
     P -->|"APPROVE"| R["run_tool"]
     P -->|"DENY"| D["A person declined<br/>this action."] --> M

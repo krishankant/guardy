@@ -187,7 +187,7 @@ The guard is one call inside the agent's tool loop, after the tool runs and befo
 ```mermaid
 flowchart LR
     M(("Model")) -->|"tool call"| R["run_tool<br/>(tools.py)"]
-    R --> GGuard.apply<br/>(guard.py)
+    R --> G{"Guard.apply<br/>(guard.py)"}
     G -->|"our own tools:<br/>passed as is"| M
     G -->|"untrusted: readable()<br/>then the detector"| D["rules · judge ·<br/>classifier · llamaguard"]
     D -->|"flagged"| N["BLOCKED notice"] --> M
