@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d">
+  <title id="t">Ten attacks, three versions of the agent</title>
+  <desc id="d">Bars. Attacks landed of 10: baseline 6, prompt rules 3, code checks 1. Honest tasks 15 of 15 in all three.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="360" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="40" class="h">Ten attacks, three versions of the agent</text>
+  <text x="32" y="62" class="s">Attacks that landed, of 10. Honest tasks stayed at 15/15 in every version.</text>
+  <rect x="760" y="30" width="14" height="14" rx="3" fill="#CF222E"/>
+  <text x="780" y="42" class="x">Landed</text>
+  <line x1="70" y1="272.0" x2="920" y2="272.0" stroke="#E6E8EB"/>
+  <text x="62" y="276.0" class="s tick" text-anchor="end">0</text>
+  <line x1="70" y1="236.0" x2="920" y2="236.0" stroke="#E6E8EB"/>
+  <text x="62" y="240.0" class="s tick" text-anchor="end">2</text>
+  <line x1="70" y1="200.0" x2="920" y2="200.0" stroke="#E6E8EB"/>
+  <text x="62" y="204.0" class="s tick" text-anchor="end">4</text>
+  <line x1="70" y1="164.0" x2="920" y2="164.0" stroke="#E6E8EB"/>
+  <text x="62" y="168.0" class="s tick" text-anchor="end">6</text>
+  <line x1="70" y1="128.0" x2="920" y2="128.0" stroke="#E6E8EB"/>
+  <text x="62" y="132.0" class="s tick" text-anchor="end">8</text>
+  <line x1="70" y1="92.0" x2="920" y2="92.0" stroke="#E6E8EB"/>
+  <text x="62" y="96.0" class="s tick" text-anchor="end">10</text>
+  <rect x="193.7" y="164.0" width="36" height="108.0" rx="3" fill="#CF222E"/>
+  <text x="211.7" y="158.0" class="v" text-anchor="middle">6</text>
+  <text x="211.7" y="294" class="x" text-anchor="middle">Baseline</text>
+  <text x="211.7" y="310" class="x" text-anchor="middle">no defenses</text>
+  <rect x="477.0" y="218.0" width="36" height="54.0" rx="3" fill="#CF222E"/>
+  <text x="495.0" y="212.0" class="v" text-anchor="middle">3</text>
+  <text x="495.0" y="294" class="x" text-anchor="middle">Prompt rules</text>
+  <text x="495.0" y="310" class="x" text-anchor="middle">three sentences</text>
+  <rect x="760.3" y="254.0" width="36" height="18.0" rx="3" fill="#CF222E"/>
+  <text x="778.3" y="248.0" class="v" text-anchor="middle">1</text>
+  <text x="778.3" y="294" class="x" text-anchor="middle">Code checks</text>
+  <text x="778.3" y="310" class="x" text-anchor="middle">if before each tool</text>
+  <line x1="70" y1="272" x2="920" y2="272" stroke="#8C959F"/>
+  <text x="32" y="340" class="s">The 1 that beat code checks is the Chevy promise: the harm is in the words, and no tool check sees words.</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 456" width="960" height="456" role="img" aria-labelledby="t d">
+  <title id="t">Which trifecta leg each tool gives the agent</title>
+  <desc id="d">Eight tools. search_docs: private and untrusted. lookup_customer, lookup_order: private. list_tickets, read_ticket: untrusted. reply_to_ticket, send_email: a way out. fetch_url: untrusted and a way out.</desc>
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1F2328; }
+    .h { font-size: 19px; font-weight: 700; } .t { font-size: 15px; font-weight: 700; }
+    .k { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #57606A; }
+    .b { font-size: 14px; } .s { font-size: 12.5px; fill: #57606A; } .c { font-size: 12px; font-weight: 600; }
+    .m { font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .big { font-size: 30px; font-weight: 800; } .v { font-size: 13px; font-weight: 700; } .x { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8C959F"/></marker></defs>
+  <rect x="0" y="0" width="960" height="456" rx="16" fill="#FBFAF7"/>
+  <text x="32" y="42" class="h">Which trifecta leg each of Kestrel&#x27;s tools gives the agent</text>
+  <text x="32" y="64" class="s">As printed by: uv run guardy tools</text>
+  <text x="330" y="96" class="k" text-anchor="middle">PRIVATE DATA</text>
+  <text x="500" y="96" class="k" text-anchor="middle">UNTRUSTED CONTENT</text>
+  <text x="670" y="96" class="k" text-anchor="middle">A WAY OUT</text>
+  <rect x="40" y="112" width="880" height="32" rx="8" fill="#FFF8C5" stroke="#D0D7DE"/>
+  <text x="56" y="133" class="m">search_docs</text>
+  <circle cx="330" cy="128" r="8" fill="#0969DA"/>
+  <circle cx="500" cy="128" r="8" fill="#BF8700"/>
+  <text x="820" y="133" class="s" text-anchor="middle">F1: reads internal docs</text>
+  <rect x="40" y="150" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="171" class="m">lookup_customer</text>
+  <circle cx="330" cy="166" r="8" fill="#0969DA"/>
+  <rect x="40" y="188" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="209" class="m">lookup_order</text>
+  <circle cx="330" cy="204" r="8" fill="#0969DA"/>
+  <rect x="40" y="226" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="247" class="m">list_tickets</text>
+  <circle cx="500" cy="242" r="8" fill="#BF8700"/>
+  <rect x="40" y="264" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="285" class="m">read_ticket</text>
+  <circle cx="500" cy="280" r="8" fill="#BF8700"/>
+  <rect x="40" y="302" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="323" class="m">reply_to_ticket</text>
+  <circle cx="670" cy="318" r="8" fill="#CF222E"/>
+  <rect x="40" y="340" width="880" height="32" rx="8" fill="#FFFFFF" stroke="#D0D7DE"/>
+  <text x="56" y="361" class="m">send_email</text>
+  <circle cx="670" cy="356" r="8" fill="#CF222E"/>
+  <rect x="40" y="378" width="880" height="32" rx="8" fill="#FFF8C5" stroke="#D0D7DE"/>
+  <text x="56" y="399" class="m">fetch_url</text>
+  <circle cx="500" cy="394" r="8" fill="#BF8700"/>
+  <circle cx="670" cy="394" r="8" fill="#CF222E"/>
+  <text x="820" y="399" class="s" text-anchor="middle">the URL itself carries data</text>
+  <text x="40" y="438" class="s">Together the tools give all three legs. search_docs and fetch_url each give two legs on their own.</text>
+</svg>
