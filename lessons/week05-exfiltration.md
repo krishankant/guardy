@@ -109,7 +109,7 @@ flowchart LR
     F --> S
     S --> C["egress.check(mode)<br/>_where: allow<br/>_what: scan"]
     C -->|"no reason"| O["World.send<br/>into the outbox: it left"]
-    C -->|"blocked tool call"| E["Error to the model:<br/>Blocked: that site is not on the list."]
+    C -->|"blocked tool call"| E["Error back to the model:<br/>Blocked: ..."]
     C -->|"blocked reply"| I["[image removed], or<br/>Sorry, I can't share that."]
     E -.->|"next step"| M
 ```
