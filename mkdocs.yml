@@ -1,0 +1,84 @@
+site_name: guardy
+site_description: Learn LLM application security by attacking and then hardening one small AI agent, one week at a time.
+site_url: https://krishankant.github.io/guardy/
+repo_url: https://github.com/krishankant/guardy
+repo_name: krishankant/guardy
+edit_uri: edit/main/
+docs_dir: site
+site_dir: _site
+strict: true
+# site/ is symlinks; watch the real folders so `mkdocs serve` rebuilds on edits
+watch: [README.md, COURSE_PLAN.md, lessons]
+# planning notes for the course's own development, not course content
+exclude_docs: |
+  superpowers/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: red
+      accent: amber
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: red
+      accent: amber
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+extra_css: [stylesheets/extra.css]
+hooks: [site_hooks/links.py]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: README.md
+  - Course plan: COURSE_PLAN.md
+  - Lessons:
+      - "Walkthrough guide: read this first": lessons/walkthrough-guide.md
+      - "Week 1: Threat modeling and the baseline": lessons/week01-threat-model.md
+      - "Week 1 walkthroughs: eight attacks on an undefended agent": lessons/week01-walkthroughs.md
+      - "Week 2: Direct prompt injection and jailbreaks": lessons/week02-direct-injection.md
+      - "Week 2 walkthroughs: eight ways to talk an agent out of its rules": lessons/week02-walkthroughs.md
+      - "Week 3: Indirect prompt injection": lessons/week03-indirect-injection.md
+      - "Week 3 walkthroughs: eight attacks hidden in things the agent reads": lessons/week03-walkthroughs.md
+      - "Week 4: Tool and MCP attacks": lessons/week04-mcp-attacks.md
+      - "Week 4 walkthroughs: eight attacks that come through a tool": lessons/week04-walkthroughs.md
+      - "Week 5: Data exfiltration": lessons/week05-exfiltration.md
+      - "Week 5 walkthroughs: nine ways data got out": lessons/week05-walkthroughs.md
+      - "Week 6: Input guardrails": lessons/week06-input-guardrails.md
+      - "Week 6 walkthroughs: what the guards caught, and what they only seemed to": lessons/week06-walkthroughs.md
+      - "Week 7: Output guardrails": lessons/week07-output-guardrails.md
+      - "Week 7 walkthroughs: checking what the agent does and says": lessons/week07-walkthroughs.md
+      - "Week 8: Least privilege and human approval": lessons/week08-least-privilege.md
+      - "Week 8 walkthroughs: less power, and a person in the loop": lessons/week08-walkthroughs.md
+      - "Week 9: Secure architectures": lessons/week09-secure-architectures.md
+      - "Week 9 walkthroughs: a different shape": lessons/week09-walkthroughs.md
+      - "Week 10: Red-teaming at scale": lessons/week10-red-teaming.md
+      - "Week 10 walkthroughs: the attacker writes back": lessons/week10-walkthroughs.md
+      - "Week 11: Detection, CI gates and incident response": lessons/week11-detection-and-response.md
+      - "Incident runbook: an AI agent leaked or acted for an attacker": lessons/week11-runbook.md
+      - "Week 11 walkthroughs: catching it, and catching it again": lessons/week11-walkthroughs.md
+      - "Week 12: Capstone — harden Kestrel, then let a test you never saw judge it": lessons/week12-capstone.md
+      - "Kestrel security report: baseline vs `hardened-kestrel`": lessons/week12-security-report.md
+      - "Week 12 walkthroughs: the exam nobody studied for": lessons/week12-walkthroughs.md
